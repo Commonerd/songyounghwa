@@ -78,6 +78,16 @@ body.gmode .sent[data-g="A"]{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--g
 body.gmode .sent[data-g="B"]{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gB) 45%,transparent)}
 body.gmode .sent[data-g="C"]{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gC) 60%,transparent)}
 body.gmode .sent[data-g="D"]{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gD) 50%,transparent)}
+body.gmode[data-gf] .sent{box-shadow:none}
+body.gmode[data-gf="A"] .sent[data-g="A"]{box-shadow:inset 0 -3px 0 var(--gA);background:color-mix(in srgb,var(--gA) 14%,transparent)}
+body.gmode[data-gf="B"] .sent[data-g="B"]{box-shadow:inset 0 -3px 0 var(--gB);background:color-mix(in srgb,var(--gB) 14%,transparent)}
+body.gmode[data-gf="C"] .sent[data-g="C"]{box-shadow:inset 0 -3px 0 var(--gC);background:color-mix(in srgb,var(--gC) 14%,transparent)}
+body.gmode[data-gf="D"] .sent[data-g="D"]{box-shadow:inset 0 -3px 0 var(--gD);background:color-mix(in srgb,var(--gD) 14%,transparent)}
+.legend [data-gf]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:1px -4px}
+.legend [data-gf]:hover{background:color-mix(in srgb,var(--line) 60%,transparent)}
+.legend [data-gf][aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
+.legend.filt [data-gf]:not([aria-pressed="true"]){opacity:.45}
+.legend .lgh{display:block;margin-top:6px;color:var(--text-2);font-size:11px;line-height:1.4}
 .sent.flash{background:var(--flash);box-shadow:0 0 0 3px var(--flash)!important}
 .conf{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;border:1px solid var(--line-2);color:var(--text-2);background:var(--surface);white-space:nowrap}
 .conf.cH{border-color:var(--accent);color:var(--accent-ink)}
@@ -2751,7 +2761,7 @@ const I18N=(function(){const B={"ko": {"brand": "AI 시대 세계 대학과 사�
 const LS={get:(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 function detectLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);for(const l of ls){const p=String(l).toLowerCase().slice(0,2);if(["ko","en","ru","zh","ja"].includes(p))return p;}return "en";}
 const manualLang=LS.get("rp_lang_manual",null);const autoLang=!manualLang;
-const st={lang:manualLang||detectLang(),mode:LS.get("rp_mode","detail"),gmode:LS.get("rp_g","0")==="1",theme:LS.get("rp_theme","light")};
+const st={lang:manualLang||detectLang(),mode:LS.get("rp_mode","detail"),gmode:LS.get("rp_g","0")==="1",gf:LS.get("rp_gf",""),theme:LS.get("rp_theme","light")};
 const EV={};EVIDENCE.forEach(e=>EV[e.id]=e);
 let CITES={},SENT={},MCG=null,MC=null,ALLREG=null,mcOpt=Object.assign({region:"global"},DEFAULTS),selP=0,cycleIdx={},openEv=null,openSid=null;
 const T=k=>{const v=I18N[st.lang]&&I18N[st.lang][k];return v!==undefined?v:(I18N.en[k]!==undefined?I18N.en[k]:I18N.ko[k]);};
@@ -2796,8 +2806,8 @@ function render(){
  SCEN.map((s,k)=>`<div class="kpi"><div class="v"><i style="background:var(${s.color})"></i><span data-scp="${k}">${MCG?pct(MCG.mean[k]):"…"}</span></div><div class="l">${s.key} · ${esc((s[st.lang]||s.en).n)}</div></div>`).join("")+`</div></div>`;
  // toc
  let toc=`<div class="tt">${T("contents")}</div>`+SECTIONS.map(s=>`<a href="#sec-${s.id}" data-sec="${s.id}"><span class="n">${s.num}</span><span>${esc(X(s.t))}</span></a>`).join("")+
-  `<div class="legend"><b>${T("legT")}</b>${["A","B","C","D"].map(g=>`<div><span class="g ${g}" style="vertical-align:0">${g}</span><span>${esc(T("g"+g).replace(/^[A-D]\s*[·・]\s*/,""))}</span></div>`).join("")}</div>`;
- $("#toc").innerHTML=toc;
+  `<div class="legend"><b>${T("legT")}</b>${["A","B","C","D"].map(g=>`<div data-gf="${g}" role="button" tabindex="0" aria-pressed="false"><span class="g ${g}" style="vertical-align:0">${g}</span><span>${esc(T("g"+g).replace(/^[A-D]\s*[·・]\s*/,""))}</span></div>`).join("")}<small class="lgh">${esc(({ko:"등급을 누르면 그 등급 문장만 밑줄로 표시합니다",en:"Click a grade to underline only its sentences",ru:"Нажмите на уровень, чтобы подчеркнуть только его предложения",zh:"点击等级，只为该等级的句子加下划线",ja:"等級を押すと、その等級の文だけに下線を引きます"})[st.lang]||"Click a grade to underline only its sentences")}</small></div>`;
+ $("#toc").innerHTML=toc;setG();
  // sections
  let h=cov;
  SECTIONS.forEach(sec=>{const lab=`§${sec.num} ${X(sec.t)}`;const blocks=sec[st.mode];
@@ -3048,7 +3058,11 @@ $("#langSeg").innerHTML=LANGS.map(l=>`<button data-l="${l}" title="${esc(I18N[l]
 $$("#langSeg button").forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;LS.set("rp_lang_manual",st.lang);keepPos(render);});
 $("#bDetail").onclick=()=>{st.mode="detail";LS.set("rp_mode","detail");keepPos(render);};
 $("#bConcise").onclick=()=>{st.mode="concise";LS.set("rp_mode","concise");keepPos(render);};
-$("#bG").onclick=()=>{st.gmode=!st.gmode;LS.set("rp_g",st.gmode?"1":"0");document.body.classList.toggle("gmode",st.gmode);$("#bG").setAttribute("aria-pressed",st.gmode);};
+$("#bG").onclick=()=>{st.gmode=!(st.gmode&&!st.gf);st.gf="";setG();};
+function setG(){LS.set("rp_g",st.gmode?"1":"0");LS.set("rp_gf",st.gf);document.body.classList.toggle("gmode",st.gmode);if(st.gmode&&st.gf)document.body.dataset.gf=st.gf;else delete document.body.dataset.gf;$("#bG").textContent=T("grades")+(st.gmode&&st.gf?" · "+st.gf:"");$("#bG").setAttribute("aria-pressed",st.gmode);const lgd=$("#toc .legend");if(lgd)lgd.classList.toggle("filt",!!(st.gmode&&st.gf));$$("#toc .legend [data-gf]").forEach(d=>d.setAttribute("aria-pressed",String(!!(st.gmode&&st.gf===d.dataset.gf))));}
+function pickG(g){if(st.gmode&&st.gf===g){st.gmode=false;st.gf="";}else{st.gmode=true;st.gf=g;}setG();}
+$("#toc").addEventListener("click",e=>{const d=e.target.closest(".legend [data-gf]");if(d){e.preventDefault();e.stopPropagation();pickG(d.dataset.gf);}});
+$("#toc").addEventListener("keydown",e=>{const d=e.target.closest(".legend [data-gf]");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickG(d.dataset.gf);}});
 $("#bTheme").onclick=()=>{st.theme=st.theme==="dark"?"light":"dark";LS.set("rp_theme",st.theme);document.documentElement.dataset.theme=st.theme;$("#bTheme").textContent=st.theme==="dark"?"☀︎":"☾";};
 $("#bPrint").onclick=()=>{if(st.mode!=="detail"){st.mode="detail";render();}setTimeout(()=>window.print(),200);};
 $("#tocbtn").onclick=()=>$("#toc").classList.toggle("mob");
