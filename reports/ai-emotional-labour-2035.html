@@ -2757,7 +2757,7 @@ function drawCharts(){$$("figure.fig[data-chart]").forEach(el=>{const k=el.datas
  $$("figure.fig .r").forEach(b=>{b.onmouseenter=()=>showTip(b);b.onmouseleave=hideTip;b.onclick=()=>openEvidence(+b.dataset.ev,null);});}
 function chGrades(el){
  const ev={A:0,B:0,C:0,D:0},se={A:0,B:0,C:0,D:0};EVIDENCE.forEach(e=>ev[e.grade]++);Object.values(SENT).forEach(s=>se[s.g]++);
- const W=640,H=150,x0=110,mx=Math.max(...Object.values(se),...Object.values(ev));const sc=v=>(W-x0-50)*v/mx;
+ const W=640,H=150,x0=110,mx=Math.max([...Object.values(se)].reduce((a,b)=>a+b,0),[...Object.values(ev)].reduce((a,b)=>a+b,0));const sc=v=>(W-x0-50)*v/mx;
  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
  [[T("evidence"),ev,14],[T("sentWord"),se,82]].forEach(([lab,obj,y])=>{s+=`<text class="tl" x="0" y="${y+30}">${esc(lab)}</text>`;let xx=x0;
   ["A","B","C","D"].forEach(g=>{const w=sc(obj[g]);if(!w)return;s+=`<rect x="${xx}" y="${y+14}" width="${Math.max(0,w-2)}" height="26" rx="4" fill="var(--g${g})" data-tip="${g}: ${obj[g]}"/>`;if(w>24)s+=`<text x="${xx+6}" y="${y+32}" fill="#fff" font-size="11" font-weight="700">${g} ${obj[g]}</text>`;xx+=w;});
