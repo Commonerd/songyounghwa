@@ -20,6 +20,7 @@
     {%- if srcs.size > 1 -%}{%- assign og_image = srcs[1] | split: '"' | first -%}{%- endif -%}
   {%- endif -%}
   {%- if og_image != '' -%}{%- unless og_image contains '://' -%}{%- assign og_image = site.url | append: og_image -%}{%- endunless -%}{%- endif -%}
+  {%- if page.thumbnail -%}{%- assign og_image = page.thumbnail | absolute_url -%}{%- endif -%}
 {%- endif -%}
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ desc | escape }}">
