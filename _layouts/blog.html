@@ -42,8 +42,10 @@
 <meta property="og:locale" content="{{ t.locale }}">
 {%- for a in alts %}
   {%- assign ap = a | split: "|" %}
-  {%- if ap[0] != ui %}
-<meta property="og:locale:alternate" content="{{ site.data.i18n[ap[0]].locale }}">
+  {%- assign alt_l = ap[0] %}
+  {%- if alt_l != ui %}
+  {%- assign alt_t = site.data.i18n[alt_l] %}
+<meta property="og:locale:alternate" content="{{ alt_t.locale }}">
   {%- endif %}
 {%- endfor %}
 <meta property="og:type" content="{% if page.layout == 'blog-post' %}article{% else %}website{% endif %}">
