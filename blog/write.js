@@ -5,7 +5,9 @@
  * - GitHub 토큰은 브라우저에 없다. 키(ADMIN_KEY)는 '이 기기에서 기억하기'를 켠 경우에만 이 브라우저(localStorage)에
  *   60일간 저장한다. 끄면 메모리에만 둔다. '연결 끊기'를 누르면 저장된 키를 지운다.
  * - 쓰는 동안 오른쪽에 실시간 미리보기. 미리보기를 누르면 해당 문단으로 이동한다.
- * - 사진: 버튼, 끌어놓기, 붙여넣기. 브라우저에서 줄이고 다시 저장해 EXIF(GPS 등)를 없애고, 파일명은 난수.
+ * - 사진: 버튼, 끌어놓기, 붙여넣기. 사진을 누르면 조절 막대(크기·정렬·글 감싸기·설명·캡션·위치)가 나오고,
+ *   미리보기에서 모서리를 끌어 크기를 바꿀 수 있다. 글 안에는 {% include figure.html … %} 한 줄로 저장된다.
+ *   브라우저에서 줄이고 다시 저장해 EXIF(GPS 등)를 없애고, 파일명은 난수.
  *   올린 사진은 배포 전에도 미리보기에 바로 보인다(브라우저가 들고 있는 사본 사용).
  * - 초안은 이 기기의 브라우저(localStorage)에 자동 저장된다.
  */
@@ -124,6 +126,47 @@
    * 각 블록에 data-line(원문 줄 번호)을 달아, 미리보기 ↔ 원문 이동에 쓴다. */
   var localImgs = {};   // '/blog/assets/img/…' → blob: 주소 (방금 올려 아직 배포 전인 사진)
 
+  /* --- 사진 한 줄: {% include figure.html src="…" alt="…" caption="…" size="50" align="center" iw=".." ih=".." %} --- */
+  var FIG_RE = /^\s*\{%-?\s*include\s+figure\.html\s+([^%]*?)\s*-?%\}\s*$/;
+  var LEGACY_FIG_RE = /^\s*!\[([^\]]*)\]\(\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}\)\s*$/;
+  var ALIGNS = ['left', 'center', 'right', 'float-left', 'float-right'];
+  function clampSize(n) { n = Math.round(+n); return isNaN(n) ? 100 : Math.max(10, Math.min(100, n)); }
+  function parseAttrs(str) {
+    var o = {}, re = /(\w+)\s*=\s*"([^"]*)"/g, m;
+    while ((m = re.exec(str))) o[m[1]] = m[2];
+    return o;
+  }
+  function cleanAttr(v) {      // 따옴표·Liquid 기호는 줄 구조를 깨므로 안전한 글자로 바꾼다
+    return String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').replace(/"/g, "'").replace(/\{[{%]|[}%]\}/g, '').trim();
+  }
+  function figLineText(o) {
+    var a = ['src="' + o.src + '"', 'alt="' + cleanAttr(o.alt) + '"'];
+    if (o.caption) a.push('caption="' + cleanAttr(o.caption) + '"');
+    a.push('size="' + clampSize(o.size) + '"', 'align="' + (ALIGNS.indexOf(o.align) >= 0 ? o.align : 'center') + '"');
+    if (o.iw && o.ih) a.push('iw="' + parseInt(o.iw, 10) + '"', 'ih="' + parseInt(o.ih, 10) + '"');
+    return '{% include figure.html ' + a.join(' ') + ' %}';
+  }
+  function parseFigLine(line) {   // 사진 줄이면 값을, 아니면 null (예전 방식 ![설명]({{ '/경로' | relative_url }}) 한 줄도 인식)
+    var m = FIG_RE.exec(line);
+    if (m) {
+      var o = parseAttrs(m[1]);
+      if (!/^\/[\w\-.\/]+$/.test(o.src || '')) return null;
+      return { src: o.src, alt: o.alt || '', caption: o.caption || '', size: clampSize(o.size || 100),
+               align: ALIGNS.indexOf(o.align) >= 0 ? o.align : 'center', iw: o.iw, ih: o.ih };
+    }
+    var l = LEGACY_FIG_RE.exec(line);
+    if (l && /^\/[\w\-.\/]+$/.test(l[2])) return { src: l[2], alt: l[1], caption: '', size: 100, align: 'center' };
+    return null;
+  }
+  function escAttr(s) { return esc(String(s)).replace(/"/g, '&quot;'); }
+  function figureHtml(f, line) {
+    var src = localImgs[f.src] || (BASE + f.src);
+    return '<figure class="fig fig-' + f.align + '" style="width:' + f.size + '%" data-line="' + line + '">' +
+      '<img alt="' + escAttr(f.alt) + '" src="' + escAttr(src) + '">' +
+      (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') +
+      '<span class="fig-handle" title="끌어서 크기 조절"></span></figure>';
+  }
+
   function inline(s) {
     s = esc(s).replace(/"/g, '&quot;');
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (m, a, u) {
@@ -145,11 +188,14 @@
   }
   function renderMd(src) {
     // Jekyll의 {{ '/경로' | relative_url }} 를 실제 주소로: 방금 올린 사진은 브라우저 사본, 아니면 사이트 경로
+    var rawLines = src.replace(/\r\n?/g, '\n').split('\n');   // 사진 줄 판별용 원문
     src = src.replace(/\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}/g, function (m, p) { return localImgs[p] || (BASE + p); });
     var lines = src.replace(/\r\n?/g, '\n').split('\n'), out = '', i = 0, para = [], paraLine = 0, m;
     function flush() { if (para.length) { out += '<p data-line="' + paraLine + '">' + inline(para.join(' ')) + '</p>'; para = []; } }
     while (i < lines.length) {
       var ln = lines[i];
+      var fg = /^```/.test(ln) ? null : parseFigLine(rawLines[i]);
+      if (fg) { flush(); out += figureHtml(fg, i); i++; continue; }
       if (/^```/.test(ln)) {
         flush(); var start = i, code = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
@@ -199,8 +245,8 @@
       if (bmp.close) bmp.close();
       function toBlob(type, q) { return new Promise(function (r) { c.toBlob(r, type, q); }); }
       return toBlob('image/webp', 0.82).then(function (b) {
-        if (b && b.type === 'image/webp') return { blob: b, ext: 'webp' };
-        return toBlob('image/jpeg', 0.85).then(function (j) { return { blob: j, ext: 'jpg' }; });
+        if (b && b.type === 'image/webp') return { blob: b, ext: 'webp', w: c.width, h: c.height };
+        return toBlob('image/jpeg', 0.85).then(function (j) { return { blob: j, ext: 'jpg', w: c.width, h: c.height }; });
       });
     });
   }
@@ -289,6 +335,31 @@
     if (t[3]) shortcuts[t[3]] = t[2];
     toolbar.appendChild(b);
   });
+  /* --- 사진 조절 막대 --- */
+  var szRange = el('input', { type: 'range', min: '10', max: '100', step: '5', 'aria-label': '사진 크기' });
+  var szOut = el('output', { class: 'w-szout' });
+  var presetBtns = [25, 50, 75, 100].map(function (n) {
+    return el('button', { type: 'button', class: 'w-mini', 'data-size': String(n), text: n + '%' });
+  });
+  var ALIGN_DEFS = [
+    ['left', '왼쪽', '왼쪽에 두기'], ['center', '가운데', '가운데에 두기'], ['right', '오른쪽', '오른쪽에 두기'],
+    ['float-left', '◧ 글 감싸기', '사진은 왼쪽, 글은 오른쪽으로 흐름'], ['float-right', '글 감싸기 ◨', '사진은 오른쪽, 글은 왼쪽으로 흐름']
+  ];
+  var alignBtns = ALIGN_DEFS.map(function (d) {
+    return el('button', { type: 'button', class: 'w-mini', 'data-align': d[0], text: d[1], title: d[2] });
+  });
+  var altInsp = el('input', { type: 'text', maxlength: '120', placeholder: '사진 설명 (검색·접근성용, 꼭 적어 주세요)', 'aria-label': '사진 설명' });
+  var capIn = el('input', { type: 'text', maxlength: '120', placeholder: '캡션 (선택, 사진 아래에 보임)', 'aria-label': '캡션' });
+  var upBtn = el('button', { type: 'button', class: 'w-mini', text: '↑ 위로', title: '앞 문단 위로 옮기기' });
+  var downBtn = el('button', { type: 'button', class: 'w-mini', text: '↓ 아래로', title: '다음 문단 아래로 옮기기' });
+  var delBtn = el('button', { type: 'button', class: 'w-mini w-danger', text: '삭제', title: '이 사진을 글에서 지우기' });
+  function grp(label, nodes) { return el('div', { class: 'w-insp-group' }, [el('span', { class: 'w-insp-label', text: label })].concat(nodes)); }
+  var inspector = el('div', { class: 'w-inspector', hidden: 'hidden', role: 'group', 'aria-label': '사진 설정' }, [
+    el('div', { class: 'w-insp-row' }, [grp('크기', [szRange, szOut].concat(presetBtns)), grp('배치', alignBtns)]),
+    el('div', { class: 'w-insp-row' }, [altInsp, capIn, el('div', { class: 'w-insp-group' }, [upBtn, downBtn, delBtn])])
+  ]);
+  var tools = el('div', { class: 'w-tools' }, [toolbar, inspector]);
+
   var tabWrite = el('button', { type: 'button', class: 'w-tab is-on', text: '쓰기' });
   var tabPrev = el('button', { type: 'button', class: 'w-tab', text: '미리보기' });
   var tabs = el('div', { class: 'w-tabs' }, [tabWrite, tabPrev]);
@@ -307,7 +378,7 @@
   var toastEl = el('div', { class: 'w-toast', role: 'status', 'aria-live': 'polite' });
 
   var app = el('div', { class: 'w-app', hidden: 'hidden', 'data-view': 'write' }, [
-    top, noticeEl, titleIn, meta, summaryBox, tabs, toolbar, panes, bottom, fileIn
+    top, noticeEl, titleIn, meta, summaryBox, tabs, tools, panes, bottom, fileIn
   ]);
   root.appendChild(login);
   root.appendChild(app);
@@ -504,11 +575,11 @@
     var ins = lead + text + '\n\n';
     replaceRange(s, e, ins, s + ins.length, s + ins.length);
   }
-  function replaceInBody(from, to, selectAlt) {
+  function replaceInBody(from, to) {
     var v = bodyIn.value, idx = v.indexOf(from);
-    if (idx < 0) return;
+    if (idx < 0) return -1;
     replaceRange(idx, idx + from.length, to, idx + to.length, idx + to.length);
-    if (selectAlt) { bodyIn.focus(); bodyIn.setSelectionRange(idx + 2, idx + 2); }   // 대괄호 안에서 바로 설명을 쓸 수 있게
+    return idx;
   }
   function uploadOne(file) {
     var id = 'up-' + (++uploadSeq) + '-' + randId();
@@ -523,11 +594,16 @@
         return api({ action: 'image', key: key, path: path, b64: b64 });
       }).then(function () {
         try { localImgs['/' + path] = URL.createObjectURL(r.blob); } catch (e) { /* 미리보기만 못 볼 뿐 */ }
-        replaceInBody(placeholder, "![]({{ '/" + path + "' | relative_url }})", true);
-        toast('사진을 넣었습니다. [ ] 안에 사진 설명을 입력하세요.', 'ok');
+        var idx = replaceInBody(placeholder, figLineText({ src: '/' + path, alt: '', caption: '', size: 100, align: 'center', iw: r.w, ih: r.h }));
+        if (idx >= 0) {            // 방금 넣은 사진을 선택하고 사진 설명 칸으로 이동
+          selectLine(bodyIn.value.slice(0, idx).split('\n').length - 1);
+          updateInspector(true);
+          try { altInsp.focus(); } catch (e2) { /* 무시 */ }
+        }
+        toast('사진을 넣었습니다. 위 막대에서 크기·배치·설명을 조절하세요.', 'ok');
       });
     }).catch(function (err) {
-      replaceInBody(placeholder, '', false);
+      replaceInBody(placeholder, '');
       toast(err && err.message === 'bad image' ? '이 사진은 올릴 수 없습니다. (형식·용량)' : errText(err), 'err');
     });
   }
@@ -554,6 +630,128 @@
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); uploadImages(e.dataTransfer.files); }
   });
 
+  /* ====================== 사진 조절 (크기·배치·설명·위치) ====================== */
+  var figLine = -1;    // 조절 막대가 가리키는 원문 줄
+  function lineStart(n) {
+    var v = bodyIn.value, off = 0;
+    for (var i = 0; i < n; i++) { var nl = v.indexOf('\n', off); if (nl < 0) return v.length; off = nl + 1; }
+    return off;
+  }
+  function lineEndOf(n) { var nl = bodyIn.value.indexOf('\n', lineStart(n)); return nl < 0 ? bodyIn.value.length : nl; }
+  function getLine(n) { return bodyIn.value.slice(lineStart(n), lineEndOf(n)); }
+  function selectLine(n) { bodyIn.setSelectionRange(lineStart(n), lineEndOf(n)); }
+  function scrollEditorTo(n) {
+    var lh = parseFloat(getComputedStyle(bodyIn).lineHeight) || 24;
+    bodyIn.scrollTop = Math.max(0, n * lh - bodyIn.clientHeight / 3);
+  }
+  function setLine(n, text) {      // 입력칸의 포커스를 빼앗지 않고 한 줄만 바꾼다 (이 변경은 Ctrl+Z로 되돌릴 수 없다)
+    bodyIn.setRangeText(text, lineStart(n), lineEndOf(n), 'preserve');
+    fire();
+  }
+  function applyFig(patch, line) {
+    var n = line == null ? figLine : line;
+    if (n < 0) return;
+    var cur = parseFigLine(getLine(n));
+    if (!cur) { hideInspector(); return; }
+    var next = {};
+    Object.keys(cur).forEach(function (k) { next[k] = cur[k]; });
+    Object.keys(patch).forEach(function (k) { next[k] = patch[k]; });
+    setLine(n, figLineText(next));
+  }
+  function hideInspector() { figLine = -1; inspector.hidden = true; }
+  function syncInspector(f) {
+    szRange.value = f.size; szOut.textContent = f.size + '%';
+    presetBtns.forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-size') === f.size); });
+    alignBtns.forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-align') === f.align); });
+    if (document.activeElement !== altInsp) altInsp.value = f.alt;
+    if (document.activeElement !== capIn) capIn.value = f.caption;
+  }
+  function updateInspector(force) {
+    if (app.hidden) return;
+    var inBody = document.activeElement === bodyIn;
+    if (!inBody && force !== true && figLine >= 0 && !inspector.hidden) {   // 조절 막대에서 작업 중이면 그 사진 줄을 계속 따른다
+      var cur = parseFigLine(getLine(figLine));
+      if (cur) syncInspector(cur); else hideInspector();
+      return;
+    }
+    var L = caretLine(), f = parseFigLine(getLine(L));
+    if (f) { figLine = L; inspector.hidden = false; syncInspector(f); }
+    else if (force === true || inBody) hideInspector();
+  }
+  szRange.addEventListener('input', function () { applyFig({ size: +szRange.value }); });
+  presetBtns.forEach(function (b) { b.addEventListener('click', function () { applyFig({ size: +b.getAttribute('data-size') }); }); });
+  alignBtns.forEach(function (b) { b.addEventListener('click', function () { applyFig({ align: b.getAttribute('data-align') }); }); });
+  altInsp.addEventListener('input', function () { applyFig({ alt: altInsp.value }); });
+  capIn.addEventListener('input', function () { applyFig({ caption: capIn.value }); });
+  [altInsp, capIn].forEach(function (n) {
+    n.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); bodyIn.focus(); } });
+  });
+  delBtn.addEventListener('click', function () {
+    if (figLine < 0 || !window.confirm('이 사진을 글에서 지울까요?\n(올려 둔 파일은 저장소에 남아 있습니다)')) return;
+    var v = bodyIn.value, s0 = lineStart(figLine), e0 = lineEndOf(figLine);
+    if (v.charAt(e0) === '\n') e0++;
+    if (v.charAt(e0) === '\n') e0++;
+    bodyIn.setRangeText('', s0, e0, 'start');
+    fire(); hideInspector(); bodyIn.focus();
+  });
+  function moveFig(dir) {      // 앞/뒤 문단(빈 줄로 구분된 덩어리)과 자리를 바꾼다. 코드 블록 안으로는 들어가지 않는다
+    if (figLine < 0) return;
+    var lines = bodyIn.value.split('\n'), n = lines.length, L = figLine, fenced = [], inF = false, i;
+    for (i = 0; i < n; i++) {
+      if (/^```/.test(lines[i])) { fenced[i] = true; inF = !inF; } else fenced[i] = inF;
+    }
+    function blockStart(j) { var a = j; while (a > 0 && (lines[a - 1].trim() !== '' || (fenced[a - 1] && fenced[a]))) a--; return a; }
+    function blockEnd(j) { var b = j; while (b < n - 1 && (lines[b + 1].trim() !== '' || (fenced[b + 1] && fenced[b]))) b++; return b; }
+    var fig = lines[L], out, newIdx;
+    if (dir < 0) {
+      var j = L - 1; while (j >= 0 && lines[j].trim() === '') j--;
+      if (j < 0) { toast('맨 위입니다.'); return; }
+      var ps = blockStart(j), pe = blockEnd(j);
+      var before = lines.slice(0, ps), block = lines.slice(ps, pe + 1), after = lines.slice(L + 1);
+      out = before.concat([fig, '']).concat(block);
+      if (after.length && after[0].trim() !== '') out.push('');
+      out = out.concat(after); newIdx = before.length;
+    } else {
+      var k = L + 1; while (k < n && lines[k].trim() === '') k++;
+      if (k >= n) { toast('맨 아래입니다.'); return; }
+      var ns = blockStart(k), ne = blockEnd(k);
+      var before2 = lines.slice(0, L), block2 = lines.slice(ns, ne + 1), rest = lines.slice(ne + 1);
+      out = before2.concat(block2).concat(['', fig]);
+      if (rest.length && rest[0].trim() !== '') out.push('');
+      out = out.concat(rest); newIdx = before2.length + block2.length + 1;
+    }
+    bodyIn.setRangeText(out.join('\n'), 0, bodyIn.value.length, 'preserve');
+    figLine = newIdx; selectLine(newIdx);
+    fire();
+    followCaret(true);
+    scrollEditorTo(newIdx);
+  }
+  upBtn.addEventListener('click', function () { moveFig(-1); });
+  downBtn.addEventListener('click', function () { moveFig(1); });
+
+  // 미리보기에서 사진 모서리를 끌어 크기 조절 (5% 단위)
+  preview.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest && e.target.closest('.fig-handle');
+    if (!h) return;
+    e.preventDefault(); e.stopPropagation();
+    var fig = h.parentNode, line = +fig.getAttribute('data-line'), cont = preview.querySelector('.content');
+    var f0 = parseFigLine(getLine(line));
+    if (!cont || !f0) return;
+    var cw = cont.getBoundingClientRect().width || 1, r0 = fig.getBoundingClientRect(), cur = f0.size;
+    var fromRight = f0.align === 'right' || f0.align === 'float-right', mid = r0.left + r0.width / 2;
+    try { h.setPointerCapture(e.pointerId); } catch (x) { /* 무시 */ }
+    function move(ev) {
+      var w = fromRight ? (r0.right - ev.clientX) / cw * 100 : (f0.align === 'center' ? 2 * (ev.clientX - mid) / cw * 100 : (ev.clientX - r0.left) / cw * 100);
+      cur = clampSize(Math.round(w / 5) * 5);
+      fig.style.width = cur + '%';
+    }
+    function up() {
+      h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+      if (cur !== f0.size) applyFig({ size: cur }, line);
+    }
+    h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+  });
+
   /* ====================== 실시간 미리보기 · 점검 ====================== */
   function renderPreview() {
     var f = readFields();
@@ -565,15 +763,16 @@
     preview.innerHTML = head + '<div class="content">' + body + '</div>';
     prevPane.scrollTop = keepTop;
     followCaret();
+    updateInspector();
   }
   function caretLine() { return bodyIn.value.slice(0, bodyIn.selectionStart).split('\n').length - 1; }
-  function followCaret() {
+  function followCaret(force) {
     var L = caretLine(), best = null;
     [].forEach.call(preview.querySelectorAll('[data-line]'), function (b) {
       b.classList.remove('is-active');
       if (+b.getAttribute('data-line') <= L) best = b;
     });
-    if (!best || document.activeElement !== bodyIn) return;
+    if (!best || (force !== true && document.activeElement !== bodyIn)) return;
     best.classList.add('is-active');
     var t = best.offsetTop, h = best.offsetHeight, v = prevPane.scrollTop, ch = prevPane.clientHeight;
     if (t < v + 8) prevPane.scrollTop = Math.max(0, t - 24);
@@ -587,6 +786,7 @@
     bodyIn.setSelectionRange(off, off + (lines[n] || '').length);
     var lh = parseFloat(getComputedStyle(bodyIn).lineHeight) || 24;
     bodyIn.scrollTop = Math.max(0, n * lh - bodyIn.clientHeight / 3);
+    updateInspector(true);
   }
   preview.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a'); if (a) e.preventDefault();
@@ -596,7 +796,7 @@
   preview.addEventListener('error', function (e) {      // 아직 배포 전이거나 경로가 잘못된 사진
     if (e.target && e.target.tagName === 'IMG') { e.target.classList.add('is-broken'); e.target.title = '사진을 불러오지 못했습니다 (배포 전이면 1~2분 뒤 보입니다)'; }
   }, true);
-  ['keyup', 'click', 'focus'].forEach(function (ev) { bodyIn.addEventListener(ev, followCaret); });
+  ['keyup', 'click', 'focus'].forEach(function (ev) { bodyIn.addEventListener(ev, function () { followCaret(); updateInspector(); }); });
   bodyIn.addEventListener('scroll', function () {       // 직접 스크롤할 때 미리보기도 비율로 따라가기
     if (Date.now() - lastTyped < 400 || document.activeElement !== bodyIn && false) return;
     var r = bodyIn.scrollTop / Math.max(1, bodyIn.scrollHeight - bodyIn.clientHeight);
@@ -609,7 +809,8 @@
     out.push([f.summary.length >= 40 && f.summary.length <= 160, f.summary ? '요약 ' + f.summary.length + '자' + (f.summary.length >= 40 && f.summary.length <= 160 ? '' : ' (권장 40~160)') : '요약 없음']);
     var needHead = len > 600 && !/^#{2,3}\s/m.test(f.body);
     out.push([!needHead, needHead ? '소제목(##) 없음' : '구조 OK']);
-    var noAlt = (f.body.match(/!\[\s*\]\(/g) || []).length;
+    var noAlt = 0;
+    f.body.split('\n').forEach(function (l) { var g = parseFigLine(l); if (g ? !g.alt.trim() : /!\[\s*\]\(/.test(l)) noAlt++; });
     out.push([noAlt === 0, noAlt ? '사진 설명 ' + noAlt + '개 비어 있음' : '사진 설명 OK', noAlt ? 'alt' : null]);
     out.push([len >= 300, len >= 300 ? '본문 ' + len + '자' : '본문이 짧습니다 (' + len + '자)']);
     return out;
@@ -627,14 +828,17 @@
     statsEl.textContent = chars.toLocaleString('ko-KR') + '자 · 약 ' + Math.max(1, Math.ceil(chars / 500)) + '분';
   }
   function jumpToMissingAlt() {
-    var m = /!\[\s*\]\(/.exec(bodyIn.value);
-    if (!m) return;
-    setView('write'); bodyIn.focus();
-    bodyIn.setSelectionRange(m.index + 2, m.index + 2);
-    var n = bodyIn.value.slice(0, m.index).split('\n').length - 1;
-    var lh = parseFloat(getComputedStyle(bodyIn).lineHeight) || 24;
-    bodyIn.scrollTop = Math.max(0, n * lh - bodyIn.clientHeight / 3);
-    toast('[ ] 안에 사진 설명을 입력하세요.');
+    var lines = bodyIn.value.split('\n'), n = -1;
+    for (var k = 0; k < lines.length; k++) {
+      var g = parseFigLine(lines[k]);
+      if (g ? !g.alt.trim() : /!\[\s*\]\(/.test(lines[k])) { n = k; break; }
+    }
+    if (n < 0) return;
+    setView('write');
+    scrollEditorTo(n);
+    if (parseFigLine(lines[n])) { selectLine(n); updateInspector(true); altInsp.focus(); }
+    else { bodyIn.focus(); var c = lineStart(n) + lines[n].indexOf('[') + 1; bodyIn.setSelectionRange(c, c); }
+    toast('사진 설명을 입력하세요.');
   }
   function updateSlugHint() {
     var s = slugIn.value.trim(), d = dateIn.value || kstDate();

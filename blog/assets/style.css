@@ -62,6 +62,18 @@ a{color:inherit}
 .content a{text-decoration:underline;text-underline-offset:3px}
 .content img{border-radius:4px}
 
+/* figures (사진 크기·정렬) */
+.fig{margin:1.5em auto;max-width:100%}
+.fig img{display:block;width:100%;height:auto;border-radius:4px}
+.fig-left{margin-left:0;margin-right:auto}
+.fig-center{margin-left:auto;margin-right:auto}
+.fig-right{margin-left:auto;margin-right:0}
+.fig-float-left{float:left;margin:.35em 1.4em .9em 0}
+.fig-float-right{float:right;margin:.35em 0 .9em 1.4em}
+.fig figcaption{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted);text-align:center}
+.content::after{content:"";display:block;clear:both}
+@media(max-width:560px){.fig-float-left,.fig-float-right{float:none;width:100%!important;margin:1.5em auto}}
+
 /* writer */
 [hidden]{display:none!important}
 body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
@@ -113,7 +125,8 @@ body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
 .writer .w-tagx:hover{color:var(--text)}
 
 /* writer: toolbar, panes */
-.w-toolbar{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:6px 6px 0 0;background:#f3f3ef;margin-bottom:-14px;overflow-x:auto}
+.w-toolbar{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:6px 6px 0 0;background:#f3f3ef;overflow-x:auto}
+.w-tools{margin-bottom:-14px}
 .writer .w-tool{flex:none;background:#fff;color:var(--text);border:1px solid var(--line);padding:5px 11px;font-size:14px;border-radius:5px}
 .writer .w-tool:hover{background:#eeeee9}
 .w-tabs{display:none;gap:0;border:1px solid var(--text);border-radius:6px;overflow:hidden;align-self:flex-start}
@@ -127,6 +140,26 @@ body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
 .w-prevpane{overflow:auto;padding:18px 22px;background:#fff}
 .w-drop{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(38,50,56,.1);border:2px dashed var(--text);font-size:18px;pointer-events:none}
 .w-editpane.is-drop .w-drop{display:flex}
+
+/* writer: 사진 조절 막대 */
+.w-inspector{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-top:none;background:#fffbea}
+.w-insp-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.w-insp-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.w-insp-label{font-size:12px;font-weight:600;color:var(--muted)}
+.w-inspector input[type=range]{width:150px;accent-color:#263238}
+.w-szout{min-width:40px;font-size:13px;font-variant-numeric:tabular-nums}
+.writer .w-mini{padding:4px 10px;font-size:13px;line-height:1.4;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:5px}
+.writer .w-mini:hover{background:#eeeee9}
+.writer .w-mini.is-on{background:var(--text);color:#fff;border-color:var(--text)}
+.writer .w-mini.w-danger{color:#9b2c2c;border-color:#e4c9c9}
+.w-inspector input[type=text]{flex:1;width:auto;min-width:170px;height:38px;font-size:14px;padding:6px 10px}
+
+/* writer: 미리보기 안 사진 */
+.w-preview .fig{position:relative}
+.w-preview .fig.is-active{outline:2px solid #4a90d9;outline-offset:2px;box-shadow:none;background:transparent}
+.fig-handle{display:none;position:absolute;right:-8px;bottom:-8px;width:18px;height:18px;border-radius:50%;background:#263238;border:2px solid #fff;cursor:nwse-resize;touch-action:none;z-index:2}
+.fig-right .fig-handle,.fig-float-right .fig-handle{left:-8px;right:auto;cursor:nesw-resize}
+.w-preview .fig:hover .fig-handle,.w-preview .fig.is-active .fig-handle{display:block}
 
 /* writer: preview */
 .w-preview h1{font-size:28px}
@@ -160,6 +193,8 @@ body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
   .w-editpane{border-right:none}
   .w-app[data-view=write] .w-prevpane{display:none}
   .w-app[data-view=preview] .w-editpane{display:none}
-  .w-toolbar{margin-bottom:0;border-radius:6px 6px 0 0}
+  .w-tools{margin-bottom:0}
+  .w-toolbar{border-radius:6px 6px 0 0}
+  .w-insp-row{gap:8px}
   .writer input.w-title{font-size:24px}
 }

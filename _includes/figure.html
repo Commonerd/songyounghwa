@@ -1,0 +1,8 @@
+{%- assign fig_size = include.size | default: 100 -%}
+{%- assign fig_align = include.align | default: 'center' -%}
+<figure class="fig fig-{{ fig_align }}" style="width:{{ fig_size }}%">
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async"{% if include.iw and include.ih %} width="{{ include.iw }}" height="{{ include.ih }}"{% endif %}>
+  {%- if include.caption and include.caption != "" %}
+  <figcaption>{{ include.caption | escape }}</figcaption>
+  {%- endif %}
+</figure>
