@@ -7,6 +7,11 @@ baseurl: "/songyounghwa"
 permalink: /blog/:year/:month/:title/
 timezone: Asia/Seoul
 markdown: kramdown
+# 글 목록 페이지 나누기 (jekyll-paginate: 첫 페이지 /blog/, 이후 /blog/page2/ …). blog/index.html 이 템플릿입니다.
+plugins:
+  - jekyll-paginate
+paginate: 10
+paginate_path: "/blog/page:num/"
 # 앱스크립트 웹 앱 배포 URL(댓글 + 글쓰기 공용). 넣으면 모든 글에 댓글창이, /blog/write/ 에 글쓰기 화면이 켜집니다. 비우면 둘 다 꺼집니다.
 comments_endpoint: "https://script.google.com/macros/s/AKfycbyZeVYASzG223YD83CNjYNvudzr7VFIvZCz2SA-UQUhZzHsZ4d0fe8CYT23W6Wrs0NQkw/exec"
 exclude:

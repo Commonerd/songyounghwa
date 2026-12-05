@@ -12,4 +12,5 @@ layout: blog
 <p class="back"><a href="{{ '/blog/' | relative_url }}">← 글 목록</a></p>
 {% if site.comments_endpoint != "" %}
 <script src="{{ '/blog/comments.js' | relative_url }}" data-post="{{ page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
+<script src="{{ '/blog/stats.js' | relative_url }}" data-post="{{ page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
 {% endif %}

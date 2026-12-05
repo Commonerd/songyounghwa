@@ -4,6 +4,7 @@
  * 구글시트의 확장 프로그램 → Apps Script에 붙여 넣어 사용. (설정 방법은 blog/README.md 참고)
  *
  * [댓글] 시트 `comments` 탭에 한 줄씩 쌓는다. hidden 칸을 체크하면 화면에서 사라진다(삭제 아님).
+ * [조회수] 시트 `views` 탭에 글별 조회수를 센다(로그인 없음, 중복·남용 제한). 글 목록의 조회수·댓글수·인기글이 이 값을 쓴다.
  * [발행] 글쓰기 페이지(/blog/write/)가 ADMIN_KEY와 함께 보내면, GitHub 저장소에 마크다운/이미지를 커밋한다.
  *        GitHub 토큰은 이 스크립트의 속성에만 있고 브라우저로 나가지 않는다.
  *
@@ -22,6 +23,12 @@ const MIN_TEXT = 2;
 const MIN_FILL_MS = 3000;          // 폼이 열린 뒤 이보다 빨리 제출하면 봇으로 간주
 const MAX_PER_POST_PER_MIN = 10;   // 글 하나당 분당 저장 횟수
 const MAX_WRITES_PER_MIN = 120;    // 전체 분당 저장 횟수 (글별 제한과 별개의 안전장치)
+const VIEWS_SHEET = 'views';
+const POST_URL_RE = /^\/blog\/\d{4}\/\d{2}\/[a-z0-9][a-z0-9-]{0,80}\/$/;   // 글 주소(page.url) 형식만 받는다
+const MAX_VIEWS_PER_POST_PER_MIN = 60;
+const MAX_VIEWS_PER_MIN = 600;
+const MAX_VIEW_ROWS = 1000;        // 조회수 행 수 상한(엉뚱한 주소로 시트가 부풀지 않게)
+const STATS_CACHE_SEC = 60;        // 조회수·댓글수 응답 캐시(초)
 const LIST_CACHE_SEC = 30;         // 목록 응답 캐시(초). 숨김 처리는 최대 이만큼 늦게 반영된다.
 
 // ---- 발행(GitHub) ----
@@ -63,8 +70,9 @@ function clean_(v, max) {
   return s;
 }
 
-/** 읽기: ?post=글ID → 숨기지 않은 댓글 목록(오래된 순) */
+/** 읽기: ?post=글ID → 숨기지 않은 댓글 목록(오래된 순), ?stats=1 → 글별 조회수·댓글수 */
 function doGet(e) {
+  if (e && e.parameter && e.parameter.stats) return statsResponse_();
   const post = String((e && e.parameter && e.parameter.post) || '').slice(0, 200);
   if (!post) return json_({ ok: false, error: 'post required' });
 
@@ -103,6 +111,7 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: 'bad json' });
   }
+  if (d && d.action === 'view') return json_(handleView_(d));   // 누구나(키 없음)
   if (d && d.action) {
     try {
       return json_(handleAdmin_(d));
@@ -165,6 +174,82 @@ function handleComment_(d) {
     lock.releaseLock();
   }
   return json_({ ok: true, official: official });
+}
+
+/* ======================== 조회수 · 통계 ======================== */
+
+function getViewsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(VIEWS_SHEET);
+  if (!sh) sh = ss.insertSheet(VIEWS_SHEET);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(['post', 'views']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+/** {action:'view', post:'/blog/2026/12/슬러그/'} → 그 글의 조회수 +1. 브라우저가 글당 24시간에 한 번만 보낸다. */
+function handleView_(d) {
+  const post = String(d.post || '');
+  if (!POST_URL_RE.test(post)) return { ok: false, error: 'bad post' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false, error: 'busy' };
+  try {
+    const cache = CacheService.getScriptCache();
+    const minute = Math.floor(Date.now() / 60000);
+    const pb = 'vp' + minute + ':' + post, ab = 'va' + minute;
+    const pc = Number(cache.get(pb) || 0), ac = Number(cache.get(ab) || 0);
+    if (pc >= MAX_VIEWS_PER_POST_PER_MIN || ac >= MAX_VIEWS_PER_MIN) return { ok: false, error: 'too many requests' };
+    cache.put(pb, String(pc + 1), 120);
+    cache.put(ab, String(ac + 1), 120);
+
+    const sh = getViewsSheet_();
+    const last = sh.getLastRow();
+    let row = 0;
+    if (last > 1) {
+      const f = sh.getRange(2, 1, last - 1, 1).createTextFinder(post).matchEntireCell(true).findNext();
+      if (f) row = f.getRow();
+    }
+    if (row) {
+      const cell = sh.getRange(row, 2);
+      cell.setValue((Number(cell.getValue()) || 0) + 1);
+    } else {
+      if (last >= MAX_VIEW_ROWS) return { ok: false, error: 'full' };
+      sh.appendRow([post, 1]);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+/** 글별 조회수·댓글수. 응답 예: {ok:true, stats:{'/blog/…/':{v:12,c:3}}} */
+function statsResponse_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('stats');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+
+  const stats = {};
+  const at = function (post) { return stats[post] || (stats[post] = { v: 0, c: 0 }); };
+
+  const vs = getViewsSheet_();
+  const vn = vs.getLastRow() - 1;
+  if (vn > 0) {
+    vs.getRange(2, 1, vn, 2).getValues().forEach(function (r) {
+      if (POST_URL_RE.test(String(r[0]))) at(String(r[0])).v = Number(r[1]) || 0;
+    });
+  }
+  const cs = getSheet_();
+  const cn = cs.getLastRow() - 1;
+  if (cn > 0) {
+    cs.getRange(2, 1, cn, HEADERS.length).getValues().forEach(function (r) {
+      if (r[5] !== true && POST_URL_RE.test(String(r[1]))) at(String(r[1])).c += 1;
+    });
+  }
+  const body = JSON.stringify({ ok: true, stats: stats });
+  cache.put( 'stats', body, STATS_CACHE_SEC);
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
 }
 
 /* ======================== 발행 (관리자 전용) ======================== */

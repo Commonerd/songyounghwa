@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- assign page_title = site.title -%}
 {%- if page.title -%}{%- capture page_title %}{{ page.title }} · {{ site.title }}{% endcapture -%}{%- endif -%}
+{%- if paginator.page > 1 -%}{%- capture page_title %}{{ site.title }} · {{ paginator.page }}페이지{% endcapture -%}{%- endif -%}
 {%- assign desc = page.description | default: page.summary | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 -%}
 {%- assign canonical = page.url | absolute_url -%}
 <title>{{ page_title }}</title>

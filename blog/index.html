@@ -1,11 +1,59 @@
 ---
 layout: blog
 ---
+{%- if site.comments_endpoint != "" and paginator.page == 1 %}
+<section id="popular" class="popular" data-base="{{ site.baseurl }}" hidden></section>
+<script type="application/json" id="post-index">[{% for post in site.posts %}{"u":{{ post.url | jsonify }},"t":{{ post.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+{%- endif %}
 <ul class="post-list">
-{% for post in site.posts %}
-  <li>
-    <span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+{% for post in paginator.posts %}
+  {%- comment -%} 대표 사진: front matter의 thumbnail(예: /blog/assets/img/2026-12/x.webp)이 우선, 없으면 본문의 첫 사진 {%- endcomment -%}
+  {%- assign thumb = '' -%}
+  {%- if post.thumbnail -%}
+    {%- assign thumb = post.thumbnail | relative_url -%}
+  {%- else -%}
+    {%- assign imgs = post.content | split: '<img ' -%}
+    {%- if imgs.size > 1 -%}
+      {%- assign srcs = imgs[1] | split: 'src="' -%}
+      {%- if srcs.size > 1 -%}{%- assign thumb = srcs[1] | split: '"' | first -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif %}
+  <li data-post="{{ post.url }}">
+    <div class="item-main">
+      <a class="item-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <div class="item-meta"><span class="date">{{ post.date | date: "%Y.%m.%d" }}</span></div>
+    </div>
+    {%- if thumb != '' %}
+    <a class="thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" width="72" height="72" loading="lazy" decoding="async"></a>
+    {%- endif %}
   </li>
 {% endfor %}
 </ul>
+{%- if paginator.total_pages > 1 %}
+<nav class="pager" aria-label="글 목록 페이지">
+  {%- if paginator.page > 1 %}
+    {%- if paginator.page == 2 %}{% assign prev_path = '/blog/' %}{% else %}{% capture prev_path %}/blog/page{{ paginator.page | minus: 1 }}/{% endcapture %}{% endif %}
+  <a class="pager-prev" href="{{ prev_path | relative_url }}" rel="prev">← 최근 글</a>
+  {%- else %}
+  <span class="pager-prev is-off">← 최근 글</span>
+  {%- endif %}
+  <span class="pager-pages">
+  {%- for n in (1..paginator.total_pages) %}
+    {%- if n == 1 %}{% assign n_path = '/blog/' %}{% else %}{% capture n_path %}/blog/page{{ n }}/{% endcapture %}{% endif %}
+    {%- if n == paginator.page %}
+    <span class="is-current" aria-current="page">{{ n }}</span>
+    {%- else %}
+    <a href="{{ n_path | relative_url }}">{{ n }}</a>
+    {%- endif %}
+  {%- endfor %}
+  </span>
+  {%- if paginator.page < paginator.total_pages %}
+  <a class="pager-next" href="{{ '/blog/page' | append: paginator.next_page | append: '/' | relative_url }}" rel="next">이전 글 →</a>
+  {%- else %}
+  <span class="pager-next is-off">이전 글 →</span>
+  {%- endif %}
+</nav>
+{%- endif %}
+{%- if site.comments_endpoint != "" %}
+<script src="{{ '/blog/stats.js' | relative_url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
+{%- endif %}
