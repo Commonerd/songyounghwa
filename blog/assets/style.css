@@ -301,9 +301,19 @@ body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
   .w-prevpane{padding:14px}
   .w-inspector{padding:8px}
   .w-insp-row{gap:8px 12px}
-  .w-inspector input[type=range]{width:120px}
-  .w-inspector input[type=text]{min-width:0;flex:1 1 100%}
+  .w-inspector{gap:10px}
+  .w-insp-row{flex-direction:column;align-items:stretch}
+  .w-insp-group{gap:6px}
+  .w-insp-label{flex:0 0 100%}
+  .w-inspector input[type=range]{flex:1 1 calc(100% - 52px);width:auto;min-width:0}
+  .w-inspector .w-szout{flex:none;min-width:38px;text-align:right}
+  .w-inspector [data-size]{flex:1 1 20%;padding-left:4px;padding-right:4px}
+  .w-inspector [data-align]{flex:1 1 30%;padding-left:4px;padding-right:4px;white-space:nowrap}
+  .w-inspector .w-mini:not([data-size]):not([data-align]){flex:1 1 0;padding-left:4px;padding-right:4px;white-space:nowrap}
+  .w-inspector input[type=text]{min-width:0;flex:1 1 100%;width:100%}
   .writer .w-mini{padding:6px 11px;font-size:14px}
+  .w-notice{position:relative;padding-right:40px}
+  .writer .w-notice .w-x{position:absolute;top:4px;right:4px;margin:0;padding:4px 10px}
   .w-bottom{gap:8px}
   .w-login .w-row>input{min-width:0;flex:1 1 100%}
   .w-visual .vb-raw:not(.vb-fig):hover::after{display:none}
