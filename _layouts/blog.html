@@ -9,7 +9,11 @@
 {%- assign canonical = page.url | absolute_url -%}
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ desc | escape }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- else %}
 <link rel="canonical" href="{{ canonical }}">
+{%- endif %}
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="{% if page.layout == 'blog-post' %}article{% else %}website{% endif %}">

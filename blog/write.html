@@ -1,0 +1,12 @@
+---
+layout: blog
+title: 글쓰기
+permalink: /blog/write/
+noindex: true
+---
+<div id="writer" class="writer"><noscript>글쓰기에는 JavaScript가 필요합니다.</noscript></div>
+{% if site.comments_endpoint != "" %}
+<script src="{{ '/blog/write.js' | relative_url }}" data-endpoint="{{ site.comments_endpoint }}" data-baseurl="{{ site.baseurl }}" defer></script>
+{% else %}
+<p>루트 <code>_config.yml</code>의 <code>comments_endpoint</code>에 앱스크립트 웹 앱 주소를 넣어야 글쓰기를 쓸 수 있습니다.</p>
+{% endif %}

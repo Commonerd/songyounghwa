@@ -1,8 +1,18 @@
 /** @OnlyCurrentDoc */
 /**
- * 블로그 댓글 API (blog-comments-api)
+ * 블로그 API (blog-api): 댓글 + 글 발행을 한 웹 앱에서 처리한다.
  * 구글시트의 확장 프로그램 → Apps Script에 붙여 넣어 사용. (설정 방법은 blog/README.md 참고)
- * 댓글은 덮어쓰지 않고 한 줄씩 쌓는다. 시트의 hidden 칸을 체크하면 화면에서 사라진다(삭제 아님).
+ *
+ * [댓글] 시트 `comments` 탭에 한 줄씩 쌓는다. hidden 칸을 체크하면 화면에서 사라진다(삭제 아님).
+ * [발행] 글쓰기 페이지(/blog/write/)가 ADMIN_KEY와 함께 보내면, GitHub 저장소에 마크다운/이미지를 커밋한다.
+ *        GitHub 토큰은 이 스크립트의 속성에만 있고 브라우저로 나가지 않는다.
+ *
+ * 스크립트 속성(프로젝트 설정 → 스크립트 속성)
+ *   ADMIN_KEY     (필수) 글쓴이 키. 길고 임의의 문자열. 댓글의 "글쓴이" 표시와 글 발행 모두에 쓰인다.
+ *   GITHUB_TOKEN  (발행용) 이 저장소 하나에만 Contents 읽기/쓰기를 준 fine-grained 토큰
+ *   GITHUB_REPO   (선택) 기본 Commonerd/songyounghwa
+ *   GITHUB_BRANCH (선택) 기본 master
+ *   COMMIT_NAME, COMMIT_EMAIL (선택) 커밋 작성자. 기본은 noreply 주소
  */
 const SHEET_NAME = 'comments';
 const HEADERS = ['time', 'post', 'name', 'text', 'official', 'hidden'];
@@ -14,7 +24,19 @@ const MAX_PER_POST_PER_MIN = 10;   // 글 하나당 분당 저장 횟수
 const MAX_WRITES_PER_MIN = 120;    // 전체 분당 저장 횟수 (글별 제한과 별개의 안전장치)
 const LIST_CACHE_SEC = 30;         // 목록 응답 캐시(초). 숨김 처리는 최대 이만큼 늦게 반영된다.
 
-/** 처음 한 번 편집기에서 실행: 시트와 머리글 생성 + 권한 승인 */
+// ---- 발행(GitHub) ----
+const GH_API = 'https://api.github.com';
+const DEFAULT_REPO = 'Commonerd/songyounghwa';
+const DEFAULT_BRANCH = 'master';
+const DEFAULT_COMMIT_NAME = 'Commonerd';
+const DEFAULT_COMMIT_EMAIL = '92278529+Commonerd@users.noreply.github.com';
+const POST_PATH_RE = /^_posts\/\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,80}\.md$/;
+const IMAGE_PATH_RE = /^blog\/assets\/img\/\d{4}-\d{2}\/[a-z0-9][a-z0-9._-]{0,80}\.(jpg|png|webp|gif)$/;
+const MAX_POST_CHARS = 200000;
+const MAX_IMAGE_B64 = 3500000;     // base64 문자 수 (원본 약 2.6MB)
+const MAX_ADMIN_FAILS = 10;        // 10분당 키 오류 허용 횟수. 넘으면 잠시 잠근다.
+
+/** 처음 한 번(그리고 코드를 바꿔 새 권한이 필요할 때마다) 편집기에서 실행: 시트 생성 + 권한 승인 */
 function setup() {
   getSheet_();
 }
@@ -69,7 +91,11 @@ function doGet(e) {
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** 쓰기: {post, name, text, website(허니팟), t(폼 열린 뒤 경과 ms), key?} */
+/**
+ * 쓰기. 본문 JSON에 action이 있으면 글 발행(관리자 전용), 없으면 댓글.
+ * 댓글: {post, name, text, website(허니팟), t(폼 열린 뒤 경과 ms), key?}
+ * 발행: {action: list|get|put|image, key, ...}
+ */
 function doPost(e) {
   let d;
   try {
@@ -77,7 +103,20 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: 'bad json' });
   }
+  if (d && d.action) {
+    try {
+      return json_(handleAdmin_(d));
+    } catch (err) {
+      console.error(err);
+      return json_({ ok: false, error: 'server error' });
+    }
+  }
+  return handleComment_(d);
+}
 
+/* ======================== 댓글 ======================== */
+
+function handleComment_(d) {
   // 허니팟: 사람 눈에 안 보이는 칸이 채워져 있으면 봇. 성공한 척 응답해 재시도를 막는다.
   if (d.website) return json_({ ok: true, official: false });
 
@@ -91,9 +130,9 @@ function doPost(e) {
     return json_({ ok: false, error: 'links not allowed' });
   }
 
-  // 선택: 프로젝트 설정 → 스크립트 속성에 ADMIN_KEY를 넣으면, 같은 키로 쓴 댓글은 "글쓴이" 표시
+  // 같은 키로 쓴 댓글은 "글쓴이" 표시. 틀린 키는 실패 횟수로 세지 않고 일반 댓글로 처리한다.
   const adminKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  const official = !!adminKey && d.key === adminKey;
+  const official = !!adminKey && typeof d.key === 'string' && safeEqual_(d.key, adminKey);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -126,4 +165,153 @@ function doPost(e) {
     lock.releaseLock();
   }
   return json_({ ok: true, official: official });
+}
+
+/* ======================== 발행 (관리자 전용) ======================== */
+
+/** 길이가 달라도 비교 시간이 거의 일정하도록 */
+function safeEqual_(a, b) {
+  a = String(a); b = String(b);
+  let diff = a.length ^ b.length;
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+/** 관리자 키 확인. 틀린 시도가 많으면 10분간 잠근다. 반환: 'ok' | 'admin disabled' | 'locked' | 'unauthorized' */
+function checkAdmin_(key) {
+  const adminKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  if (!adminKey) return 'admin disabled';
+  const cache = CacheService.getScriptCache();
+  const bucket = 'af' + Math.floor(Date.now() / 600000);
+  const fails = Number(cache.get(bucket) || 0);
+  if (fails >= MAX_ADMIN_FAILS) return 'locked';
+  if (typeof key !== 'string' || !safeEqual_(key, adminKey)) {
+    cache.put(bucket, String(fails + 1), 900);
+    return 'unauthorized';
+  }
+  return 'ok';
+}
+
+function ghConf_() {
+  const p = PropertiesService.getScriptProperties();
+  return {
+    token: p.getProperty('GITHUB_TOKEN'),
+    repo: p.getProperty('GITHUB_REPO') || DEFAULT_REPO,
+    branch: p.getProperty('GITHUB_BRANCH') || DEFAULT_BRANCH,
+    name: p.getProperty('COMMIT_NAME') || DEFAULT_COMMIT_NAME,
+    email: p.getProperty('COMMIT_EMAIL') || DEFAULT_COMMIT_EMAIL,
+  };
+}
+
+function gh_(conf, method, apiPath, payload) {
+  const opt = {
+    method: method,
+    muteHttpExceptions: true,
+    headers: {
+      Authorization: 'Bearer ' + conf.token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  };
+  if (payload) {
+    opt.contentType = 'application/json';
+    opt.payload = JSON.stringify(payload);
+  }
+  const res = UrlFetchApp.fetch(GH_API + apiPath, opt);
+  let body = {};
+  try { body = JSON.parse(res.getContentText()); } catch (err) { /* 본문 없음 */ }
+  return { code: res.getResponseCode(), body: body };
+}
+
+function contentsPath_(conf, path) {
+  return '/repos/' + conf.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+}
+
+function ghError_(r) {
+  const code = r.code;
+  let error = 'github error';
+  if (code === 401 || code === 403) error = 'github auth failed';
+  else if (code === 404) error = 'not found';
+  else if (code === 409 || code === 422) error = 'conflict';
+  return { ok: false, error: error, status: code, detail: String((r.body && r.body.message) || '').slice(0, 160) };
+}
+
+function putFile_(conf, path, contentB64, message, sha) {
+  const payload = {
+    message: message,
+    content: contentB64,
+    branch: conf.branch,
+    committer: { name: conf.name, email: conf.email },
+    author: { name: conf.name, email: conf.email },
+  };
+  if (sha) payload.sha = sha;
+  const r = gh_(conf, 'PUT', contentsPath_(conf, path), payload);
+  if (r.code !== 200 && r.code !== 201) return ghError_(r);
+  return { ok: true, path: path, sha: r.body.content && r.body.content.sha };
+}
+
+function handleAdmin_(d) {
+  const auth = checkAdmin_(d.key);
+  if (auth !== 'ok') return { ok: false, error: auth };
+  const conf = ghConf_();
+  if (!conf.token) return { ok: false, error: 'GITHUB_TOKEN not set' };
+
+  switch (String(d.action)) {
+    case 'list': {
+      const r = gh_(conf, 'GET', contentsPath_(conf, '_posts') + '?ref=' + encodeURIComponent(conf.branch));
+      if (r.code === 404) return { ok: true, posts: [] };
+      if (r.code !== 200 || !Array.isArray(r.body)) return ghError_(r);
+      const posts = r.body
+        .filter(f => f.type === 'file' && POST_PATH_RE.test(f.path))
+        .map(f => ({ path: f.path, name: f.name, sha: f.sha }))
+        .sort((a, b) => (a.name < b.name ? 1 : -1));
+      return { ok: true, posts: posts };
+    }
+
+    case 'get': {
+      const path = String(d.path || '');
+      if (!POST_PATH_RE.test(path)) return { ok: false, error: 'bad path' };
+      const r = gh_(conf, 'GET', contentsPath_(conf, path) + '?ref=' + encodeURIComponent(conf.branch));
+      if (r.code !== 200 || !r.body.content) return ghError_(r);
+      const text = Utilities.newBlob(Utilities.base64Decode(String(r.body.content).replace(/\s/g, ''))).getDataAsString('UTF-8');
+      return { ok: true, path: path, sha: r.body.sha, content: text };
+    }
+
+    case 'put': {
+      const path = String(d.path || '');
+      const content = String(d.content == null ? '' : d.content);
+      if (!POST_PATH_RE.test(path)) return { ok: false, error: 'bad path' };
+      if (!content.trim() || content.length > MAX_POST_CHARS) return { ok: false, error: 'bad content' };
+      const sha = d.sha ? String(d.sha) : '';
+      if (sha && !/^[0-9a-f]{40}$/.test(sha)) return { ok: false, error: 'bad sha' };
+      const message = (clean_(d.message, 100).replace(/^'/, '') || (sha ? 'post: 수정' : 'post: 새 글'));
+      const b64 = Utilities.base64Encode(Utilities.newBlob(content).getBytes());
+      return putFile_(conf, path, b64, message, sha);
+    }
+
+    case 'image': {
+      const path = String(d.path || '');
+      const b64 = String(d.b64 || '');
+      if (!IMAGE_PATH_RE.test(path)) return { ok: false, error: 'bad path' };
+      if (!b64 || b64.length > MAX_IMAGE_B64 || /[^A-Za-z0-9+\/=]/.test(b64)) return { ok: false, error: 'bad image' };
+      if (!looksLikeImage_(b64)) return { ok: false, error: 'bad image' };
+      return putFile_(conf, path, b64, 'img: ' + path.split('/').pop());
+    }
+
+    default:
+      return { ok: false, error: 'unknown action' };
+  }
+}
+
+/** 파일 머리 몇 바이트로 JPEG/PNG/WebP/GIF 여부만 확인 */
+function looksLikeImage_(b64) {
+  let bytes;
+  try { bytes = Utilities.base64Decode(b64.slice(0, 16)); } catch (err) { return false; }
+  const u = bytes.map(b => (b + 256) % 256);
+  const isJpeg = u[0] === 0xff && u[1] === 0xd8;
+  const isPng = u[0] === 0x89 && u[1] === 0x50 && u[2] === 0x4e && u[3] === 0x47;
+  const isGif = u[0] === 0x47 && u[1] === 0x49 && u[2] === 0x46;
+  const isWebp = u[0] === 0x52 && u[1] === 0x49 && u[2] === 0x46 && u[3] === 0x46 && u[8] === 0x57 && u[9] === 0x45 && u[10] === 0x42 && u[11] === 0x50;
+  return isJpeg || isPng || isGif || isWebp;
 }

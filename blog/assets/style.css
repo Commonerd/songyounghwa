@@ -50,3 +50,26 @@ a{color:inherit}
 
 /* summary */
 .post .summary{font-size:17px;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin-bottom:28px}
+
+/* writer */
+[hidden]{display:none!important}
+.writer{display:flex;flex-direction:column;gap:14px}
+.w-login,.w-editor{display:flex;flex-direction:column;gap:14px}
+.w-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.w-row>input,.w-row>select{flex:1;min-width:160px}
+.w-2>.w-field{flex:1;min-width:160px}
+.w-field{display:flex;flex-direction:column;gap:4px}
+.w-label{font-size:13px;color:var(--muted)}
+.w-hint{font-size:13px;color:var(--muted)}
+.writer input[type=text],.writer input[type=password],.writer input[type=date],.writer textarea,.writer select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text)}
+.writer textarea{resize:vertical}
+.w-body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;line-height:1.7}
+.writer button{font:inherit;font-size:15px;padding:9px 18px;border:1px solid var(--text);background:var(--text);color:#fff;border-radius:6px;cursor:pointer}
+.writer button.w-ghost{background:transparent;color:var(--text)}
+.writer button:disabled{opacity:.5;cursor:default}
+.w-msg{font-size:14px;color:var(--muted)}
+.w-bar select{flex:2}
+.w-img input[type=text]{flex:2}
+.w-file{flex:1;font-size:14px}
+.w-preview{border:1px dashed var(--line);border-radius:6px;padding:16px;background:#fff}
+.w-preview img{max-width:100%}
