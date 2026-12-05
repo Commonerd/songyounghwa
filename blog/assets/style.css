@@ -1,0 +1,26 @@
+:root{--bg:#fafaf8;--text:#1d1d1b;--muted:#74746e;--line:#e4e4de;--max:680px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans KR",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:17px}
+a{color:inherit}
+.site-header{max-width:var(--max);margin:0 auto;padding:36px 20px 20px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.site-header nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}
+.site-header nav a:hover{color:var(--text)}
+.wrap{max-width:var(--max);margin:0 auto;padding:36px 20px 60px}
+.post-list{list-style:none}
+.post-list li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline}
+.post-list .date{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+.post-list a{text-decoration:none}
+.post-list a:hover{text-decoration:underline}
+.post h1{font-size:32px;letter-spacing:-.03em;line-height:1.3}
+.post .meta{color:var(--muted);font-size:14px;margin:8px 0 28px}
+.content p,.content ul,.content ol,.content pre,.content blockquote{margin-bottom:1.2em}
+.content ul,.content ol{padding-left:1.4em}
+.content img{max-width:100%}
+.content code{background:#eeeee9;padding:1px 5px;border-radius:4px;font-size:.9em}
+.content pre{background:#eeeee9;padding:14px;border-radius:6px;overflow-x:auto}
+.content pre code{background:none;padding:0}
+.content blockquote{border-left:3px solid var(--line);padding-left:16px;color:var(--muted)}
+.back{margin-top:40px;font-size:15px}
+.site-footer{max-width:var(--max);margin:0 auto;padding:24px 20px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:520px){body{font-size:16px}.post-list li{flex-direction:column;gap:2px}}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 }}">
+<link rel="stylesheet" href="{{ '/blog/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ '/blog/' | relative_url }}">{{ site.title }}</a>
+  <nav>
+    <a href="{{ '/blog/' | relative_url }}">글</a>
+    <a href="{{ '/blog/about/' | relative_url }}">소개</a>
+  </nav>
+</header>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="site-footer">© {{ site.time | date: "%Y" }} {{ site.title }}</footer>
+</body>
+</html>
