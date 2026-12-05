@@ -13,7 +13,7 @@ plugins:
 paginate: 10
 paginate_path: "/blog/page:num/"
 # 앱스크립트 웹 앱 배포 URL(댓글 + 글쓰기 공용). 넣으면 모든 글에 댓글창이, /blog/write/ 에 글쓰기 화면이 켜집니다. 비우면 둘 다 꺼집니다.
-comments_endpoint: "https://script.google.com/macros/s/AKfycbyZeVYASzG223YD83CNjYNvudzr7VFIvZCz2SA-UQUhZzHsZ4d0fe8CYT23W6Wrs0NQkw/exec"
+comments_endpoint: "https://script.google.com/macros/s/AKfycbxjgymGXA6WRU1k7bWEBHBGQJ_mvXU_b9bkYwKYlfRTDJjdr__YRV1YFrvhNWar6Jv9wg/exec"
 exclude:
   - reports/REPORT_PROMPT.md
   - README.md
