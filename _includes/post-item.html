@@ -1,0 +1,21 @@
+{%- comment -%} 목록의 글 한 줄. 매개변수: post. 번역본은 canon(원문 주소)을 조회수·댓글수 키로 씁니다. {%- endcomment -%}
+{%- assign thumb = '' -%}
+{%- if include.post.thumbnail -%}
+  {%- assign thumb = include.post.thumbnail | relative_url -%}
+{%- else -%}
+  {%- assign imgs = include.post.content | split: '<img ' -%}
+  {%- if imgs.size > 1 -%}
+    {%- assign srcs = imgs[1] | split: 'src="' -%}
+    {%- if srcs.size > 1 -%}{%- assign thumb = srcs[1] | split: '"' | first -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign stat_key = include.post.canon | default: include.post.url %}
+  <li data-post="{{ stat_key }}">
+    <div class="item-main">
+      <a class="item-title" href="{{ include.post.url | relative_url }}" lang="{{ include.post.lang | default: site.lang }}">{{ include.post.title }}</a>
+      <div class="item-meta"><span class="date">{{ include.post.date | date: "%Y.%m.%d" }}</span></div>
+    </div>
+    {%- if thumb != '' %}
+    <a class="thumb" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" width="72" height="72" loading="lazy" decoding="async"></a>
+    {%- endif %}
+  </li>

@@ -1,50 +1,111 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+{%- include i18n-alts.html -%}
+{%- assign ui = cur_lang -%}
+{%- assign t = site.data.i18n[ui] -%}
+<html lang="{{ ui }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- assign page_title = site.title -%}
 {%- if page.title -%}{%- capture page_title %}{{ page.title }} · {{ site.title }}{% endcapture -%}{%- endif -%}
-{%- if paginator.page > 1 -%}{%- capture page_title %}{{ site.title }} · {{ paginator.page }}페이지{% endcapture -%}{%- endif -%}
-{%- assign desc = page.description | default: page.summary | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 -%}
+{%- if paginator.page > 1 -%}{%- capture page_title %}{{ site.title }} · {{ t.page_prefix }}{{ paginator.page }}{{ t.page_unit }}{% endcapture -%}{%- endif -%}
+{%- assign desc = page.description | default: page.summary | default: page.excerpt | default: t.site_desc | strip_html | strip_newlines | strip | truncate: 160 -%}
 {%- assign canonical = page.url | absolute_url -%}
+{%- comment -%} 대표 이미지: 글 본문의 첫 사진(없으면 생략) {%- endcomment -%}
+{%- assign og_image = '' -%}
+{%- if page.layout == 'blog-post' -%}
+  {%- assign imgs = content | split: '<img ' -%}
+  {%- if imgs.size > 1 -%}
+    {%- assign srcs = imgs[1] | split: 'src="' -%}
+    {%- if srcs.size > 1 -%}{%- assign og_image = srcs[1] | split: '"' | first -%}{%- endif -%}
+  {%- endif -%}
+  {%- if og_image != '' -%}{%- unless og_image contains '://' -%}{%- assign og_image = site.url | append: og_image -%}{%- endunless -%}{%- endif -%}
+{%- endif -%}
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ desc | escape }}">
+<meta name="author" content="{{ site.title | escape }}">
 {%- if page.noindex %}
 <meta name="robots" content="noindex, nofollow">
 {%- else %}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{{ canonical }}">
+{%- for a in alts %}
+  {%- assign ap = a | split: "|" %}
+<link rel="alternate" hreflang="{{ ap[0] }}" href="{{ ap[1] | absolute_url }}">
+  {%- if ap[0] == site.lang %}
+<link rel="alternate" hreflang="x-default" href="{{ ap[1] | absolute_url }}">
+  {%- endif %}
+{%- endfor %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} ({{ t.name }})" href="{{ t.feed | relative_url }}">
 {%- endif %}
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="{{ t.locale }}">
+{%- for a in alts %}
+  {%- assign ap = a | split: "|" %}
+  {%- if ap[0] != ui %}
+<meta property="og:locale:alternate" content="{{ site.data.i18n[ap[0]].locale }}">
+  {%- endif %}
+{%- endfor %}
 <meta property="og:type" content="{% if page.layout == 'blog-post' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ canonical }}">
+{%- if og_image != '' %}
+<meta property="og:image" content="{{ og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ og_image }}">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ desc | escape }}">
 {%- if page.layout == 'blog-post' %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
+{%- for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | escape }}">
+{%- endfor %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","inLanguage":"{{ site.lang }}","keywords":{{ page.tags | join: ", " | jsonify }},"author":{"@type":"Person","name":{{ site.title | jsonify }}},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},"isPartOf":{"@type":"Blog","name":{{ site.title | jsonify }},"url":"{{ '/blog/' | absolute_url }}"},"mainEntityOfPage":"{{ canonical }}"}
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"{{ canonical }}#post","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"abstract":{{ page.summary | default: desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","inLanguage":"{{ ui }}","keywords":{{ page.tags | join: ", " | jsonify }}{% if og_image != '' %},"image":"{{ og_image }}"{% endif %},"author":{"@type":"Person","name":{{ site.title | jsonify }}},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},"isPartOf":{"@type":"Blog","name":{{ site.title | jsonify }},"url":"{{ t.home | absolute_url }}"},"mainEntityOfPage":"{{ canonical }}"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":"{{ t.home | absolute_url }}"},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":"{{ canonical }}"}]}]}
 </script>
-{%- elsif page.url == '/blog/' %}
+{%- elsif page.ref == 'home' %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Blog","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":"{{ canonical }}","inLanguage":"{{ site.lang }}","author":{"@type":"Person","name":{{ site.title | jsonify }}}}
+{"@context":"https://schema.org","@type":"Blog","name":{{ site.title | jsonify }},"description":{{ t.site_desc | jsonify }},"url":"{{ canonical }}","inLanguage":"{{ ui }}","author":{"@type":"Person","name":{{ site.title | jsonify }}}}
 </script>
 {%- endif %}
 <link rel="stylesheet" href="{{ '/blog/assets/style.css' | relative_url }}">
 </head>
 <body{% if page.wide %} class="wide"{% endif %}>
 <header class="site-header">
-  <a class="brand" href="{{ '/blog/' | relative_url }}">{{ site.title }}</a>
+  <a class="brand" href="{{ t.home | relative_url }}">{{ site.title }}</a>
   <nav>
-    <a href="{{ '/blog/' | relative_url }}">글</a>
-    <a href="{{ '/blog/about/' | relative_url }}">소개</a>
+    <a href="{{ t.home | relative_url }}">{{ t.nav_posts }}</a>
+    <a href="{{ t.about | relative_url }}">{{ t.nav_about }}</a>
   </nav>
 </header>
+{%- unless page.noindex %}
+<div class="lang-bar">
+  <nav class="lang-switch" aria-label="{{ t.lang_label }}">
+  {%- for l in site.languages %}
+    {%- assign tl = site.data.i18n[l] %}
+    {%- assign href = tl.home %}
+    {%- assign direct = "0" %}
+    {%- for a in alts %}
+      {%- assign ap = a | split: "|" %}
+      {%- if ap[0] == l %}{%- assign href = ap[1] %}{%- assign direct = "1" %}{%- endif %}
+    {%- endfor %}
+    {%- if l == ui %}{%- assign href = page.url %}{%- assign direct = "1" %}{%- endif %}
+    <a href="{{ href | relative_url }}" lang="{{ l }}" hreflang="{{ l }}" data-l="{{ l }}" data-direct="{{ direct }}"{% if l == ui %} class="is-cur" aria-current="true"{% endif %}>{{ tl.name }}</a>
+  {%- endfor %}
+  </nav>
+</div>
+{%- endunless %}
 <main class="wrap">
 {{ content }}
 </main>
 <footer class="site-footer">© {{ site.time | date: "%Y" }} {{ site.title }}</footer>
+{%- unless page.noindex %}
+<script src="{{ '/blog/lang.js' | relative_url }}" defer></script>
+{%- endunless %}
 </body>
 </html>

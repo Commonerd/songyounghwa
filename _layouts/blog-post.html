@@ -1,7 +1,9 @@
 ---
 layout: blog
 ---
-<article class="post">
+{%- assign ui = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[ui] -%}
+<article class="post" lang="{{ ui }}">
   <h1>{{ page.title }}</h1>
   <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
 {%- if page.summary %}
@@ -9,8 +11,8 @@ layout: blog
 {%- endif %}
   <div class="content">{{ content }}</div>
 </article>
-<p class="back"><a href="{{ '/blog/' | relative_url }}">← 글 목록</a></p>
+<p class="back"><a href="{{ t.home | relative_url }}">{{ t.back_to_list }}</a></p>
 {% if site.comments_endpoint != "" %}
-<script src="{{ '/blog/comments.js' | relative_url }}" data-post="{{ page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
-<script src="{{ '/blog/stats.js' | relative_url }}" data-post="{{ page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
+<script src="{{ '/blog/comments.js' | relative_url }}" data-post="{{ page.canon | default: page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
+<script src="{{ '/blog/stats.js' | relative_url }}" data-post="{{ page.canon | default: page.url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
 {% endif %}

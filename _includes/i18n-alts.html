@@ -1,0 +1,25 @@
+{%- comment -%}
+  이 페이지의 언어 대응본(alts)을 구합니다. alts의 각 항목은 "언어|주소(baseurl 제외)" 문자열.
+  - 한국어 글: 같은 슬러그를 ref로 가진 _i18n 번역본
+  - 번역본: ref가 같은 한국어 글 + 다른 번역본
+  - 목록·소개 페이지: front matter의 ref(home, about)가 같은 페이지
+{%- endcomment -%}
+{%- assign cur_lang = page.lang | default: site.lang -%}
+{%- assign alt_key = page.ref | default: "" -%}
+{%- if alt_key == "" and page.collection == "posts" -%}
+  {%- assign alt_key = page.url | replace: "/", " " | strip | split: " " | last -%}
+{%- endif -%}
+{%- if paginator and paginator.page > 1 -%}{%- assign alt_key = "" -%}{%- endif -%}
+{%- assign alts = "" | split: "" -%}
+{%- if alt_key != "" -%}
+  {%- for p in site.posts -%}
+    {%- assign pk = p.url | replace: "/", " " | strip | split: " " | last -%}
+    {%- if pk == alt_key -%}{%- assign item = p.lang | default: site.lang | append: "|" | append: p.url -%}{%- assign alts = alts | push: item -%}{%- endif -%}
+  {%- endfor -%}
+  {%- for p in site.i18n -%}
+    {%- if p.ref == alt_key -%}{%- assign item = p.lang | append: "|" | append: p.url -%}{%- assign alts = alts | push: item -%}{%- endif -%}
+  {%- endfor -%}
+  {%- for p in site.pages -%}
+    {%- if p.ref == alt_key -%}{%- unless p.url contains "/page" -%}{%- assign item = p.lang | default: site.lang | append: "|" | append: p.url -%}{%- assign alts = alts | push: item -%}{%- endunless -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

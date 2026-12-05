@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /blog/en/feed.xml
+---
+{%- assign fl = "en" -%}
+{%- assign t = site.data.i18n[fl] -%}
+{%- if fl == site.lang -%}{%- assign fitems = site.posts -%}{%- else -%}{%- assign fitems = site.i18n | where: "lang", fl | sort: "sortkey" | reverse -%}{%- endif -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ fl }}">
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ t.site_desc | xml_escape }}</subtitle>
+  <link href="{{ t.feed | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ t.home | absolute_url }}" rel="alternate" type="text/html" hreflang="{{ fl }}"/>
+  <id>{{ t.home | absolute_url }}</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  {%- for post in fitems limit: 20 %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ post.url | absolute_url }}</id>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary>{{ post.summary | xml_escape }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

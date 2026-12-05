@@ -1,4 +1,4 @@
-# songnote 블로그 운영 메모
+# song's note 블로그 운영 메모
 
 주소: https://commonerd.github.io/songyounghwa/blog/
 
@@ -102,4 +102,26 @@
 ## 6. 알아둘 점
 - **`robots.txt`는 도메인 루트(`commonerd.github.io/robots.txt`)에서만 읽힙니다.** 이 저장소의 하위 경로(`/songyounghwa/`)에 두면 무시되므로 만들지 않았습니다. 기본값은 "모두 허용"이라 검색·AI 크롤러가 막히지 않습니다. AI 크롤러(GPTBot, ClaudeBot, PerplexityBot 등)를 제어하려면 `commonerd.github.io` 사용자 사이트 저장소가 따로 필요합니다.
 - **`llms.txt`는 넣지 않았습니다.** 주요 AI 검색이 실제로 활용한다고 확인된 바가 없습니다.
-- 작성자 표기는 닉네임(`songnote`)으로 되어 있습니다. 실명은 구조화 데이터에 넣지 않았습니다.
+- 작성자 표기는 닉네임(`song's note`)으로 되어 있습니다. 실명은 구조화 데이터에 넣지 않았습니다.
+
+## 7. 다국어 (한국어 기본 · 日本語 · English · Русский)
+- **원문은 한국어**(`_posts/`). 번역본은 `_i18n/<ja|en|ru>/슬러그.md` 에 둡니다. 주소는 `/blog/ja/…`, `/blog/en/…`, `/blog/ru/…`.
+- 번역본 front matter 예:
+
+      ---
+      layout: blog-post
+      lang: en
+      ref: ai-youth-first-jobs          # 한국어 원문의 슬러그
+      sortkey: 2026-12-05-ai-youth-first-jobs   # 원문 파일명(.md 제외). 목록 정렬용
+      canon: /blog/2026/12/ai-youth-first-jobs/ # 원문 주소: 조회수·댓글수를 원문과 합산
+      date: 2026-12-05
+      title: "…"
+      tags: ["…"]
+      summary: "…"
+      permalink: /blog/en/2026/12/ai-youth-first-jobs/
+      ---
+
+- 자동으로 해 주는 것: `<html lang>`, `hreflang`(+`x-default`=한국어), `og:locale(:alternate)`, 사이트맵의 언어 대응 표시, 언어별 Atom 피드(`/blog/feed.xml`, `/blog/ja/feed.xml` …), 머리말 언어 링크, 본문 아래 문구(댓글·조회수·메뉴)의 해당 언어 전환. 문구는 `_data/i18n.yml`, 댓글/조회수 스크립트는 `blog/comments.js`·`blog/stats.js`의 사전.
+- **브라우저 언어 대응**: 처음 방문자의 브라우저 언어가 다르면 작은 안내 띠만 보여 줍니다(강제 이동 없음 → 검색 로봇에 안전). 사용자가 언어 링크를 한 번 누르면 기억해 다음부터 그 언어 번역본으로 자동 이동합니다(`blog/lang.js`).
+- 새 한국어 글을 쓰면 번역본이 없는 상태로 한국어 목록에만 나옵니다. 번역본을 추가하면 목록·사이트맵·hreflang이 자동으로 이어집니다.
+- 번역본 목록(`/blog/ja/` 등)은 페이지 나누기 없이 한 번에 보여 줍니다.

@@ -1,7 +1,18 @@
 # 이 설정은 /blog 전용입니다. 기존 포트폴리오 HTML은 front matter가 없어 그대로 복사됩니다.
-title: songnote
+title: "song's note"
 description: 조용히 쌓아 가는 기록
 lang: ko
+# 지원 언어(기본 ko). 글 번역본은 _i18n/<언어>/ 에 두고 front matter의 ref로 원문과 묶습니다. 자세한 건 blog/README.md
+languages: [ko, ja, en, ru]
+collections:
+  i18n:
+    output: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      lang: ko
 url: "https://commonerd.github.io"
 baseurl: "/songyounghwa"
 permalink: /blog/:year/:month/:title/

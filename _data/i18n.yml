@@ -1,0 +1,65 @@
+# 화면 고정 문구 (ko 기본, ja/en/ru). 글의 front matter `lang` 값에 따라 그 글 페이지의 문구가 바뀝니다.
+ko:
+  name: 한국어
+  locale: ko_KR
+  home: /blog/
+  about: /blog/about/
+  feed: /blog/feed.xml
+  nav_posts: 글
+  nav_about: 소개
+  site_desc: 조용히 쌓아 가는 기록
+  back_to_list: ← 글 목록
+  pager_label: 글 목록 페이지
+  pager_newer: ← 최근 글
+  pager_older: 이전 글 →
+  page_prefix: ""
+  page_unit: 페이지
+  lang_label: 언어
+ja:
+  name: 日本語
+  locale: ja_JP
+  home: /blog/ja/
+  about: /blog/ja/about/
+  feed: /blog/ja/feed.xml
+  nav_posts: 記事
+  nav_about: このブログについて
+  site_desc: 静かに積み重ねる記録
+  back_to_list: ← 記事一覧
+  pager_label: 記事一覧のページ送り
+  pager_newer: ← 新しい記事
+  pager_older: 前の記事 →
+  page_prefix: ""
+  page_unit: ページ
+  lang_label: 言語
+en:
+  name: English
+  locale: en_US
+  home: /blog/en/
+  about: /blog/en/about/
+  feed: /blog/en/feed.xml
+  nav_posts: Posts
+  nav_about: About
+  site_desc: Notes, quietly accumulated
+  back_to_list: ← All posts
+  pager_label: Post list pages
+  pager_newer: ← Newer
+  pager_older: Older →
+  page_prefix: "Page "
+  page_unit: ""
+  lang_label: Language
+ru:
+  name: Русский
+  locale: ru_RU
+  home: /blog/ru/
+  about: /blog/ru/about/
+  feed: /blog/ru/feed.xml
+  nav_posts: Записи
+  nav_about: О блоге
+  site_desc: Заметки, которые копятся неспешно
+  back_to_list: ← Все записи
+  pager_label: Страницы списка записей
+  pager_newer: ← Новее
+  pager_older: Старее →
+  page_prefix: "Стр. "
+  page_unit: ""
+  lang_label: Язык

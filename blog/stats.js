@@ -38,8 +38,16 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
-  function label(s) { return '조회 ' + num(s.v) + ' · 댓글 ' + num(s.c); }
+  // 표시 언어: <html lang>을 따른다(ko 기본 / ja / en / ru)
+  var LANG = String(document.documentElement.lang || 'ko').slice(0, 2);
+  var TXT = {
+    ko: { views: '조회 ', comments: '댓글 ', popular: '인기 글', locale: 'ko-KR' },
+    ja: { views: '閲覧 ', comments: 'コメント ', popular: '人気の記事', locale: 'ja-JP' },
+    en: { views: 'Views ', comments: 'Comments ', popular: 'Popular posts', locale: 'en-US' },
+    ru: { views: 'Просмотры ', comments: 'Комментарии ', popular: 'Популярное', locale: 'ru-RU' }
+  }[LANG] || { views: '조회 ', comments: '댓글 ', popular: '인기 글', locale: 'ko-KR' };
+  function num(n) { return Number(n || 0).toLocaleString(TXT.locale); }
+  function label(s) { return TXT.views + num(s.v) + ' · ' + TXT.comments + num(s.c); }
 
   /* ---------- 통계 가져오기 (1분 캐시) ---------- */
   function loadStats() {
@@ -114,12 +122,12 @@
       var li = el('li');
       li.appendChild(el('span', 'rank', String(i + 1)));
       var a = el('a', null, r.p.t);
-      a.href = base + r.p.u;
+      a.href = base + (r.p.h || r.p.u);
       li.appendChild(a);
       li.appendChild(el('span', 'stat', label(r.s)));
       ol.appendChild(li);
     });
-    box.appendChild(el('h2', null, '인기 글'));
+    box.appendChild(el('h2', null, TXT.popular));
     box.appendChild(ol);
     box.hidden = false;
   }

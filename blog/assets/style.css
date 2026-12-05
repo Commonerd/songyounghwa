@@ -309,3 +309,15 @@ body.wide .site-header,body.wide .wrap,body.wide .site-footer{max-width:1240px}
   .w-visual .vb-raw:not(.vb-fig):hover::after{display:none}
   .w-toast{bottom:16px}
 }
+
+/* ===== 언어 전환 ===== */
+.lang-bar{max-width:var(--max);margin:0 auto;padding:10px 20px 0}
+body.wide .lang-bar{max-width:1240px}
+.lang-switch{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.lang-switch a{color:var(--muted);text-decoration:none}
+.lang-switch a:hover{color:var(--text);text-decoration:underline}
+.lang-switch a.is-cur{color:var(--text);font-weight:600}
+.lang-banner{max-width:var(--max);margin:10px auto 0;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#eef2f6;border-radius:6px;font-size:14px;width:calc(100% - 40px)}
+.lang-banner a{font-weight:600}
+.lang-banner button{margin-left:auto;background:none;border:none;font-size:20px;line-height:1;color:inherit;cursor:pointer;padding:0 4px}
+@media(max-width:700px){.lang-bar{padding:8px 16px 0}.lang-banner{width:calc(100% - 32px)}}

@@ -1,0 +1,10 @@
+{%- comment -%} 글 목록 + 인기글 상자. 매개변수: items(보여 줄 글들), index(인기글 계산에 쓸 전체 글들) {%- endcomment -%}
+{%- assign show_pop = true -%}
+{%- if paginator and paginator.page > 1 -%}{%- assign show_pop = false -%}{%- endif -%}
+{%- if site.comments_endpoint != "" and show_pop %}
+<section id="popular" class="popular" data-base="{{ site.baseurl }}" hidden></section>
+<script type="application/json" id="post-index">[{% for post in include.index %}{"u":{{ post.canon | default: post.url | jsonify }},"t":{{ post.title | jsonify }},"h":{{ post.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+{%- endif %}
+<ul class="post-list">
+{% for post in include.items %}{% include post-item.html post=post %}{% endfor %}
+</ul>

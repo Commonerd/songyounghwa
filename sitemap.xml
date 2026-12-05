@@ -2,14 +2,53 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- comment %} 블로그 글 {% endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- comment %} 한국어 글(+ 번역본 대응 표시) {% endcomment %}
 {%- for post in site.posts %}
-  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+  {%- assign key = post.url | replace: "/", " " | strip | split: " " | last %}
+  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  {%- assign has_alt = false %}
+  {%- for tr in site.i18n %}{% if tr.ref == key %}{% assign has_alt = true %}{% endif %}{% endfor %}
+  {%- if has_alt %}
+    <xhtml:link rel="alternate" hreflang="ko" href="{{ post.url | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ post.url | absolute_url }}"/>
+    {%- for tr in site.i18n %}{% if tr.ref == key %}
+    <xhtml:link rel="alternate" hreflang="{{ tr.lang }}" href="{{ tr.url | absolute_url }}"/>
+    {%- endif %}{% endfor %}
+  {%- endif %}
+  </url>
 {%- endfor %}
-{%- comment %} 블로그 목록·소개 {% endcomment %}
-  <url><loc>{{ '/blog/' | absolute_url }}</loc></url>
-  <url><loc>{{ '/blog/about/' | absolute_url }}</loc></url>
+{%- comment %} 번역본 {% endcomment %}
+{%- for tr in site.i18n %}
+  <url><loc>{{ tr.url | absolute_url }}</loc><lastmod>{{ tr.last_modified_at | default: tr.date | date_to_xmlschema }}</lastmod>
+    {%- for post in site.posts %}
+      {%- assign key = post.url | replace: "/", " " | strip | split: " " | last %}
+      {%- if key == tr.ref %}
+    <xhtml:link rel="alternate" hreflang="ko" href="{{ post.url | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ post.url | absolute_url }}"/>
+      {%- endif %}
+    {%- endfor %}
+    {%- for o in site.i18n %}{% if o.ref == tr.ref %}
+    <xhtml:link rel="alternate" hreflang="{{ o.lang }}" href="{{ o.url | absolute_url }}"/>
+    {%- endif %}{% endfor %}
+  </url>
+{%- endfor %}
+{%- comment %} 목록·소개 (언어별) {% endcomment %}
+{%- for l in site.languages %}
+  {%- assign tl = site.data.i18n[l] %}
+  <url><loc>{{ tl.home | absolute_url }}</loc>
+    {%- for m in site.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ m }}" href="{{ site.data.i18n[m].home | absolute_url }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/blog/' | absolute_url }}"/>
+  </url>
+  <url><loc>{{ tl.about | absolute_url }}</loc>
+    {%- for m in site.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ m }}" href="{{ site.data.i18n[m].about | absolute_url }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/blog/about/' | absolute_url }}"/>
+  </url>
+{%- endfor %}
 {%- comment %} 기존 정적 HTML 페이지(포트폴리오·AI 리서치 보고서). 색인 제외 폴더는 아래에서 걸러낸다. {% endcomment %}
 {%- for f in site.static_files %}
   {%- if f.extname == '.html' and f.path != '/404.html' and f.path != '/blog/index.html' %}

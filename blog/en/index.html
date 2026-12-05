@@ -1,0 +1,11 @@
+---
+layout: blog
+lang: en
+ref: home
+permalink: /blog/en/
+---
+{%- assign list = site.i18n | where: "lang", "en" | sort: "sortkey" | reverse %}
+{%- include post-list.html items=list index=list %}
+{%- if site.comments_endpoint != "" %}
+<script src="{{ '/blog/stats.js' | relative_url }}" data-endpoint="{{ site.comments_endpoint }}" defer></script>
+{%- endif %}
