@@ -1,0 +1,20 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment %} 블로그 글 {% endcomment %}
+{%- for post in site.posts %}
+  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+{%- comment %} 블로그 목록·소개 {% endcomment %}
+  <url><loc>{{ '/blog/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/blog/about/' | absolute_url }}</loc></url>
+{%- comment %} 기존 정적 HTML 페이지(포트폴리오·AI 리서치 보고서). 색인 제외 폴더는 아래에서 걸러낸다. {% endcomment %}
+{%- for f in site.static_files %}
+  {%- if f.extname == '.html' and f.path != '/404.html' and f.path != '/blog/index.html' %}
+    {%- assign p = f.path | replace: '/index.html', '/' %}
+  <url><loc>{{ p | absolute_url }}</loc></url>
+  {%- endif %}
+{%- endfor %}
+</urlset>

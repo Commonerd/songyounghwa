@@ -24,3 +24,29 @@ a{color:inherit}
 .back{margin-top:40px;font-size:15px}
 .site-footer{max-width:var(--max);margin:0 auto;padding:24px 20px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:520px){body{font-size:16px}.post-list li{flex-direction:column;gap:2px}}
+
+/* comments */
+.comments{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.comments h2{font-size:20px;letter-spacing:-.02em;margin-bottom:16px}
+.comment-status{color:var(--muted);font-size:15px;margin-bottom:12px}
+.comment-list{list-style:none;margin-bottom:28px}
+.comment-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.comment-head{display:flex;gap:10px;align-items:baseline;font-size:14px;margin-bottom:4px}
+.comment-head time{color:var(--muted);font-size:13px}
+.comment-badge{font-size:12px;border:1px solid var(--text);border-radius:3px;padding:0 5px;line-height:1.5}
+.comment-body{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.7}
+.comment-form{display:flex;flex-direction:column;gap:10px}
+.comment-form input[type=text],.comment-form input[type=password],.comment-form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text)}
+.comment-form textarea{resize:vertical}
+.comment-form input:focus,.comment-form textarea:focus{outline:2px solid var(--text);outline-offset:-1px}
+.comment-trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.comment-key summary{font-size:13px;color:var(--muted);cursor:pointer}
+.comment-key input{margin-top:8px;max-width:240px}
+.comment-actions{display:flex;gap:14px;align-items:center}
+.comment-form button{font:inherit;font-size:15px;padding:9px 18px;border:1px solid var(--text);background:var(--text);color:#fff;border-radius:6px;cursor:pointer}
+.comment-form button:disabled{opacity:.5;cursor:default}
+.comment-msg{font-size:14px;color:var(--muted)}
+.comment-hint{font-size:13px;color:var(--muted)}
+
+/* summary */
+.post .summary{font-size:17px;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin-bottom:28px}

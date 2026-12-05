@@ -2,6 +2,7 @@
 layout: blog-post
 title: 첫 글
 tags: [일상]
+summary: 블로그를 시작하며 남기는 첫 글입니다. 글은 마크다운으로 쓰고, 맨 위의 summary에 한두 문장 요약을 적습니다.
 ---
 블로그를 시작했습니다.
 

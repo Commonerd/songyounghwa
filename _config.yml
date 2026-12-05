@@ -7,6 +7,9 @@ baseurl: "/songyounghwa"
 permalink: /blog/:year/:month/:title/
 timezone: Asia/Seoul
 markdown: kramdown
+# 댓글: 앱스크립트 웹 앱 배포 URL을 넣으면 모든 글에 댓글창이 나타납니다. 비우면 댓글창이 없습니다.
+comments_endpoint: ""
 exclude:
   - reports/REPORT_PROMPT.md
   - README.md
+  - blog/README.md
