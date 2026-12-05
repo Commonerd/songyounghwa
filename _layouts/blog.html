@@ -33,7 +33,7 @@
 {%- endif %}
 <link rel="stylesheet" href="{{ '/blog/assets/style.css' | relative_url }}">
 </head>
-<body>
+<body{% if page.wide %} class="wide"{% endif %}>
 <header class="site-header">
   <a class="brand" href="{{ '/blog/' | relative_url }}">{{ site.title }}</a>
   <nav>
