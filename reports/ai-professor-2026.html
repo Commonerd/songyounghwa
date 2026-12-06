@@ -1266,6 +1266,59 @@ Object.assign(R.UI.ja,{lrT:"2035年→2045年の遷移確率（行＝2035年の�
 Object.assign(R.UI.zh,{lrT:"2035→2045年转移概率（行＝2035年情景，列＝2045年到达情景）",lrS:"同一后验样本按相同增长率延伸至2045年，累积冲击·以当前地区为准",lr45:"情景分布：2035年与2045年",lrFrom:"2035年 →",y35:"2035年",y45:"2045年"});
 Object.assign(R.UI.ru,{lrT:"Вероятности переходов 2035 → 2045 (строка — сценарий 2035 г., столбец — сценарий 2045 г.)",lrS:"Те же апостериорные выборки продлены до 2045 г. с теми же темпами, шоки накапливаются · текущий регион",lr45:"Распределение сценариев: 2035 и 2045",lrFrom:"2035 →",y35:"2035",y45:"2045"});
 
+// ===== 2026-12-06 (2): academic reproduction — two A-grade sources, ρ variant =====
+R.DEFAULTS.rho=.02;
+(function(){
+ // consistency: approved official statistics reported verbatim by the press are graded by the underlying statistic
+ const e26=R.EVIDENCE.find(e=>e.id===26); e26.grade="A"; e26.type="stat";
+ e26.src="교육부·한국교육개발원 「2026년 교육기본통계」(2026.4.1 기준, 교수신문 2026.8.26 보도)";
+ e26.ko.crit="교육부·한국교육개발원의 공식 통계(2026.4.1 기준)로 A등급에 해당하며, 전체 교원 수 245,833명은 정부 발표 요약에서 직접 확인했다. 다만 전임·비전임 구분 수치는 보도로 확인했고, 비전임에는 겸임·초빙 등 다른 직업을 가진 교원도 섞여 있어 '불안정 고용'과 같지 않다.";
+ e26.en.crit="Official Ministry of Education/KEDI statistics (as of 1 April 2026), hence grade A; the total of 245,833 was checked directly in the government summary. The tenure-line/non-tenure split itself was confirmed via the press report, and 'non-tenure' includes adjunct and visiting staff with other jobs, so it is not the same as precarious employment.";
+ e26.ja.crit="教育部・韓国教育開発院の公式統計（2026年4月1日基準）でA等級に当たり、教員総数245,833人は政府発表の要約で直接確認した。ただし専任・非専任の区分は報道で確認したもので、非専任には兼任・招聘など他の職を持つ教員も含まれ、「不安定雇用」と同じではない。";
+ e26.zh.crit="教育部与韩国教育开发院的官方统计（2026年4月1日为基准），属A级；教师总数245,833人已在政府发布摘要中直接核实。但专任与非专任的划分经媒体报道确认，且非专任中包括有其他职业的兼任、客座教师，并不等同于不稳定雇用。";
+ e26.ru.crit="Официальная статистика Минобразования и KEDI (на 1 апреля 2026 г.), поэтому уровень A; общее число 245 833 проверено непосредственно в сводке правительства. Разбивка на штатных и нештатных подтверждена по публикации СМИ, а к нештатным относятся и совместители, и приглашённые преподаватели с другой работой, так что это не то же, что нестабильная занятость.";
+})();
+R.EVIDENCE.push(
+{id:28,grade:"A",type:"stat",year:2026,src:"한국직업능력연구원·교육부 「2025 국내 신규 박사학위 취득자 조사」(국가승인통계 제920009호, 연합뉴스 2026.6.29 보도)",title:"신규 박사 3명 중 1명 무직, 역대 최대",url:"https://www.fnnews.com/news/202606290555431106",
+quote:"비율은 총 33.3%로 2014년 관련 조사를 시작한 이래 처음으로 30%를 넘었다.",
+ko:{crit:"국가승인통계(제920009호)이며 신규 박사 전수조사로 응답자가 1만 498명이라 대표성이 높다. 다만 수치는 통계포털 공표를 인용한 통신사 보도로 확인했고, 졸업 직후 상태만 보므로 이후 취업이나 대학 임용 여부는 알 수 없으며 대학 취업 비중은 보도에 없다.",judg:"한국의 박사 인력은 학계 일자리를 기다리며 대기하는 층이 빠르게 두꺼워지고 있어, 교수직 재생산의 '수요 측' 병목이 이미 심각하다고 판단한다."},
+en:{crit:"An approved national statistic (No. 920009) covering all new doctorates, with 10,498 respondents, so it is highly representative. The figures were confirmed via a wire report citing the official statistics portal; the survey captures status right after graduation, so later employment or academic appointment is unknown, and the report gives no share employed at universities.",judg:"In Korea the pool of PhDs waiting for academic jobs is thickening fast, so the demand-side bottleneck in reproducing the professoriate is already severe."},
+ja:{crit:"国家承認統計（第920009号）で新規博士の全数調査、回答者は1万498人と代表性が高い。ただし数値は統計ポータルの公表を引用した通信社報道で確認したもので、卒業直後の状態のみを見るため、その後の就職や大学採用は分からず、大学就職の比率は報道にない。",judg:"韓国の博士人材は学界の職を待つ層が急速に厚くなっており、教授職の再生産における「需要側」のボトルネックはすでに深刻だと判断する。"},
+zh:{crit:"国家认可统计（第920009号），对新博士进行全数调查，受访者10,498人，代表性高。但数字是通过引用统计门户发布的通讯社报道确认的；调查只看毕业时的状态，之后是否就业或进入高校任教无从得知，报道中也没有高校就业比例。",judg:"韩国等待学术岗位的博士群体正迅速扩大，教授职业再生产的“需求侧”瓶颈已相当严重。"},
+ru:{crit:"Утверждённая государственная статистика (№ 920009), сплошное обследование новых докторов, 10 498 респондентов — высокая репрезентативность. Цифры подтверждены по сообщению информагентства со ссылкой на официальный портал; учитывается лишь статус сразу после защиты, поэтому дальнейшее трудоустройство и назначение в вузы неизвестны, а доли занятых в вузах в сообщении нет.",judg:"В Корее быстро растёт слой докторов, ожидающих академических мест: узкое место в воспроизводстве профессуры со стороны спроса уже серьёзно."}},
+{id:29,grade:"A",type:"q1",year:2017,src:"Roach, M. & Sauermann, H., PLOS ONE 12(9): e0184130",title:"The declining interest in an academic career",url:"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0184130",
+quote:"over time 55% of all students remain interested while 25% lose interest entirely.",
+ko:{crit:"미국 39개 연구대학의 과학·공학 박사과정생 854명을 추적한 동료심사 패널 연구(PLOS ONE, SJR Q1)로, 같은 사람의 진로 선호 변화를 직접 측정한 드문 자료다. 다만 2010~2013년 미국 이공계 자료라 인문·사회계와 한국, 생성형 AI 이후 상황에 그대로 옮길 수는 없다.",judg:"학계 진로 이탈은 일자리 부족만으로 생기지 않으며, 박사과정 중 연구 자체에 대한 선호가 바뀌는 '공급 측' 이탈이 상당하다고 판단한다."},
+en:{crit:"A peer-reviewed panel study (PLOS ONE, SJR Q1) following 854 science and engineering PhD students at 39 US research universities — rare data that measure changes in the same people's career preferences. But it covers US STEM in 2010–2013, so it cannot be transferred directly to the humanities and social sciences, to Korea or to the post-generative-AI period.",judg:"Exit from academic careers is not caused by job scarcity alone; a substantial 'supply-side' exit comes from preferences about research itself shifting during the PhD."},
+ja:{crit:"米国39の研究大学の理工系博士課程生854人を追跡した査読付きパネル研究（PLOS ONE、SJR Q1）で、同じ人の進路選好の変化を直接測った稀な資料だ。ただし2010〜2013年の米国理工系のデータであり、人文・社会系や韓国、生成AI以後の状況にそのまま当てはめることはできない。",judg:"学界進路からの離脱は職不足だけで生じるのではなく、博士課程中に研究そのものへの選好が変わる「供給側」の離脱が相当あると判断する。"},
+zh:{crit:"同行评审的追踪研究（PLOS ONE，SJR Q1），跟踪了美国39所研究型大学854名理工科博士生，是直接测量同一批人职业偏好变化的少见资料。但数据来自2010—2013年的美国理工科，不能直接套用到人文社科、韩国或生成式AI之后的情况。",judg:"离开学术职业并非只因岗位短缺，读博期间对研究本身偏好的变化造成了相当大的“供给侧”流失。"},
+ru:{crit:"Рецензируемое панельное исследование (PLOS ONE, SJR Q1): 854 аспиранта естественных и инженерных наук из 39 исследовательских университетов США — редкие данные об изменении предпочтений одних и тех же людей. Но это данные по STEM в США за 2010–2013 гг., их нельзя напрямую переносить на гуманитарные и социальные науки, на Корею или на эпоху генеративного ИИ.",judg:"Уход из академической карьеры вызван не только нехваткой мест: значительная часть ухода со стороны предложения связана с тем, что во время аспирантуры меняется отношение к самой исследовательской работе."}}
+);
+(function(){
+ const sec=R.SECTIONS.find(s=>s.id==="longrun");
+ sec.blocks.push(
+ H("숨은 변수: 박사 인력의 재생산","The hidden variable: reproducing the next generation of PhDs","隠れた変数：博士人材の再生産","隐藏变量：博士人才的再生产","Скрытая переменная: воспроизводство докторов наук"),
+ {p:[
+ S("A",[28],1,"한국의 2025년 신규 박사학위 취득자 조사(국가승인통계)에서 응답자 1만 498명 가운데 무직자 비율은 33.3%로, 2014년 조사 이래 처음 30%를 넘었고 30세 미만에서는 51.1%에 이르렀다.","In Korea's 2025 survey of new doctorate holders (an approved national statistic), 33.3% of 10,498 respondents had no job — the first time above 30% since the survey began in 2014 — rising to 51.1% among those under 30.","韓国の2025年新規博士学位取得者調査（国家承認統計）では、回答者1万498人のうち無職者の比率が33.3%で、2014年の調査開始以来初めて30%を超え、30歳未満では51.1%に達した。","在韩国2025年新博士学位获得者调查（国家认可统计）中，10,498名受访者里无业者比例为33.3%，自2014年调查开始以来首次超过30%，30岁以下更达51.1%。","В корейском обследовании новых докторов наук 2025 г. (утверждённая госстатистика) 33,3% из 10 498 респондентов были без работы — впервые выше 30% с начала наблюдений в 2014 г., а среди моложе 30 лет — 51,1%."),
+ S("A",[29],1,"미국 39개 연구대학의 박사과정생 854명을 추적한 연구에서는 대부분이 학계 진로에 관심을 갖고 시작했지만, 과정이 끝날 무렵 55%만 관심을 유지했고 25%는 완전히 잃었다.","A study following 854 PhD students at 39 US research universities found that most began interested in an academic career, but by the end only 55% remained interested and 25% had lost interest entirely.","米国39の研究大学の博士課程生854人を追跡した研究では、大半が学界の進路に関心を持って始めたが、課程の終わり頃には55%だけが関心を保ち、25%は完全に失った。","一项跟踪美国39所研究型大学854名博士生的研究发现，大多数人起初对学术职业感兴趣，但到快毕业时只有55%仍保持兴趣，25%完全失去兴趣。","Исследование 854 аспирантов из 39 исследовательских университетов США показало: большинство начинали с интересом к академической карьере, но к концу его сохранили лишь 55%, а 25% утратили полностью."),
+ S("A",[29],0,"같은 연구에서 이 감소는 학계 일자리 전망이나 연구비 사정 때문이 아니라, 연구 자체에 대한 선호와 스스로 평가한 연구 능력이 바뀐 데서 비롯되었다.","The same study found the decline was driven not by expectations about academic jobs or research funding, but by changing preferences about research itself and by students' changing view of their own research ability.","同じ研究では、この減少は学界の職の見通しや研究費の事情ではなく、研究そのものへの選好と自己評価した研究能力の変化から生じていた。","同一研究发现，这种下降并非源于对学术岗位或科研经费的预期，而是源于对研究本身偏好的变化以及对自身研究能力评价的变化。","По данным того же исследования, спад объясняется не ожиданиями насчёт академических вакансий или финансирования, а изменением отношения к самой исследовательской работе и самооценки исследовательских способностей."),
+ S("D",[28,29],0,"두 근거를 합치면 재생산 문제는 두 방향에서 동시에 작동한다: 한국 자료는 일자리가 부족한 '수요 측' 병목을, 미국 자료는 일자리와 무관하게 학계를 떠나는 '공급 측' 이탈을 보여 준다.","Taken together, the two sources show reproduction failing from two directions at once: the Korean data show a demand-side bottleneck of too few jobs, and the US data show supply-side exit from academia regardless of jobs.","二つの根拠を合わせると、再生産の問題は二方向から同時に作用する。韓国の資料は職が足りない「需要側」のボトルネックを、米国の資料は職と無関係に学界を去る「供給側」の離脱を示している。","综合两项证据，再生产问题同时从两个方向起作用：韩国数据显示岗位不足的“需求侧”瓶颈，美国数据显示与岗位无关的离开学术界的“供给侧”流失。","Вместе эти источники показывают, что воспроизводство даёт сбой сразу с двух сторон: корейские данные — узкое место спроса (мало мест), американские — уход со стороны предложения вне зависимости от вакансий."),
+ S("D",[26,27,28],0,"한국은 둘이 겹칠 위험이 크다: 교원의 64.8%가 비전임이고 비정년 교원의 만족도가 낮다는 사실은 박사 지망생에게 '학계 진로는 불안정하다'는 신호가 되어, 수요 측 병목이 공급 측 이탈까지 부를 수 있다.","Korea risks both at once: with 64.8% of faculty non-tenure and lower satisfaction among non-tenure-track staff, aspiring PhDs receive the signal that an academic career is insecure, so the demand-side bottleneck can trigger supply-side exit as well.","韓国は両者が重なる危険が大きい。教員の64.8%が非専任で、非テニュア教員の満足度が低いという事実は、博士志望者に「学界の進路は不安定だ」という信号となり、需要側のボトルネックが供給側の離脱まで招きうる。","韩国两者叠加的风险很大：64.8%的教师为非专任、非终身轨教师满意度较低，这向有意读博者传递了“学术职业不稳定”的信号，需求侧瓶颈可能连带引发供给侧流失。","Корее грозит и то и другое: 64,8% нештатных и низкая удовлетворённость преподавателей вне tenure-track сигнализируют будущим аспирантам, что академическая карьера ненадёжна, и узкое место спроса может вызвать ещё и уход со стороны предложения."),
+ S("D",[28,29],1,"이를 모형에 반영해 2035년 이후 전문직 지위(L)가 매년 0.02 logit씩 추가로 하락한다고 가정하면(인구 압력이 클수록 커지게 조정), 2035년 양극화 경로가 2045년 탈전문직화로 넘어갈 확률은 글로벌 {T3}에서 {R3}로, 한국은 {K3}에서 {Q3}로 오른다.","Building this into the model — assuming professional standing (L) falls by an extra 0.02 logit a year after 2035, scaled up where demographic pressure is greater — raises the probability that a 2035 polarization path becomes deprofessionalization by 2045 from {T3} to {R3} globally, and from {K3} to {Q3} in Korea.","これをモデルに反映し、2035年以降に専門職の地位（L）が毎年0.02 logitずつ追加で下がると仮定すると（人口圧力が大きいほど大きく調整）、2035年の二極化経路が2045年に脱専門職化へ移る確率は、グローバルで{T3}から{R3}へ、韓国では{K3}から{Q3}へ上がる。","将此纳入模型，假设2035年后专业地位（L）每年额外下降0.02 logit（人口压力越大下降越多），则2035年两极分化路径在2045年转为去专业化的概率在全球从{T3}升至{R3}，在韩国从{K3}升至{Q3}。","Если заложить это в модель — допустить, что после 2035 г. профессиональный статус (L) ежегодно падает ещё на 0,02 logit, сильнее там, где выше демографическое давление, — вероятность того, что поляризация 2035 г. перейдёт к 2045 г. в депрофессионализацию, вырастет в мире с {T3} до {R3}, а в Корее — с {K3} до {Q3}.",
+  {ko:"ρ=0.02는 두 근거에서 직접 추정한 값이 아니라 보수적으로 잡은 가정이며, MCMC 위젯의 슬라이더로 바꿔 볼 수 있다. 전이 확률은 같은 무작위 충격을 공유하므로 차이는 ρ만의 효과다.",en:"ρ = 0.02 is a conservative assumption, not a value estimated from the two sources, and can be changed with the slider in the MCMC widget. Both transition sets share the same random shocks, so the difference reflects ρ alone.",ja:"ρ=0.02は二つの根拠から直接推定した値ではなく保守的に置いた仮定で、MCMCウィジェットのスライダーで変えられる。遷移確率は同じ乱数ショックを共有するため、差はρだけの効果である。",zh:"ρ=0.02并非由两项证据直接估计，而是保守设定的假设，可在MCMC组件的滑块中调整。两组转移概率共用相同的随机冲击，因此差异仅来自ρ。",ru:"ρ = 0,02 — консервативное допущение, а не оценка по двум источникам; его можно менять ползунком в виджете MCMC. Оба набора переходов используют одни и те же случайные шоки, поэтому разница отражает только ρ."}),
+ S("D",[28,26],1,"예측: 재생산이 약해지면 2040년대에 정년 교수 자리를 이을 인력층이 얇아지고, 대학은 그 빈자리를 비전임 교원과 AI 수업으로 메울 유인이 커지므로, 이것이 양극화가 탈전문직화로 넘어가는 가장 현실적인 경로다.","Forecast: if reproduction weakens, the pool able to succeed to tenured posts in the 2040s thins out, and universities gain more incentive to fill the gaps with non-tenure staff and AI-delivered teaching — the most realistic route from polarization to deprofessionalization.","予測：再生産が弱まれば、2040年代にテニュア教授の職を継ぐ人材層が薄くなり、大学はその空席を非専任教員とAIによる授業で埋める誘因が強まるため、これが二極化から脱専門職化へ移る最も現実的な経路である。","预测：若再生产减弱，2040年代能接任终身教职的人才层会变薄，大学用非专任教师和AI授课填补空缺的动机增强——这是两极分化滑向去专业化最现实的路径。","Прогноз: при ослаблении воспроизводства в 2040-х истончится слой тех, кто может занять штатные должности, а у вузов вырастет стимул заполнять пустоты нештатными преподавателями и ИИ-курсами — это самый реалистичный путь от поляризации к депрофессионализации."),
+ S("D",[29,28,3],0,"반대로 박사과정 단계에서 학계·비학계 진로 정보와 준비를 함께 제공하고, 박사후 연구원과 비전임 교원에게 전임으로 가는 사다리를 열어 두는 것이 증강 경로로 재통합되기 위한 선행 조건이다.","Conversely, offering career information and preparation for both academic and non-academic paths during the PhD, and keeping a ladder to full-time posts open for postdocs and non-tenure staff, are preconditions for re-integration on the augmented path.","逆に、博士課程の段階で学界・非学界の進路情報と準備を併せて提供し、ポスドクと非専任教員に専任へのはしごを開いておくことが、拡張の経路へ再統合されるための前提条件である。","反之，在博士阶段同时提供学术与非学术职业的信息和准备，并为博士后和非专任教师保留通往专任的阶梯，是重新整合到增强路径的前提条件。","И наоборот: информирование и подготовка аспирантов как к академическим, так и к неакадемическим путям, а также открытая «лестница» к штатным должностям для постдоков и нештатных — предварительные условия возврата на путь усиления.")
+ ]});
+ R.SECTIONS.find(s=>s.id==="summary").blocks.find(b=>b.kj).kj.push(
+ S("D",[28,29],1,"신규 박사의 33.3%가 무직인 한국에서 박사 인력의 재생산 약화까지 반영하면, 양극화에서 탈전문직화로 넘어갈 확률은 {Q3}까지 오른다.","In Korea, where 33.3% of new PhDs are without work, factoring in weakening academic reproduction raises the probability of sliding from polarization into deprofessionalization to {Q3}.","新規博士の33.3%が無職の韓国で、博士人材の再生産の弱まりまで反映すると、二極化から脱専門職化へ移る確率は{Q3}まで上がる。","在新博士33.3%无业的韩国，若再考虑博士人才再生产的减弱，从两极分化滑向去专业化的概率将升至{Q3}。","В Корее, где 33,3% новых докторов наук без работы, с учётом ослабления воспроизводства вероятность перехода от поляризации к депрофессионализации вырастает до {Q3}."));
+ R.TABLES.signals.rows.push({g:"A",r:[28],t:{ko:["신규 박사 무직 비율","33.3% (한국, 2025)","하락 전환","30%대 유지","40% 이상"],en:["New PhDs without work","33.3% (Korea, 2025)","Turns down","Stays in the 30s","40% or more"],ja:["新規博士の無職比率","33.3%（韓国、2025）","低下に転換","30%台を維持","40%以上"],zh:["新博士无业比例","33.3%（韩国，2025）","转为下降","维持在30%区间","40%以上"],ru:["Новые доктора наук без работы","33,3% (Корея, 2025)","Начинает снижаться","Остаётся на уровне 30–39%","40% и выше"]}});
+})();
+Object.assign(R.UI.ko,{rho:"재생산 약화 ρ (2035년 이후 L 추가 하락)",hrho:"근거 28·29 · 인구 압력 D에 비례 · 2045년 변형에만 적용",lrR:"2045년 (재생산 약화)",lrRow:"S2 → (재생산 약화 ρ)"});
+Object.assign(R.UI.en,{rho:"Weakened reproduction ρ (extra fall in L after 2035)",hrho:"Sources 28, 29 · scaled by demographic pressure D · 2045 variant only",lrR:"2045 (weak reproduction)",lrRow:"S2 → (weak reproduction ρ)"});
+Object.assign(R.UI.ja,{rho:"再生産の弱化 ρ（2035年以降のLの追加低下）",hrho:"根拠28・29・人口圧力Dに比例・2045年の変形にのみ適用",lrR:"2045年（再生産の弱化）",lrRow:"S2 →（再生産の弱化 ρ）"});
+Object.assign(R.UI.zh,{rho:"再生产减弱 ρ（2035年后L额外下降）",hrho:"证据28、29 · 与人口压力D成正比 · 仅用于2045年变体",lrR:"2045年（再生产减弱）",lrRow:"S2 →（再生产减弱 ρ）"});
+Object.assign(R.UI.ru,{rho:"Ослабление воспроизводства ρ (доп. падение L после 2035)",hrho:"Ист. 28, 29 · пропорционально демографическому давлению D · только вариант 2045",lrR:"2045 (слабое воспроизводство)",lrRow:"S2 → (слабое воспроизводство ρ)"});
+
 // ===== MCMC engine =====
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function makeNorm(r){let sp=null;return function(){if(sp!==null){const v=sp;sp=null;return v;}let u=0,v=0;while(u===0)u=r();v=r();const m=Math.sqrt(-2*Math.log(u));sp=m*Math.sin(2*Math.PI*v);return m*Math.cos(2*Math.PI*v);}}
@@ -1297,7 +1350,8 @@ function runMCMC(opt){
   const mm=m.reduce((a,b)=>a+b,0)/chains;const B=n*m.reduce((s,x)=>s+(x-mm)**2,0)/(chains-1);
   rhat.push(Math.sqrt(((n-1)/n*W+B/n)/W));}
  // posterior predictive 2035 — demographic pressure D lowers professional standing L
- const Y=9, Y2=19, M=40, kD=o.kappa*reg.D; const probs=[], pts=[]; const tally=[0,0,0,0], t45=[0,0,0,0], trans=[0,1,2,3].map(()=>[0,0,0,0]);
+ const Y=9, Y2=19, M=40, kD=o.kappa*reg.D; const probs=[], pts=[]; const tally=[0,0,0,0], t45=[0,0,0,0], trans=[0,1,2,3].map(()=>[0,0,0,0]), transR=[0,1,2,3].map(()=>[0,0,0,0]), t45R=[0,0,0,0];
+ const rhoE=(o.rho||0)*reg.D*2; // reproduction drag on L after 2035, scaled by demographic pressure (global D=.5 → ρ)
  const cls=(A,I,L)=>A<o.thA?3:(L<o.thL?2:(I>=o.thI?0:1));
  for(let d=0;d<draws.length;d++){const th=draws[d];const cnt=[0,0,0,0];
   for(let m=0;m<M;m++){
@@ -1305,16 +1359,18 @@ function runMCMC(opt){
    const s=cls(A,I,L);
    cnt[s]++; tally[s]++;
    // long run: same draw continued to 2045 (19 years); shocks accumulate
-   const A2=sig(th[0]+Y2*th[3]+o.tau*(e[0]+.75*N())), I2=sig(th[1]+Y2*th[4]+o.tau*(e[1]+.75*N())), L2=sig(th[2]+Y2*(th[5]-kD)+o.tau*(e[2]+.75*N()));
-   const s2=cls(A2,I2,L2); trans[s][s2]++; t45[s2]++;
+   const zA=th[0]+Y2*th[3]+o.tau*(e[0]+.75*N()), zI=th[1]+Y2*th[4]+o.tau*(e[1]+.75*N()), zL=th[2]+Y2*(th[5]-kD)+o.tau*(e[2]+.75*N());
+   const s2=cls(sig(zA),sig(zI),sig(zL)); trans[s][s2]++; t45[s2]++;
+   // variant: weakened academic reproduction lowers L by ρ·(Y2−Y) — same noise, so only the drag differs
+   const s2r=cls(sig(zA),sig(zI),sig(zL-rhoE*(Y2-Y))); transR[s][s2r]++; t45R[s2r]++;
    if(m===0)pts.push([A,I,L,s]);
   }
   probs.push(cnt.map(x=>x/M));}
  const total=draws.length*M; const mean=tally.map(x=>x/total);
  const q=(arr,p)=>{const a=arr.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(p*a.length))];};
  const ci=[0,1,2,3].map(s=>{const a=probs.map(p=>p[s]);return[q(a,.05),q(a,.95),q(a,.25),q(a,.75)];});
- const tr=trans.map(r=>{const z=r.reduce((a,b)=>a+b,0);return r.map(x=>z?x/z:0);});
- return {mean,ci,probs,pts,traces,rhat,acc:acc/tot,n:draws.length,opt:o,region:o.region||"global",trans:tr,p45:t45.map(x=>x/total)};
+ const nrm=m=>m.map(r=>{const z=r.reduce((a,b)=>a+b,0);return r.map(x=>z?x/z:0);}); const tr=nrm(trans);
+ return {mean,ci,probs,pts,traces,rhat,acc:acc/tot,n:draws.length,opt:o,region:o.region||"global",trans:tr,p45:t45.map(x=>x/total),transR:nrm(transR),p45R:t45R.map(x=>x/total)};
 }
 if(typeof document==="undefined"&&typeof module!=="undefined"){module.exports={runMCMC};}
 else (function(){
@@ -1334,7 +1390,7 @@ const X=o=>tx(o,st.lang);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>Math.round(x*100)+"%";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-function fill(t){return t.replace(/\{S([1-4])\}/g,(_,i)=>MCG?pct(MCG.mean[i-1]):"…").replace(/\{T([1-4])\}/g,(_,i)=>MCG?pct(MCG.trans[1][i-1]):"…").replace(/\{K([1-4])\}/g,(_,i)=>ALLREG&&ALLREG.kr?pct(ALLREG.kr.trans[1][i-1]):"…");}
+function fill(t){return t.replace(/\{S([1-4])\}/g,(_,i)=>MCG?pct(MCG.mean[i-1]):"…").replace(/\{T([1-4])\}/g,(_,i)=>MCG?pct(MCG.trans[1][i-1]):"…").replace(/\{K([1-4])\}/g,(_,i)=>ALLREG&&ALLREG.kr?pct(ALLREG.kr.trans[1][i-1]):"…").replace(/\{R([1-4])\}/g,(_,i)=>MCG?pct(MCG.transR[1][i-1]):"…").replace(/\{Q([1-4])\}/g,(_,i)=>ALLREG&&ALLREG.kr?pct(ALLREG.kr.transR[1][i-1]):"…");}
 
 // ---------- sentence rendering (ids come from the detailed structure, so they are identical in both views) ----------
 function sentHTML(s,sid,secLabel){
@@ -1506,12 +1562,12 @@ const scName=k=>SCEN[k].key+" "+T("scs")[SCEN[k].key];
 function mcmcShell(){const sl=(k,min,max,stp,h)=>`<div class="ctrl"><label>${T(k)}<output id="o-${k}"></output></label><input type="range" id="i-${k}" min="${min}" max="${max}" step="${stp}"><div class="hint">${h?esc(T(h)):""}</div></div>`;
  return `<div class="wbox" id="mcW"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" class="noprint"><b style="font-size:13px">${T("region")}</b><div class="seg" id="mcReg">${Object.keys(REGIONS).map(r=>`<button data-r="${r}">${esc(X(REGIONS[r].t))}</button>`).join("")}</div>
  <span style="flex:1"></span><button class="iconbtn" id="mcRun">▶ ${T("run")}</button><button class="iconbtn" id="mcSeed">${T("seed")}</button><button class="iconbtn" id="mcReset">${T("reset")}</button></div>
- <div class="ctrls">${sl("ga",0,.3,.01,"hga")}${sl("gi",-.05,.3,.01,"hgi")}${sl("gl",-.15,.1,.01,"hgl")}${sl("tau",.1,1,.05,"htau")}${sl("thA",.4,.85,.01)}${sl("thL",.2,.7,.01)}${sl("thI",.3,.8,.01)}<div class="ctrl"><div class="diag" id="mcDiag"></div></div></div>
+ <div class="ctrls">${sl("ga",0,.3,.01,"hga")}${sl("gi",-.05,.3,.01,"hgi")}${sl("gl",-.15,.1,.01,"hgl")}${sl("tau",.1,1,.05,"htau")}${sl("thA",.4,.85,.01)}${sl("thL",.2,.7,.01)}${sl("thI",.3,.8,.01)}${sl("rho",0,.06,.005,"hrho")}<div class="ctrl"><div class="diag" id="mcDiag"></div></div></div>
  <div class="wrow"><div class="panelc"><h5>${T("mBars")}</h5><div id="mcBars"></div></div><div class="panelc printhide"><h5>${T("mHist")}</h5><div id="mcHist"></div></div></div>
  <div class="wrow" style="margin-top:12px"><div class="panelc printhide"><h5>${T("mScatter")}</h5><div class="s">${T("mScS")}</div><div id="mcSc"></div></div><div class="panelc"><h5>${T("mReg")}</h5><div id="mcRegs"></div><div class="printhide"><h5 style="margin-top:10px">${T("mTrace")}</h5><div id="mcTr"></div></div></div></div>
  <details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px;font-weight:700">${T("mInd")}</summary><div id="mcInd"></div></details></div>`;}
-const CTRLS=["ga","gi","gl","tau","thA","thL","thI"];
-function syncCtrls(){CTRLS.forEach(k=>{const i=$("#i-"+k);if(!i)return;i.value=mcOpt[k];$("#o-"+k).textContent=(+mcOpt[k]).toFixed(2);});
+const CTRLS=["ga","gi","gl","tau","thA","thL","thI","rho"];
+function syncCtrls(){CTRLS.forEach(k=>{const i=$("#i-"+k);if(!i)return;i.value=mcOpt[k];$("#o-"+k).textContent=(+mcOpt[k]).toFixed(k==="rho"?3:2);});
  $$("#mcReg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===mcOpt.region));}
 function drawMC(){syncCtrls();
  CTRLS.forEach(k=>{const i=$("#i-"+k);i.oninput=()=>{mcOpt[k]=+i.value;$("#o-"+k).textContent=(+i.value).toFixed(2);};i.onchange=()=>rerun();});
@@ -1554,9 +1610,10 @@ function drawLR(){const el=$("#lrW");if(!el)return;if(!MC){el.innerHTML=`<div cl
  const nm=[0,1,2,3].map(scName);
  let h=`<div class="wrow"><div class="panelc"><h5>${esc(T("lrT"))}</h5><div class="s">${esc(T("lrS"))} · ${esc(X(REGIONS[MC.region].t))}</div><div class="tblwrap"><table class="t hm"><thead><tr><th>${esc(T("lrFrom"))}</th>${SCEN.map(s=>`<th style="text-align:center">${s.key}</th>`).join("")}</tr></thead><tbody>`;
  MC.trans.forEach((row,k)=>{h+=`<tr class="${k===1?"sel":""}"><td class="pn">${esc(nm[k])}</td>`+row.map((v,j)=>`<td class="cell" style="background:color-mix(in srgb,var(${SC[j]}) ${Math.min(90,Math.round(v*100*1.1))}%,var(--surface));color:${v>.45?"#fff":"var(--text)"}" data-tip="${esc(nm[k])} → ${esc(nm[j])}: <b>${pct(v)}</b>">${pct(v)}</td>`).join("")+`</tr>`;});
+ h+=`<tr><td class="pn">${esc(T("lrRow"))}</td>`+MC.transR[1].map((v,j)=>`<td class="cell" style="background:color-mix(in srgb,var(${SC[j]}) ${Math.min(90,Math.round(v*100*1.1))}%,var(--surface));color:${v>.45?"#fff":"var(--text)"}" data-tip="${esc(T("lrRow"))} → ${esc(nm[j])}: <b>${pct(v)}</b>">${pct(v)}</td>`).join("")+`</tr>`;
  h+=`</tbody></table></div></div><div class="panelc"><h5>${esc(T("lr45"))}</h5>`;
- const W=440,rh=36,l=70,H=2*rh+6;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
- [[T("y35"),MC.mean],[T("y45"),MC.p45]].forEach(([n,v],i)=>{let x=l;const y=4+i*rh;s+=`<text class="tl" x="${l-8}" y="${y+18}" text-anchor="end">${esc(n)}</text>`;v.forEach((m,k)=>{const w=(W-l-4)*m;s+=`<rect x="${x}" y="${y}" width="${Math.max(0,w-2)}" height="26" rx="4" fill="var(${SC[k]})" data-tip="${esc(n)} · ${esc(nm[k])}: <b>${pct(m)}</b>"/>`;if(w>34)s+=`<text x="${x+5}" y="${y+17}" font-size="11" font-weight="700" fill="#fff">${pct(m)}</text>`;x+=w;});});
+ const W=440,rh=36,l=110,H=3*rh+6;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+ [[T("y35"),MC.mean],[T("y45"),MC.p45],[T("lrR"),MC.p45R]].forEach(([n,v],i)=>{let x=l;const y=4+i*rh;s+=`<text class="tl" x="${l-8}" y="${y+18}" text-anchor="end">${esc(n)}</text>`;v.forEach((m,k)=>{const w=(W-l-4)*m;s+=`<rect x="${x}" y="${y}" width="${Math.max(0,w-2)}" height="26" rx="4" fill="var(${SC[k]})" data-tip="${esc(n)} · ${esc(nm[k])}: <b>${pct(m)}</b>"/>`;if(w>34)s+=`<text x="${x+5}" y="${y+17}" font-size="11" font-weight="700" fill="#fff">${pct(m)}</text>`;x+=w;});});
  h+=leg(nm.map((n,k)=>[`var(${SC[k]})`,n]))+s+`</svg></div></div>`;el.innerHTML=h;}
 
 // ---------- sensitivity analysis ----------
