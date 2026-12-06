@@ -1167,6 +1167,105 @@ ru:{langName:"Русский",langAuto:"Язык выбран по настро�
 R.ADOPT = [[42,1,"use"],[30,1,"use"],[94.6,5,"use"],[86,3,"use"],[48.9,4,"use"],[36.5,6,"inst"]];
 R.TASKMAP = [[.85,.25,"--s3",4],[.75,.40,"--s2",4],[.80,.15,"--s3",23],[.80,.30,"--s3",23],[.60,.45,"--s2",15],[.35,.75,"--s1",19],[.20,.85,"--s1",16],[.45,.90,"--s1",17],[.50,.85,"--s1",18]];
 
+// ===== 2026-12-06 additions: Korean A-grade sources + long-run (2045) polarization section =====
+// IDs of existing sentences must not change: only append to blocks / tables, or add new sections.
+R.EVIDENCE.push(
+{id:25,grade:"A",type:"stat",year:2023,src:"통계청 「장래인구추계(2022~2072년)」 브리핑 (2023.12.14)",title:"장래인구추계: 2022~2072년",url:"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156605259",
+quote:"대학진학 대상이 되는 18세 인구는 2022년 48만 명에서 2040년 26만 명으로",
+ko:{crit:"국가승인 공식 추계로 가장 신뢰도가 높지만, 출산율 가정(중위)에 따른 전망치이며 실제 입학자 수는 진학률·유학생 유입에 따라 달라진다.",judg:"한국 대학의 학생 수요는 2040년까지 절반 가까이 줄어드는 것이 기정사실에 가깝고, 이는 교원 수요를 끌어내리는 가장 확실한 구조적 압력이라고 판단한다."},
+en:{crit:"Official, nationally approved projection and the most reliable source here, but it rests on medium fertility assumptions, and actual entrants also depend on enrolment rates and international students.",judg:"A near-halving of Korean university demand by 2040 is close to certain, and it is the surest structural force pulling down demand for faculty."},
+ja:{crit:"国家承認の公式推計で最も信頼性が高いが、出生率（中位）の仮定に基づく見通しであり、実際の入学者数は進学率や留学生の流入で変わる。",judg:"韓国の大学の学生需要が2040年までに半分近く減ることはほぼ確定しており、教員需要を押し下げる最も確実な構造的圧力だと判断する。"},
+zh:{crit:"国家认可的官方推算，可靠性最高，但基于中位生育率假设，实际入学人数还取决于升学率和留学生流入。",judg:"韩国大学的生源到2040年减少近一半几乎已成定局，这是压低教师需求最确定的结构性压力。"},
+ru:{crit:"Официальный государственный прогноз и самый надёжный источник здесь, но он опирается на средний сценарий рождаемости, а реальное число абитуриентов зависит также от доли поступающих и иностранных студентов.",judg:"Сокращение спроса на корейские вузы почти вдвое к 2040 г. практически предрешено; это самое надёжное структурное давление на спрос на преподавателей."}},
+{id:26,grade:"C",type:"press",year:2026,src:"교수신문 (2026.8.26, 교육부·한국교육개발원 「2026년 교육기본통계」 보도)",title:"대학교수 3명 중 2명 '비전임'… 2010년 이후 역대 최다",url:"https://www.kyosu.net/news/articleView.html?idxno=209353",
+quote:"전체 교원 가운데 전임교원은 약 35.2%, 비전임교원은 약 64.8%를 차지했다.",
+ko:{crit:"원자료는 교육부·한국교육개발원의 공식 통계(2026.4.1 기준)이고 전체 교원 수 245,833명은 정부 발표 요약과 일치하지만, 전임·비전임 구분 수치는 언론 보도로만 확인해 C등급으로 둔다. 비전임에는 겸임·초빙 등 다른 직업을 가진 교원도 섞여 있어 '불안정 고용'과 같지 않다.",judg:"전임교원은 정체(−0.1%)하고 비전임만 늘어(+3.4%) 교수직 내부의 이중 구조는 이미 진행 중이라고 판단한다."},
+en:{crit:"The underlying data are official Ministry of Education/KEDI statistics (as of 1 April 2026), and the total of 245,833 matches the government summary, but the tenure-line/non-tenure split was confirmed only in the press, so this is grade C. 'Non-tenure' also includes adjunct and visiting staff with other jobs, so it is not the same as precarious employment.",judg:"With full-time faculty flat (−0.1%) and only non-tenure staff growing (+3.4%), a two-tier structure inside the professoriate is already under way."},
+ja:{crit:"元データは教育部・韓国教育開発院の公式統計（2026年4月1日基準）で、教員総数245,833人は政府発表の要約と一致するが、専任・非専任の区分は報道でのみ確認したためC等級とする。非専任には兼任・招聘など他の職を持つ教員も含まれ、「不安定雇用」と同じではない。",judg:"専任教員は横ばい（−0.1%）で非専任だけが増えており（+3.4%）、教授職内部の二重構造はすでに進行中だと判断する。"},
+zh:{crit:"原始数据为教育部与韩国教育开发院的官方统计（2026年4月1日为基准），教师总数245,833人与政府发布摘要一致，但专任与非专任的划分仅经媒体报道确认，故定为C级。非专任中还包括有其他职业的兼任、客座教师，并不等同于不稳定雇用。",judg:"专任教师持平（−0.1%）而只有非专任增加（+3.4%），教授职业内部的双重结构已在形成。"},
+ru:{crit:"Исходные данные — официальная статистика Минобразования и KEDI (на 1 апреля 2026 г.), общее число 245 833 совпадает со сводкой правительства, но разбивку на штатных и нештатных удалось подтвердить лишь по СМИ, поэтому уровень C. К нештатным относятся и совместители, и приглашённые преподаватели с другой работой, так что это не то же самое, что нестабильная занятость.",judg:"Штатный состав стоит на месте (−0,1%), растут лишь нештатные (+3,4%): двухуровневая структура профессуры уже складывается."}},
+{id:27,grade:"A",type:"q1",year:2023,src:"Lee, S. J., Higher Education Quarterly 77(1):65–82",title:"Academics' commitment and job satisfaction: Tenure- vs. non-tenure-track in South Korea",url:"https://onlinelibrary.wiley.com/doi/10.1111/hequ.12370",
+quote:"FTNT academics exhibit significantly lower job satisfaction.",
+ko:{crit:"동료심사 학술지(WoS 교육학 Q1, 집계 사이트 기준) 논문이지만 2018년 조사 자료라 생성형 AI 이전 상황이며, 전임 비정년트랙만 다루고 시간강사는 포함하지 않는다. 출판사 원문은 열람하지 못해 초록으로 확인했다.",judg:"한국에서는 같은 전임이라도 정년트랙과 비정년트랙 사이에 처우·만족의 격차가 이미 통계적으로 확인되며, 이는 양극화가 '정년 대 비정년'의 선을 따라 진행된다는 근거라고 판단한다."},
+en:{crit:"Peer-reviewed (WoS Q1 in education, per aggregator sites), but based on 2018 survey data from before generative AI, and it covers full-time non-tenure-track staff only, not part-time lecturers. The publisher's full text could not be opened; confirmed from the abstract.",judg:"In Korea a statistically significant gap in conditions and satisfaction already separates tenure-track from non-tenure-track full-timers, which suggests polarization runs along the tenure line."},
+ja:{crit:"査読誌（集計サイトによればWoS教育学Q1）の論文だが、2018年の調査データで生成AI以前の状況であり、専任の非テニュアトラックのみを扱い時間講師は含まない。出版社の本文は閲覧できず、抄録で確認した。",judg:"韓国では同じ専任でもテニュアトラックと非テニュアトラックの間に処遇・満足の格差が統計的に確認されており、二極化が「テニュア対非テニュア」の線に沿って進む根拠だと判断する。"},
+zh:{crit:"同行评审期刊论文（据汇总网站为WoS教育学Q1），但使用的是2018年调查数据，属生成式AI之前的情况，且只涉及专任非终身轨教师，不含兼职讲师。未能打开出版社全文，依据摘要确认。",judg:"在韩国，同为专任教师，终身轨与非终身轨之间的待遇和满意度差距已得到统计证实，说明两极分化沿着“终身与非终身”这条线推进。"},
+ru:{crit:"Рецензируемый журнал (Q1 WoS по образованию, по данным агрегаторов), но данные опроса 2018 г., до генеративного ИИ, и речь только о штатных преподавателях вне tenure-track, без почасовиков. Полный текст издателя открыть не удалось; подтверждено по аннотации.",judg:"В Корее между штатными преподавателями на tenure-track и вне его уже статистически фиксируется разрыв в условиях и удовлетворённости — поляризация идёт по линии постоянного контракта."}}
+);
+
+// --- existing sections: append only ---
+(function(){
+ const sec=id=>R.SECTIONS.find(s=>s.id===id);
+ // labor: demographic sentence gets the official projection as an extra ref
+ sec("labor").blocks.forEach(b=>(b.p||[]).forEach(s=>{if(s.r.join()==="13,14")s.r.push(25);}));
+ const lb=sec("labor").blocks.find(b=>b.p);
+ lb.p.push(
+ S("A",[25],1,"한국의 공식 추계로는 대학 진학 대상인 18세 인구가 2022년 48만 명에서 2040년 26만 명으로 줄어, 2022년의 54.7% 수준이 된다.","In Korea's official projection, the population aged 18 — the university-entry cohort — falls from 480,000 in 2022 to 260,000 in 2040, or 54.7% of its 2022 level.","韓国の公式推計では、大学進学対象である18歳人口が2022年の48万人から2040年には26万人に減り、2022年の54.7%の水準になる。","据韩国官方推算，作为大学升学对象的18岁人口将从2022年的48万人减至2040年的26万人，仅为2022年的54.7%。","По официальному прогнозу Кореи численность 18-летних — когорты поступающих — сократится с 480 тыс. в 2022 г. до 260 тыс. в 2040 г., то есть до 54,7% уровня 2022 г."),
+ S("C",[26],1,"교원 구조의 이중화는 이미 진행 중이다: 2026년 한국 고등교육기관 교원 24만 5,833명 가운데 비전임이 64.8%로 2010년 조사 이래 가장 많고, 전임교원은 0.1% 줄었다.","The two-tier split is already under way: of Korea's 245,833 higher-education faculty in 2026, 64.8% are non-tenure staff, the most since the survey began in 2010, while full-time faculty fell 0.1%.","教員構造の二重化はすでに進んでいる。2026年の韓国の高等教育機関の教員24万5,833人のうち非専任が64.8%で2010年の調査開始以来最多となり、専任教員は0.1%減った。","教师结构的双重化已在进行：2026年韩国高等教育机构24万5,833名教师中，非专任占64.8%，为2010年调查以来最高，专任教师则减少0.1%。","Двухуровневость уже налицо: из 245 833 преподавателей корейских вузов в 2026 г. 64,8% — нештатные, максимум с начала наблюдений в 2010 г., а штатный состав сократился на 0,1%."),
+ S("A",[27],0,"그 격차는 처우에서도 확인된다: 한국 학문직 조사 분석에서 전임 비정년트랙 교원은 정년트랙보다 직무만족도가 유의하게 낮았지만, 학문·조직 몰입에는 차이가 없었다.","The gap also shows up in working conditions: in an analysis of a Korean academic-profession survey, full-time non-tenure-track faculty reported significantly lower job satisfaction than tenure-track colleagues, with no difference in commitment.","その格差は処遇にも表れる。韓国の学術職調査の分析では、専任の非テニュアトラック教員はテニュアトラックより職務満足度が有意に低かったが、学問・組織へのコミットメントに差はなかった。","这种差距也体现在待遇上：对韩国学术职业调查的分析显示，专任非终身轨教师的工作满意度显著低于终身轨教师，但学术与组织投入并无差异。","Разрыв виден и в условиях работы: по данным опроса академической профессии в Корее, штатные преподаватели вне tenure-track значительно менее удовлетворены работой, хотя их вовлечённость не ниже."),
+ S("D",[26,27,25],0,"즉 한국의 양극화는 AI보다 먼저 시작된 고용 구조의 문제이며, AI와 학령인구 급감은 이 이미 갈라진 선을 따라 압력을 키울 가능성이 높다.","Korea's polarization, in other words, is an employment-structure problem that predates AI; AI and the sharp fall in the student-age population are likely to deepen pressure along a line that is already drawn.","つまり韓国の二極化はAIより先に始まった雇用構造の問題であり、AIと学齢人口の急減は、すでに分かれたこの線に沿って圧力を強める可能性が高い。","换言之，韩国的两极分化是早于AI就已开始的聘用结构问题，AI与适龄人口骤减很可能沿着这条既有的分界线加大压力。","Иными словами, корейская поляризация — проблема структуры занятости, возникшая раньше ИИ; ИИ и резкое сокращение молодёжи, скорее всего, усилят давление вдоль уже проведённой линии.")
+ );
+ // summary: one long-run judgment at the end
+ const sb=sec("summary").blocks.find(b=>b.kj);
+ sb.kj.push(S("D",[25,26,27],1,"모형을 2045년까지 연장하면, 2035년에 양극화된 교수직은 그대로 굳을 확률이 {T2}, 증강 교수로 재통합될 확률이 {T1}, 탈전문직화로 무너질 확률이 {T3}로 갈리며, 한국은 마지막 경로의 확률이 {K3}로 더 높다.",
+ "Extending the model to 2045, a professoriate that is polarized in 2035 stays polarized with probability {T2}, re-integrates into the augmented model with {T1} and slides into deprofessionalization with {T3}; for Korea the last path is more likely, at {K3}.",
+ "モデルを2045年まで延長すると、2035年に二極化した教授職がそのまま固まる確率は{T2}、拡張された教授へ再統合される確率は{T1}、脱専門職化へ崩れる確率は{T3}に分かれ、韓国では最後の経路の確率が{K3}とより高い。",
+ "把模型延长到2045年，2035年已两极分化的教授职业保持分化的概率为{T2}，重新整合为增强型教授的概率为{T1}，滑向去专业化的概率为{T3}；韩国走最后一条路的概率更高，为{K3}。",
+ "Если продлить модель до 2045 г., поляризованная к 2035 г. профессура с вероятностью {T2} останется поляризованной, с {T1} вновь интегрируется в модель «усиленного профессора» и с {T3} скатится к депрофессионализации; для Кореи последний путь вероятнее — {K3}.",
+ {ko:"전이 확률은 2026년 사후분포를 같은 성장률로 2045년까지 연장하고 충격을 누적해 계산한 값이며, 2035년 이후 구조 변화는 반영하지 않는다.",en:"Transition probabilities extend the 2026 posterior to 2045 at the same growth rates with accumulated shocks; they do not model structural breaks after 2035.",ja:"遷移確率は2026年の事後分布を同じ成長率で2045年まで延長し、ショックを累積して計算した値で、2035年以降の構造変化は反映しない。",zh:"转移概率是把2026年的后验分布按相同增长率延伸至2045年并累积冲击计算所得，未反映2035年后的结构变化。",ru:"Вероятности переходов получены продлением апостериорного распределения 2026 г. до 2045 г. с теми же темпами роста и накоплением шоков; структурные сдвиги после 2035 г. не моделируются."}));
+})();
+
+// --- tables: Korea row upgraded, new signal row appended ---
+(function(){
+ const kr=R.TABLES.countries.rows[0];
+ kr.g="B"; kr.r=[5,6,25,26,27];
+ kr.t={ko:["한국","서울대 교수 94.6% '도움'","국공립 52개교 중 36.5%만 지침","18세 인구 2040년 26만 (2022년의 54.7%) · 비전임 교원 64.8%","양극화 (이미 진행 중, 2040년대 탈전문직화 위험 높음)"],
+  en:["Korea","94.6% of SNU professors say AI helps","Only 36.5% of 52 public universities have guidelines","18-year-olds 260k by 2040 (54.7% of 2022) · non-tenure staff 64.8%","Polarization (already under way; high deprofessionalization risk in the 2040s)"],
+  ja:["韓国","ソウル大教授の94.6%が「役立つ」","国公立52校中36.5%のみ指針","18歳人口は2040年に26万（2022年の54.7%）・非専任教員64.8%","二極化（すでに進行中、2040年代に脱専門職化のリスク高）"],
+  zh:["韩国","首尔大学94.6%教授认为“有帮助”","52所公立大学仅36.5%有指南","18岁人口2040年26万（2022年的54.7%）·非专任教师64.8%","两极分化（已在进行，2040年代去专业化风险高）"],
+  ru:["Корея","94,6% профессоров СНУ: ИИ помогает","Лишь 36,5% из 52 госвузов имеют правила","18-летних к 2040 г. 260 тыс. (54,7% от 2022) · нештатных 64,8%","Поляризация (уже идёт; высокий риск депрофессионализации в 2040-х)"]};
+ R.TABLES.signals.rows.push({g:"C",r:[26],t:{ko:["비전임 교원 비중","64.8% (한국, 2026)","하락 전환","60%대 후반까지 완만히 상승","70% 이상 + 전임 감소 가속"],en:["Share of non-tenure faculty","64.8% (Korea, 2026)","Turns down","Rises slowly into the high 60s","Above 70% with faster full-time decline"],ja:["非専任教員の比率","64.8%（韓国、2026）","低下に転換","60%台後半まで緩やかに上昇","70%以上＋専任減少の加速"],zh:["非专任教师比例","64.8%（韩国，2026）","转为下降","缓慢升至60%以上的高位","超过70%且专任减少加速"],ru:["Доля нештатных преподавателей","64,8% (Корея, 2026)","Начинает снижаться","Медленно растёт до ~70%","Выше 70% и ускоренное сокращение штатных"]}});
+ // Korea's lower employment-outlook coding (l1) now has explicit sources
+ R.REGIONS.kr.refs={l1:[25,26]};
+})();
+
+// --- new section: long run after polarization ---
+(function(){
+ const i=R.SECTIONS.findIndex(s=>s.id==="scen");
+ R.SECTIONS.splice(i+1,0,{id:"longrun",t:{ko:"장기 전망: 양극화 이후 2035~2045년",en:"Long-Run Outlook: After Polarization, 2035–2045",ja:"長期展望：二極化の後、2035〜2045年",zh:"长期展望：两极分化之后（2035—2045年）",ru:"Долгосрочный прогноз: после поляризации, 2035–2045"},blocks:[
+ {p:[
+ S("D",[],1,"양극화는 종착점이 아니라 중간 상태다: 교수직이 두 층으로 갈라진 뒤에도 기술·제도·인구의 힘은 계속 작용하므로, 그다음에 무엇이 오는지가 더 중요한 질문이다.","Polarization is not an end state but an intermediate one: after the professoriate splits into two tiers, technology, institutions and demography keep acting, so what comes next is the more important question.","二極化は終着点ではなく中間状態である。教授職が二層に分かれた後も技術・制度・人口の力は働き続けるため、その次に何が来るかの方が重要な問いだ。","两极分化不是终点而是中间状态：教授职业分裂为两层之后，技术、制度和人口的力量仍在起作用，因此接下来会发生什么才是更重要的问题。","Поляризация — не конечное, а промежуточное состояние: после раскола профессуры на два уровня технологии, институты и демография продолжают действовать, поэтому важнее вопрос, что будет дальше."),
+ S("D",[],0,"이를 보기 위해 같은 모형의 사후 표본을 2045년까지 연장하고, 2035년에 각 시나리오에 있던 경로가 10년 뒤 어디에 도착하는지 전이 확률로 계산했다.","To see this, we extended the same model's posterior draws to 2045 and computed transition probabilities: where paths that were in each scenario in 2035 land ten years later.","これを見るため、同じモデルの事後標本を2045年まで延長し、2035年に各シナリオにあった経路が10年後にどこへ到達するかを遷移確率として計算した。","为此，我们把同一模型的后验样本延伸到2045年，计算2035年处于各情景的路径在十年后到达何处的转移概率。","Для этого мы продлили апостериорные выборки той же модели до 2045 г. и рассчитали вероятности переходов — куда через десять лет приходят траектории, находившиеся в каждом сценарии в 2035 г."),
+ S("D",[],1,"글로벌 기준으로 2035년 양극화 경로는 2045년에 {T2}가 양극화에 머물고, {T1}가 증강 교수로 재통합되며, {T3}가 탈전문직화로 넘어간다.","Globally, of the paths polarized in 2035, {T2} remain polarized in 2045, {T1} re-integrate into the augmented model and {T3} pass into deprofessionalization.","グローバル基準では、2035年に二極化した経路のうち2045年に{T2}が二極化にとどまり、{T1}が拡張された教授へ再統合され、{T3}が脱専門職化へ移る。","按全球基准，2035年处于两极分化的路径中，到2045年有{T2}仍处于分化，{T1}重新整合为增强型教授，{T3}转入去专业化。","В глобальном расчёте из траекторий, поляризованных в 2035 г., к 2045 г. {T2} остаются поляризованными, {T1} вновь интегрируются в модель «усиленного профессора», а {T3} переходят к депрофессионализации."),
+ S("D",[25],1,"한국은 같은 출발점에서 탈전문직화로 넘어갈 확률이 {K3}로 글로벌보다 높은데, 학령인구 감소가 전문직 지위(L)를 10년 더 끌어내리기 때문이다.","From the same starting point Korea's probability of passing into deprofessionalization is higher, at {K3}, because the shrinking student-age population drags professional standing (L) down for another decade.","韓国は同じ出発点から脱専門職化へ移る確率が{K3}とグローバルより高いが、これは学齢人口の減少が専門職の地位（L）をさらに10年押し下げるためだ。","在同一起点上，韩国滑向去专业化的概率为{K3}，高于全球，因为适龄人口减少会在之后十年继续拉低专业地位（L）。","Из той же точки вероятность перехода к депрофессионализации в Корее выше — {K3}, потому что сокращение молодёжи ещё десятилетие тянет вниз профессиональный статус (L).")]},
+ {widget:"longrun"},
+ H("양극화의 3단계 전개","Three stages of polarization","二極化の3段階の展開","两极分化的三个阶段","Три стадии поляризации"),
+ {table:"stages"},
+ H("어느 쪽으로 갈라지는가: 분기 조건","Which way it breaks: branching conditions","どちらへ分かれるか：分岐の条件","向哪边分化：分岔条件","Куда повернёт: условия развилки"),
+ {kj:[
+ S("D",[3,7,22],1,"증강으로 재통합되는 조건: 최종 평가와 연구 윤리 판단을 사람의 책임으로 제도화하고, 비전임 교원까지 AI 수업 설계 연수와 평가 권한을 넓히면 두 층 사이의 역할 격차가 줄어든다.","Re-integration into augmentation: if final assessment and research-ethics judgments are codified as human responsibilities, and AI course-design training and assessment authority extend to non-tenure staff, the role gap between the two tiers narrows.","拡張への再統合の条件：最終評価と研究倫理の判断を人の責任として制度化し、非専任教員にまでAI授業設計の研修と評価権限を広げれば、二層間の役割格差は縮まる。","重新整合为增强型的条件：若把最终评价和科研伦理判断制度化为人的责任，并把AI课程设计培训和评价权限扩展到非专任教师，两层之间的角色差距就会缩小。","Возврат к модели усиления: если итоговая оценка и этические решения в науке будут закреплены за людьми, а обучение проектированию курсов с ИИ и право оценивать распространятся и на нештатных, разрыв ролей между уровнями сократится."),
+ S("D",[26,27],1,"양극화가 고착되는 조건: 정년 교수는 AI로 생산성을 높이고 비전임은 표준화된 강의·채점을 맡는 분업이 비용 면에서 안정되면, 두 층은 서로 다른 직업처럼 굳는다.","Polarization locks in: if a division of labour in which tenured professors boost productivity with AI while non-tenure staff run standardized teaching and grading becomes cost-stable, the two tiers harden into what are effectively different occupations.","二極化が固定する条件：テニュア教授はAIで生産性を高め、非専任は標準化された講義・採点を担う分業がコスト面で安定すれば、二層は別々の職業のように固まる。","两极分化固化的条件：若终身教授借AI提高产出、非专任承担标准化教学与评分的分工在成本上稳定下来，两层就会固化为实际上不同的职业。","Закрепление поляризации: если разделение труда — штатные профессора повышают продуктивность с ИИ, а нештатные ведут стандартизированные курсы и проверку — станет устойчивым по издержкам, два уровня превратятся фактически в разные профессии."),
+ S("D",[25,12,19],1,"탈전문직화로 무너지는 조건: 학생 수 저점과 대학 통폐합이 겹치는 2040년 전후에 비전임 층의 강의가 AI 튜터와 플랫폼으로 대체되고, 연구가 소수 기관과 자동화 연구로 집중되면 '교수'라는 통합 직업의 기반이 무너진다.","Collapse into deprofessionalization: if, around 2040 when the student trough and university mergers coincide, non-tenure teaching is replaced by AI tutors and platforms and research concentrates in a few institutions and automated science, the base of the integrated 'professor' occupation gives way.","脱専門職化へ崩れる条件：学生数の底と大学統廃合が重なる2040年前後に非専任層の講義がAIチューターとプラットフォームに置き換えられ、研究が少数の機関と自動化研究に集中すれば、「教授」という統合された職業の基盤が崩れる。","滑向去专业化的条件：若在生源谷底与大学合并重叠的2040年前后，非专任层的课程被AI导师和平台取代，研究又集中到少数机构和自动化研究，“教授”这一综合职业的基础就会瓦解。","Обвал в депрофессионализацию: если около 2040 г., когда минимум числа студентов совпадёт со слияниями вузов, курсы нештатных заменят ИИ-тьюторы и платформы, а исследования сосредоточатся в немногих институтах и автоматизированной науке, основа единой профессии «профессора» рухнет."),
+ S("D",[27],0,"숨은 변수는 재생산이다: 비정년 교원의 만족도가 낮은 상태가 10년 이상 이어지면 우수한 박사 인력이 학계 진입을 피하게 되고, 이는 다음 세대 정년 교수층까지 얇게 만든다.","The hidden variable is reproduction: if low satisfaction among non-tenure faculty persists for more than a decade, strong doctoral graduates will avoid academic careers, thinning even the next generation of tenured faculty.","隠れた変数は再生産である。非テニュア教員の満足度が低い状態が10年以上続けば、優秀な博士人材が学界入りを避け、次世代のテニュア教授層まで薄くなる。","隐藏变量是再生产：如果非终身教师满意度低的状态持续十年以上，优秀博士人才会回避学术职业，连下一代终身教授层也会变薄。","Скрытая переменная — воспроизводство: если низкая удовлетворённость нештатных сохранится больше десяти лет, сильные выпускники аспирантуры будут избегать академической карьеры, и истончится даже следующее поколение штатных профессоров.")]},
+ {p:[
+ S("D",[25,26],1,"한국은 이미 1단계 후반에 있고, 학령인구 저점이 2040년 무렵이라 2단계와 3단계가 다른 나라보다 빠르고 겹쳐서 올 가능성이 높다.","Korea is already in late stage 1, and with the student-age trough around 2040 stages 2 and 3 are likely to arrive sooner, and overlap more, than elsewhere.","韓国はすでに第1段階の後半にあり、学齢人口の底が2040年頃のため、第2・第3段階が他国より早く、重なって来る可能性が高い。","韩国已处于第一阶段后期，且适龄人口谷底在2040年前后，因此第二、第三阶段很可能比其他国家来得更早、更重叠。","Корея уже в конце первой стадии, а с демографическим минимумом около 2040 г. вторая и третья стадии, вероятно, наступят раньше и в большей степени наложатся друг на друга, чем в других странах."),
+ S("D",[3,26,27],1,"따라서 2030년 이전의 선택이 결정적이다: 비전임 교원의 평가 권한·연수·고용 안정을 넓혀 층 사이의 사다리를 남겨 두는 대학과 정부만이 2045년에 증강 경로로 돌아갈 선택지를 갖는다.","Choices made before 2030 are therefore decisive: only universities and governments that keep a ladder between the tiers — extending assessment authority, training and job security to non-tenure staff — will still have the option of returning to the augmented path by 2045.","したがって2030年以前の選択が決定的だ。非専任教員の評価権限・研修・雇用安定を広げて層の間のはしごを残す大学と政府だけが、2045年に拡張の経路へ戻る選択肢を持つ。","因此，2030年之前的选择具有决定性：只有通过扩大非专任教师的评价权限、培训和雇用稳定、在两层之间保留上升阶梯的大学和政府，到2045年才仍有回到增强路径的选项。","Поэтому решающими будут решения до 2030 г.: лишь вузы и правительства, сохранившие «лестницу» между уровнями — расширив для нештатных право оценивать, обучение и гарантии занятости, — к 2045 г. ещё смогут вернуться на путь усиления.")]}
+ ]});
+ R.TABLES.stages={cols:{ko:["단계","시기 (한국 기준)","무슨 일이 일어나는가","관측 신호"],en:["Stage","Timing (Korea)","What happens","Observable signal"],ja:["段階","時期（韓国基準）","何が起きるか","観測シグナル"],zh:["阶段","时间（以韩国为准）","会发生什么","可观测信号"],ru:["Стадия","Сроки (Корея)","Что происходит","Наблюдаемый сигнал"]},
+ rows:[
+ {g:"D",r:[26,27,4],t:{ko:["1단계 · 이중화","~2030","전임은 정체, 비전임 확대 · AI가 채점·자료 제작을 먼저 흡수","비전임 비중 65%+, 채점 자동화 비중 상승"],en:["1 · Dualization","to ~2030","Full-time flat, non-tenure growing · AI absorbs grading and materials first","Non-tenure share 65%+; rising automation of grading"],ja:["第1段階・二重化","〜2030","専任は横ばい、非専任拡大・AIが採点・資料作成を先に吸収","非専任比率65%以上、採点自動化比率の上昇"],zh:["第一阶段·双重化","至约2030年","专任持平、非专任扩大·AI首先吸收评分和材料制作","非专任比例65%以上，评分自动化比例上升"],ru:["1 · Дуализация","до ~2030","Штатные стоят на месте, нештатные растут · ИИ первым забирает проверку и материалы","Доля нештатных 65%+; рост автоматизации оценки"]}},
+ {g:"D",r:[25,14,15],t:{ko:["2단계 · 위계 고착","2030~2038","학령인구 급감 속 지방대 통폐합 · 대형 강의는 소수 교수 콘텐츠 + AI 튜터로 재편","대학 통폐합 건수, 대형 강의의 AI 튜터 도입"],en:["2 · Hierarchy hardens","2030–2038","Regional mergers amid the demographic fall · large courses rebuilt as a few professors' content plus AI tutors","Number of mergers; AI tutors in large courses"],ja:["第2段階・階層の固定","2030〜2038","学齢人口の急減の中で地方大学の統廃合・大教室講義は少数教授のコンテンツ＋AIチューターに再編","大学統廃合の件数、大教室講義へのAIチューター導入"],zh:["第二阶段·等级固化","2030—2038","适龄人口骤减中地方大学合并·大班课改组为少数教授内容加AI导师","大学合并数量、大班课引入AI导师"],ru:["2 · Иерархия застывает","2030–2038","Слияния региональных вузов на фоне спада · большие курсы — контент немногих профессоров + ИИ-тьюторы","Число слияний; ИИ-тьюторы в больших курсах"]}},
+ {g:"D",r:[3,19,22],t:{ko:["3단계 · 분기","2038~2045","① 재통합(증강) ② 이중 구조 고착 ③ 탈전문직화 중 하나로 갈라짐","평가 책임 규정, 비전임 고용 안정 입법, 학위 대체 인증의 채용 반영"],en:["3 · Branching","2038–2045","Splits into ① re-integration (augmentation) ② a locked two-tier system or ③ deprofessionalization","Rules on assessment accountability; job-security laws for non-tenure staff; hiring on alternative credentials"],ja:["第3段階・分岐","2038〜2045","①再統合（拡張）②二重構造の固定③脱専門職化のいずれかに分かれる","評価責任の規定、非専任の雇用安定立法、学位代替認証の採用への反映"],zh:["第三阶段·分岔","2038—2045","分化为①重新整合（增强）②双重结构固化③去专业化之一","评价责任规定、非专任雇用稳定立法、替代认证在招聘中的采纳"],ru:["3 · Развилка","2038–2045","Разделяется на ① реинтеграцию (усиление) ② закреплённую двухуровневую систему ③ депрофессионализацию","Правила ответственности за оценку; законы о гарантиях для нештатных; найм по альтернативным сертификатам"]}}
+ ]};
+})();
+
+// --- UI strings for the long-run widget ---
+Object.assign(R.UI.ko,{lrT:"2035년 → 2045년 전이 확률 (행 = 2035년 시나리오, 열 = 2045년 도착)",lrS:"같은 사후 표본을 같은 성장률로 2045년까지 연장, 충격 누적 · 현재 지역 기준",lr45:"시나리오 분포: 2035년 vs 2045년",lrFrom:"2035년 →",y35:"2035년",y45:"2045년"});
+Object.assign(R.UI.en,{lrT:"Transition probabilities 2035 → 2045 (row = scenario in 2035, column = destination in 2045)",lrS:"Same posterior draws extended to 2045 at the same growth rates, shocks accumulated · current region",lr45:"Scenario distribution: 2035 vs 2045",lrFrom:"2035 →",y35:"2035",y45:"2045"});
+Object.assign(R.UI.ja,{lrT:"2035年→2045年の遷移確率（行＝2035年のシナリオ、列＝2045年の到達先）",lrS:"同じ事後標本を同じ成長率で2045年まで延長、ショックを累積・現在の地域基準",lr45:"シナリオ分布：2035年と2045年",lrFrom:"2035年 →",y35:"2035年",y45:"2045年"});
+Object.assign(R.UI.zh,{lrT:"2035→2045年转移概率（行＝2035年情景，列＝2045年到达情景）",lrS:"同一后验样本按相同增长率延伸至2045年，累积冲击·以当前地区为准",lr45:"情景分布：2035年与2045年",lrFrom:"2035年 →",y35:"2035年",y45:"2045年"});
+Object.assign(R.UI.ru,{lrT:"Вероятности переходов 2035 → 2045 (строка — сценарий 2035 г., столбец — сценарий 2045 г.)",lrS:"Те же апостериорные выборки продлены до 2045 г. с теми же темпами, шоки накапливаются · текущий регион",lr45:"Распределение сценариев: 2035 и 2045",lrFrom:"2035 →",y35:"2035",y45:"2045"});
+
 // ===== MCMC engine =====
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function makeNorm(r){let sp=null;return function(){if(sp!==null){const v=sp;sp=null;return v;}let u=0,v=0;while(u===0)u=r();v=r();const m=Math.sqrt(-2*Math.log(u));sp=m*Math.sin(2*Math.PI*v);return m*Math.cos(2*Math.PI*v);}}
@@ -1198,19 +1297,24 @@ function runMCMC(opt){
   const mm=m.reduce((a,b)=>a+b,0)/chains;const B=n*m.reduce((s,x)=>s+(x-mm)**2,0)/(chains-1);
   rhat.push(Math.sqrt(((n-1)/n*W+B/n)/W));}
  // posterior predictive 2035 — demographic pressure D lowers professional standing L
- const Y=9, M=40, kD=o.kappa*reg.D; const probs=[], pts=[]; const tally=[0,0,0,0];
+ const Y=9, Y2=19, M=40, kD=o.kappa*reg.D; const probs=[], pts=[]; const tally=[0,0,0,0], t45=[0,0,0,0], trans=[0,1,2,3].map(()=>[0,0,0,0]);
+ const cls=(A,I,L)=>A<o.thA?3:(L<o.thL?2:(I>=o.thI?0:1));
  for(let d=0;d<draws.length;d++){const th=draws[d];const cnt=[0,0,0,0];
   for(let m=0;m<M;m++){
-   const A=sig(th[0]+Y*th[3]+o.tau*N()), I=sig(th[1]+Y*th[4]+o.tau*N()), L=sig(th[2]+Y*(th[5]-kD)+o.tau*N());
-   let s; if(A<o.thA)s=3; else if(L<o.thL)s=2; else if(I>=o.thI)s=0; else s=1;
+   const e=[N(),N(),N()], A=sig(th[0]+Y*th[3]+o.tau*e[0]), I=sig(th[1]+Y*th[4]+o.tau*e[1]), L=sig(th[2]+Y*(th[5]-kD)+o.tau*e[2]);
+   const s=cls(A,I,L);
    cnt[s]++; tally[s]++;
+   // long run: same draw continued to 2045 (19 years); shocks accumulate
+   const A2=sig(th[0]+Y2*th[3]+o.tau*(e[0]+.75*N())), I2=sig(th[1]+Y2*th[4]+o.tau*(e[1]+.75*N())), L2=sig(th[2]+Y2*(th[5]-kD)+o.tau*(e[2]+.75*N()));
+   const s2=cls(A2,I2,L2); trans[s][s2]++; t45[s2]++;
    if(m===0)pts.push([A,I,L,s]);
   }
   probs.push(cnt.map(x=>x/M));}
  const total=draws.length*M; const mean=tally.map(x=>x/total);
  const q=(arr,p)=>{const a=arr.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(p*a.length))];};
  const ci=[0,1,2,3].map(s=>{const a=probs.map(p=>p[s]);return[q(a,.05),q(a,.95),q(a,.25),q(a,.75)];});
- return {mean,ci,probs,pts,traces,rhat,acc:acc/tot,n:draws.length,opt:o,region:o.region||"global"};
+ const tr=trans.map(r=>{const z=r.reduce((a,b)=>a+b,0);return r.map(x=>z?x/z:0);});
+ return {mean,ci,probs,pts,traces,rhat,acc:acc/tot,n:draws.length,opt:o,region:o.region||"global",trans:tr,p45:t45.map(x=>x/total)};
 }
 if(typeof document==="undefined"&&typeof module!=="undefined"){module.exports={runMCMC};}
 else (function(){
@@ -1230,7 +1334,7 @@ const X=o=>tx(o,st.lang);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>Math.round(x*100)+"%";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-function fill(t){return t.replace(/\{S([1-4])\}/g,(_,i)=>MCG?pct(MCG.mean[i-1]):"…");}
+function fill(t){return t.replace(/\{S([1-4])\}/g,(_,i)=>MCG?pct(MCG.mean[i-1]):"…").replace(/\{T([1-4])\}/g,(_,i)=>MCG?pct(MCG.trans[1][i-1]):"…").replace(/\{K([1-4])\}/g,(_,i)=>ALLREG&&ALLREG.kr?pct(ALLREG.kr.trans[1][i-1]):"…");}
 
 // ---------- sentence rendering (ids come from the detailed structure, so they are identical in both views) ----------
 function sentHTML(s,sid,secLabel){
@@ -1283,6 +1387,7 @@ function render(){
    else if(b.table)h+=renderTable(R.TABLES[b.table],b.table,lab);
    else if(b.scen)h+=renderScenCards(lab);
    else if(b.widget==="mcmc")h+=mcmcShell();
+   else if(b.widget==="longrun")h+=`<div class="wbox" id="lrW"></div>`;
    else if(b.widget==="panel")h+=`<div class="wbox" id="panelW"></div>`;
    else if(b.widget==="sens")h+=`<figure class="fig" id="sensW"></figure>`;
    else if(b.reflist)h+=`<div id="refl"></div>`;
@@ -1291,6 +1396,7 @@ function render(){
  $("#main").innerHTML=h;
  drawCharts();renderRefList();
  if(document.getElementById("mcW"))drawMC();
+ if(document.getElementById("lrW"))drawLR();
  if(document.getElementById("panelW"))drawPanel();
  if(document.getElementById("sensW"))drawSens();
  bindSent();updateTocActive();
@@ -1412,7 +1518,7 @@ function drawMC(){syncCtrls();
  $$("#mcReg button").forEach(b=>b.onclick=()=>{mcOpt.region=b.dataset.r;rerun();});
  $("#mcRun").onclick=rerun;$("#mcSeed").onclick=()=>{mcOpt.seed=(Math.random()*1e9)|0;rerun();};$("#mcReset").onclick=()=>{mcOpt=Object.assign({region:mcOpt.region},DEFAULTS);rerun();};
  if(MC)paintMC();}
-function rerun(){const t0=performance.now();MC=runMCMC(mcOpt);MC.ms=performance.now()-t0;syncCtrls();paintMC();drawSens();}
+function rerun(){const t0=performance.now();MC=runMCMC(mcOpt);MC.ms=performance.now()-t0;syncCtrls();paintMC();drawSens();drawLR();}
 function paintMC(){if(!MC||!$("#mcBars"))return;const nm=[0,1,2,3].map(scName);
  {const W=420,rh=40,H=4*rh+24,l=128,Xv=v=>l+(W-l-50)*v;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;[0,.25,.5,.75,1].forEach(v=>s+=`<line class="grid" x1="${Xv(v)}" x2="${Xv(v)}" y1="0" y2="${H-20}"/><text class="tm" x="${Xv(v)}" y="${H-6}" text-anchor="middle">${v*100}%</text>`);
   MC.mean.forEach((m,k)=>{const y=6+k*rh,c=MC.ci[k];s+=`<text class="tl" x="${l-8}" y="${y+18}" text-anchor="end">${esc(nm[k])}</text>
@@ -1438,10 +1544,20 @@ function paintMC(){if(!MC||!$("#mcBars"))return;const nm=[0,1,2,3].map(scName);
   ALLREG[r].mean.forEach((m,k)=>{const w=(W-l-4)*m;s+=`<rect x="${x}" y="${y}" width="${Math.max(0,w-2)}" height="22" rx="4" fill="var(${SC[k]})" data-tip="${esc(X(REGIONS[r].t))} · ${esc(nm[k])}: <b>${pct(m)}</b>"/>`;if(w>34)s+=`<text x="${x+5}" y="${y+15}" font-size="11" font-weight="700" fill="#fff">${pct(m)}</text>`;x+=w;});});
   $("#mcRegs").innerHTML=leg(nm.map((n,k)=>[`var(${SC[k]})`,n]))+s+`</svg>`;}
  {const reg=REGIONS[MC.region];$("#mcInd").innerHTML=`<div class="tblwrap"><table class="t"><thead><tr><th>${T("indAx")}</th><th>${T("indH")}</th><th>${T("indV")}</th><th>${T("indS")}</th><th>${T("indE")}</th></tr></thead><tbody>`+
-  INDICATORS.map(d=>{const v=reg.ov[d.k]!==undefined?reg.ov[d.k]:d.v;return `<tr><td>${d.ax}</td><td>${esc(X(d.t))}</td><td>${v.toFixed(2)}${reg.ov[d.k]!==undefined?" *":""}</td><td>${d.s.toFixed(2)}</td><td>${refB(d.refs)}</td></tr>`}).join("")+
-  `<tr><td>D</td><td>${esc(T("demoInd"))}</td><td>${reg.D.toFixed(2)}</td><td>—</td><td>${refB([12,13,14])}</td></tr></tbody></table></div><div class="fsub" style="font-size:11.5px;color:var(--muted)">* ${esc(T("regAdj"))} · Prior: logit level ~ N(0,1.5); g_A ~ N(${MC.opt.ga},${MC.opt.gaSd}); g_I ~ N(${MC.opt.gi},0.08); g_L ~ N(${MC.opt.gl},0.05); κ=${MC.opt.kappa}; X₂₀₃₅ = σ(logit X₀ + 9·g + τ·ε), g_L → g_L − κ·D</div>`;
+  INDICATORS.map(d=>{const v=reg.ov[d.k]!==undefined?reg.ov[d.k]:d.v;return `<tr><td>${d.ax}</td><td>${esc(X(d.t))}</td><td>${v.toFixed(2)}${reg.ov[d.k]!==undefined?" *":""}</td><td>${d.s.toFixed(2)}</td><td>${refB(d.refs.concat((reg.refs&&reg.refs[d.k])||[]))}</td></tr>`}).join("")+
+  `<tr><td>D</td><td>${esc(T("demoInd"))}</td><td>${reg.D.toFixed(2)}</td><td>—</td><td>${refB([12,13,14,25])}</td></tr></tbody></table></div><div class="fsub" style="font-size:11.5px;color:var(--muted)">* ${esc(T("regAdj"))} · Prior: logit level ~ N(0,1.5); g_A ~ N(${MC.opt.ga},${MC.opt.gaSd}); g_I ~ N(${MC.opt.gi},0.08); g_L ~ N(${MC.opt.gl},0.05); κ=${MC.opt.kappa}; X₂₀₃₅ = σ(logit X₀ + 9·g + τ·ε), g_L → g_L − κ·D</div>`;
   bindRefs("#mcInd .r");}
 }
+
+// ---------- long-run (2045) widget ----------
+function drawLR(){const el=$("#lrW");if(!el)return;if(!MC){el.innerHTML=`<div class="fsub">…</div>`;return;}
+ const nm=[0,1,2,3].map(scName);
+ let h=`<div class="wrow"><div class="panelc"><h5>${esc(T("lrT"))}</h5><div class="s">${esc(T("lrS"))} · ${esc(X(REGIONS[MC.region].t))}</div><div class="tblwrap"><table class="t hm"><thead><tr><th>${esc(T("lrFrom"))}</th>${SCEN.map(s=>`<th style="text-align:center">${s.key}</th>`).join("")}</tr></thead><tbody>`;
+ MC.trans.forEach((row,k)=>{h+=`<tr class="${k===1?"sel":""}"><td class="pn">${esc(nm[k])}</td>`+row.map((v,j)=>`<td class="cell" style="background:color-mix(in srgb,var(${SC[j]}) ${Math.min(90,Math.round(v*100*1.1))}%,var(--surface));color:${v>.45?"#fff":"var(--text)"}" data-tip="${esc(nm[k])} → ${esc(nm[j])}: <b>${pct(v)}</b>">${pct(v)}</td>`).join("")+`</tr>`;});
+ h+=`</tbody></table></div></div><div class="panelc"><h5>${esc(T("lr45"))}</h5>`;
+ const W=440,rh=36,l=70,H=2*rh+6;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+ [[T("y35"),MC.mean],[T("y45"),MC.p45]].forEach(([n,v],i)=>{let x=l;const y=4+i*rh;s+=`<text class="tl" x="${l-8}" y="${y+18}" text-anchor="end">${esc(n)}</text>`;v.forEach((m,k)=>{const w=(W-l-4)*m;s+=`<rect x="${x}" y="${y}" width="${Math.max(0,w-2)}" height="26" rx="4" fill="var(${SC[k]})" data-tip="${esc(n)} · ${esc(nm[k])}: <b>${pct(m)}</b>"/>`;if(w>34)s+=`<text x="${x+5}" y="${y+17}" font-size="11" font-weight="700" fill="#fff">${pct(m)}</text>`;x+=w;});});
+ h+=leg(nm.map((n,k)=>[`var(${SC[k]})`,n]))+s+`</svg></div></div>`;el.innerHTML=h;}
 
 // ---------- sensitivity analysis ----------
 let SENS=null,SENSREG=null,sensBusy=false;
