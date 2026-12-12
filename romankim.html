@@ -155,7 +155,7 @@ footer { padding: 34px 0; font-size: 13px; line-height: 1.5; color: var(--muted)
         </div>
         <div class="metric">
           <strong data-i18n="metric.3.title">진행 중</strong>
-          <span data-i18n="metric.3.sub">신간 자료집 파악 & 번역·출판 검토</span>
+          <span data-i18n="metric.3.sub">번역 샘플 완료 & 출판사 투고 준비</span>
         </div>
       </div>
     </div>
@@ -201,6 +201,13 @@ footer { padding: 34px 0; font-size: 13px; line-height: 1.5; color: var(--muted)
         <div class="status-title" data-i18n="status.ongoing">진행 중 (IN PROGRESS)</div>
         <div class="timeline-list">
           <div class="timeline-item">
+            <div class="timeline-date">2026.12 ~</div>
+            <div class="timeline-content">
+              <h4><span class="badge badge-ongoing">진행</span><span data-i18n="timeline.3.title">출판 기획서·번역 샘플 검토 및 투고 준비</span></h4>
+              <p data-i18n="timeline.3.desc">원문 대조 검수와 근거 확인을 거쳐 출판 기획서와 번역 샘플을 다듬고, 출판사 투고를 준비하는 중.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
             <div class="timeline-date">2026.09.20 ~</div>
             <div class="timeline-content">
               <h4><span class="badge badge-ongoing">진행</span><span data-i18n="timeline.1.title">로만킴 전문가 상담 및 출판 검토</span></h4>
@@ -211,6 +218,13 @@ footer { padding: 34px 0; font-size: 13px; line-height: 1.5; color: var(--muted)
 
         <div class="status-title" data-i18n="status.completed">완료 (COMPLETED)</div>
         <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-date">2026.12</div>
+            <div class="timeline-content">
+              <h4><span class="badge badge-done">완료</span><span data-i18n="timeline.4.title">번역 샘플 공동 번역 완료</span></h4>
+              <p data-i18n="timeline.4.desc">저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료.</p>
+            </div>
+          </div>
           <div class="timeline-item">
             <div class="timeline-date">2026.09.19</div>
             <div class="timeline-content">
@@ -244,7 +258,7 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "원작 저자 (Aleksandr Kulanov)" },
       2: { title: "로만 킴 (김기룡)", sub: "1899–1967 · 고려인 작가" },
-      3: { title: "진행 중", sub: "신간 자료집 파악 & 번역·출판 검토" }
+      3: { title: "진행 중", sub: "번역 샘플 완료 & 출판사 투고 준비" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -256,7 +270,9 @@ const translations = {
     status: { label: "TIMELINE & STATUS", title: "진행 상황", ongoing: "진행 중 (IN PROGRESS)", completed: "완료 (COMPLETED)" },
     timeline: {
       1: { title: "로만킴 전문가 상담 및 출판 검토", desc: "로만킴 전문가 상담 진행. 신간자료집 파악, 번역 계획 수립 및 출판 가능성 검토 중." },
-      2: { title: "저자 미팅 및 신간 자료집 수령", desc: "알렉산드르 쿨라노프 저자 미팅 수행 및 신간 자료집 수령 완료." }
+      2: { title: "저자 미팅 및 신간 자료집 수령", desc: "알렉산드르 쿨라노프 저자 미팅 수행 및 신간 자료집 수령 완료." },
+      3: { title: "출판 기획서·번역 샘플 검토 및 투고 준비", desc: "원문 대조 검수와 근거 확인을 거쳐 출판 기획서와 번역 샘플을 다듬고, 출판사 투고를 준비하는 중." },
+      4: { title: "번역 샘플 공동 번역 완료", desc: "저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료." }
     },
     footer: "역사학 · 디지털 인문학"
   },
@@ -271,7 +287,7 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "Original Author" },
       2: { title: "Roman Kim", sub: "1899–1967 · Writer" },
-      3: { title: "In Progress", sub: "Reviewing Sources & Publishing Plan" }
+      3: { title: "In Progress", sub: "Sample Translation Done & Preparing Submission" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -283,7 +299,9 @@ const translations = {
     status: { label: "TIMELINE & STATUS", title: "Progress & Status", ongoing: "IN PROGRESS", completed: "COMPLETED" },
     timeline: {
       1: { title: "Expert Consultation & Publishing Review", desc: "Consulting with Roman Kim experts, examining new source materials, planning translation, and evaluating publication possibilities." },
-      2: { title: "Author Meeting & Book Materials Received", desc: "Met with author Aleksandr Kulanov and received new source collection." }
+      2: { title: "Author Meeting & Book Materials Received", desc: "Met with author Aleksandr Kulanov and received new source collection." },
+      3: { title: "Reviewing Proposal & Sample, Preparing Submission", desc: "Refining the publishing proposal and sample translation through checks against the original and source verification, and preparing to approach publishers." },
+      4: { title: "Sample Translation Completed", desc: "Co-translation and cross-review of the author's preface, Chapter 4 (excerpt), Chapter 5, and Chapter 13 (excerpt) completed." }
     },
     footer: "Historian · Digital Humanities"
   },
@@ -292,25 +310,27 @@ const translations = {
     hero: {
       kicker: "TRANSLATION · RUSSIAN LITERATURE",
       title: "『Роман Ким』<br>ロマン・キム伝記 翻訳プロジェクト",
-      description: "アレクサンドル・クラノフによるロマン・キムの伝記を韓国語に翻訳し、新刊資料集の hydro と出版の可能性を検討するプロジェクトです。"
+      description: "アレクサンドル・クラノフによるロマン・キムの伝記を韓国語に翻訳し、新刊資料集の把握と出版の可能性を検討するプロジェクトです。"
     },
     tags: { 1: "高麗人", 2: "推理小説家", 3: "アレクサンドル・クラノフ", 4: "翻訳・出版検討" },
     metric: {
       1: { title: "Александр Куланов", sub: "原著者 (Aleksandr Kulanov)" },
       2: { title: "ロマン・キム", sub: "1899–1967 · 作家" },
-      3: { title: "進行中", sub: "資料集の hara と出版検討" }
+      3: { title: "進行中", sub: "翻訳サンプル完成・出版社への投稿準備" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
       title: "プロジェクト紹介",
       p1: "1899年ウラジオストク生まれのロマン・キムは、日本で成長して東洋学を学び、日本研究者・翻訳者・人気スパイ小説作家として活躍しました。",
-      p2: "ソ連保安機関との複雑な関係や1937年の逮捕など、彼の生涯は多層的な物語を帯びています。本プロジェクトは韓国の読者に彼の生涯と時代背景を紹介することを objective としています。"
+      p2: "ソ連保安機関との複雑な関係や1937年の逮捕など、彼の生涯は多層的な物語を帯びています。本プロジェクトは韓国の読者に彼の生涯と時代背景を紹介することを目的としています。"
     },
     resources: { ozon: "原書を見る (Ozon)", youtube: "関連番組" },
     status: { label: "TIMELINE & STATUS", title: "進行状況", ongoing: "進行中 (IN PROGRESS)", completed: "完了 (COMPLETED)" },
     timeline: {
       1: { title: "専門家相談および出版検討", desc: "ロマン・キム専門家との相談、新刊資料集の把握、翻訳計画の策定および出版可能性の検討中。" },
-      2: { title: "著者ミーティングおよび資料集受령", desc: "アレクサンドル・クラノフ著者とのミーティング実施および新刊資料集の受領完了。" }
+      2: { title: "著者ミーティングおよび資料集受領", desc: "アレクサンドル・クラノフ著者とのミーティング実施および新刊資料集の受領完了。" },
+      3: { title: "出版企画書・翻訳サンプルの検討と投稿準備", desc: "原文との照合と典拠確認を経て出版企画書と翻訳サンプルを仕上げ、出版社への投稿を準備中。" },
+      4: { title: "翻訳サンプルの共同翻訳完了", desc: "著者まえがき、第4章（抜粋）、第5章、第13章（抜粋）の共同翻訳と相互検収を完了。" }
     },
     footer: "歴史学 · デジタル・ヒューマニティーズ"
   },
@@ -325,7 +345,7 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "Автор книги" },
       2: { title: "Роман Ким", sub: "1899–1967 · Писатель" },
-      3: { title: "В процессе", sub: "Изучение материалов и подготовка" }
+      3: { title: "В процессе", sub: "Пробный перевод готов, подготовка к подаче" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -337,7 +357,9 @@ const translations = {
     status: { label: "TIMELINE & STATUS", title: "Статус проекта", ongoing: "В ПРОЦЕССЕ", completed: "ЗАВЕРШЕНО" },
     timeline: {
       1: { title: "Консультация с экспертами и оценка издания", desc: "Консультации с экспертами по Роману Киму, анализ новых материалов, планирование перевода." },
-      2: { title: "Встреча с автором и получение материалов", desc: "Встреча с Александром Кулановым и получение нового сборника материалов." }
+      2: { title: "Встреча с автором и получение материалов", desc: "Встреча с Александром Кулановым и получение нового сборника материалов." },
+      3: { title: "Доработка заявки и пробного перевода", desc: "Сверка перевода с оригиналом, проверка источников, доработка издательской заявки и пробного перевода, подготовка к обращению в издательства." },
+      4: { title: "Пробный перевод завершён", desc: "Завершены совместный перевод и перекрёстная вычитка предисловия автора, главы 4 (фрагмент), главы 5 и главы 13 (фрагмент)." }
     },
     footer: "История · Цифровые гуманитарные науки"
   }
