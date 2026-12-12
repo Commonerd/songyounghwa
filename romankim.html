@@ -150,6 +150,10 @@ footer { padding: 34px 0; font-size: 13px; line-height: 1.5; color: var(--muted)
           <span data-i18n="metric.1.sub">원작 저자 (Aleksandr Kulanov)</span>
         </div>
         <div class="metric">
+          <strong data-i18n="metric.4.title">김홍중 · 송영화</strong>
+          <span data-i18n="metric.4.sub">공동 번역</span>
+        </div>
+        <div class="metric">
           <strong data-i18n="metric.2.title">로만 킴 (김기룡)</strong>
           <span data-i18n="metric.2.sub">1899–1967 · 고려인 작가</span>
         </div>
@@ -222,7 +226,7 @@ footer { padding: 34px 0; font-size: 13px; line-height: 1.5; color: var(--muted)
             <div class="timeline-date">2026.12</div>
             <div class="timeline-content">
               <h4><span class="badge badge-done">완료</span><span data-i18n="timeline.4.title">번역 샘플 공동 번역 완료</span></h4>
-              <p data-i18n="timeline.4.desc">저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료.</p>
+              <p data-i18n="timeline.4.desc">김홍중과 함께 저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -258,7 +262,8 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "원작 저자 (Aleksandr Kulanov)" },
       2: { title: "로만 킴 (김기룡)", sub: "1899–1967 · 고려인 작가" },
-      3: { title: "진행 중", sub: "번역 샘플 완료 & 출판사 투고 준비" }
+      3: { title: "진행 중", sub: "번역 샘플 완료 & 출판사 투고 준비" },
+      4: { title: "김홍중 · 송영화", sub: "공동 번역" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -272,7 +277,7 @@ const translations = {
       1: { title: "로만킴 전문가 상담 및 출판 검토", desc: "로만킴 전문가 상담 진행. 신간자료집 파악, 번역 계획 수립 및 출판 가능성 검토 중." },
       2: { title: "저자 미팅 및 신간 자료집 수령", desc: "알렉산드르 쿨라노프 저자 미팅 수행 및 신간 자료집 수령 완료." },
       3: { title: "출판 기획서·번역 샘플 검토 및 투고 준비", desc: "원문 대조 검수와 근거 확인을 거쳐 출판 기획서와 번역 샘플을 다듬고, 출판사 투고를 준비하는 중." },
-      4: { title: "번역 샘플 공동 번역 완료", desc: "저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료." }
+      4: { title: "번역 샘플 공동 번역 완료", desc: "김홍중과 함께 저자의 말, 4장(발췌), 5장, 13장(발췌)의 공동 번역과 교차 검수 완료." }
     },
     footer: "역사학 · 디지털 인문학"
   },
@@ -287,7 +292,8 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "Original Author" },
       2: { title: "Roman Kim", sub: "1899–1967 · Writer" },
-      3: { title: "In Progress", sub: "Sample Translation Done & Preparing Submission" }
+      3: { title: "In Progress", sub: "Sample Translation Done & Preparing Submission" },
+      4: { title: "Kim Hongjung · Song Younghwa", sub: "Co-translators" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -301,7 +307,7 @@ const translations = {
       1: { title: "Expert Consultation & Publishing Review", desc: "Consulting with Roman Kim experts, examining new source materials, planning translation, and evaluating publication possibilities." },
       2: { title: "Author Meeting & Book Materials Received", desc: "Met with author Aleksandr Kulanov and received new source collection." },
       3: { title: "Reviewing Proposal & Sample, Preparing Submission", desc: "Refining the publishing proposal and sample translation through checks against the original and source verification, and preparing to approach publishers." },
-      4: { title: "Sample Translation Completed", desc: "Co-translation and cross-review of the author's preface, Chapter 4 (excerpt), Chapter 5, and Chapter 13 (excerpt) completed." }
+      4: { title: "Sample Translation Completed", desc: "Co-translation with Kim Hongjung and cross-review of the author's preface, Chapter 4 (excerpt), Chapter 5, and Chapter 13 (excerpt) completed." }
     },
     footer: "Historian · Digital Humanities"
   },
@@ -316,7 +322,8 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "原著者 (Aleksandr Kulanov)" },
       2: { title: "ロマン・キム", sub: "1899–1967 · 作家" },
-      3: { title: "進行中", sub: "翻訳サンプル完成・出版社への投稿準備" }
+      3: { title: "進行中", sub: "翻訳サンプル完成・出版社への投稿準備" },
+      4: { title: "金洪中 · 宋永和", sub: "共同翻訳" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -330,7 +337,7 @@ const translations = {
       1: { title: "専門家相談および出版検討", desc: "ロマン・キム専門家との相談、新刊資料集の把握、翻訳計画の策定および出版可能性の検討中。" },
       2: { title: "著者ミーティングおよび資料集受領", desc: "アレクサンドル・クラノフ著者とのミーティング実施および新刊資料集の受領完了。" },
       3: { title: "出版企画書・翻訳サンプルの検討と投稿準備", desc: "原文との照合と典拠確認を経て出版企画書と翻訳サンプルを仕上げ、出版社への投稿を準備中。" },
-      4: { title: "翻訳サンプルの共同翻訳完了", desc: "著者まえがき、第4章（抜粋）、第5章、第13章（抜粋）の共同翻訳と相互検収を完了。" }
+      4: { title: "翻訳サンプルの共同翻訳完了", desc: "金洪中との著者まえがき、第4章（抜粋）、第5章、第13章（抜粋）の共同翻訳と相互検収を完了。" }
     },
     footer: "歴史学 · デジタル・ヒューマニティーズ"
   },
@@ -345,7 +352,8 @@ const translations = {
     metric: {
       1: { title: "Александр Куланов", sub: "Автор книги" },
       2: { title: "Роман Ким", sub: "1899–1967 · Писатель" },
-      3: { title: "В процессе", sub: "Пробный перевод готов, подготовка к подаче" }
+      3: { title: "В процессе", sub: "Пробный перевод готов, подготовка к подаче" },
+      4: { title: "Ким Хон Чжун · Сон Ён Хва", sub: "Совместный перевод" }
     },
     overview: {
       label: "PROJECT OVERVIEW",
@@ -359,7 +367,7 @@ const translations = {
       1: { title: "Консультация с экспертами и оценка издания", desc: "Консультации с экспертами по Роману Киму, анализ новых материалов, планирование перевода." },
       2: { title: "Встреча с автором и получение материалов", desc: "Встреча с Александром Кулановым и получение нового сборника материалов." },
       3: { title: "Доработка заявки и пробного перевода", desc: "Сверка перевода с оригиналом, проверка источников, доработка издательской заявки и пробного перевода, подготовка к обращению в издательства." },
-      4: { title: "Пробный перевод завершён", desc: "Завершены совместный перевод и перекрёстная вычитка предисловия автора, главы 4 (фрагмент), главы 5 и главы 13 (фрагмент)." }
+      4: { title: "Пробный перевод завершён", desc: "Завершены совместный с Ким Хон Чжуном перевод и перекрёстная вычитка предисловия автора, главы 4 (фрагмент), главы 5 и главы 13 (фрагмент)." }
     },
     footer: "История · Цифровые гуманитарные науки"
   }
