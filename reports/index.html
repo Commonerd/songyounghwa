@@ -36,6 +36,10 @@ h1{font-size:clamp(36px,6vw,60px);font-weight:500;letter-spacing:-.045em;line-he
 .tag{padding:5px 10px;background:var(--accent-light);border-radius:3px;font-size:11px;color:#4d5355}
 .open{display:inline-block;margin-top:4px;padding:10px 15px;border:1px solid var(--text);font-size:12px;font-weight:600;white-space:nowrap}
 .open:hover{background:var(--text);color:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.tabs button{border:0;background:transparent;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--text)}
+.tabs button.active{color:var(--text);border-bottom-color:var(--text)}
 .note{margin-top:46px;font-size:13px;color:var(--muted);max-width:800px}
 footer{padding:34px 0;font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}
 .footer-inner{display:flex;justify-content:space-between;gap:20px}
@@ -68,12 +72,13 @@ footer{padding:34px 0;font-size:13px;line-height:1.5;color:var(--muted);border-t
 
 <main>
 <div class="container">
+<div class="tabs" role="tablist"><button data-tab="reports" data-i18n="tabReports" onclick="setTab('reports')"></button><button data-tab="daily" data-i18n="tabDaily" onclick="setTab('daily')"></button></div>
 <div class="section-label" data-i18n="label"></div>
-<h1 data-i18n="title"></h1>
-<p class="intro" data-i18n="intro"></p>
+<h1 id="h1"></h1>
+<p class="intro" id="intro"></p>
 <p class="count" id="count"></p>
 <div class="list" id="list"></div>
-<p class="note" data-i18n="note"></p>
+<p class="note" id="note"></p>
 </div>
 </main>
 
@@ -175,21 +180,35 @@ const REPORTS=[
   summary:{ko:"AI는 대학과 사교육의 기능(설명·연습·피드백·과제지원)을 빠르게 분해하고 있지만, 학위·입시라는 제도를 2035년까지 대체할 가능성은 낮다.",en:"AI is rapidly unbundling the functions of universities and tutoring (explanation, practice, feedback, assignment help), but it is unlikely to replace degrees and entrance exams as institutions by 2035.",ja:"AIは大学と私教育の機能（説明・演習・フィードバック・課題支援）を急速に分解しているが、学位・入試という制度を2035年までに代替する可能性は低い。",ru:"ИИ быстро разбирает на части функции университетов и репетиторства (объяснение, практика, обратная связь, помощь с заданиями), но вряд ли заменит дипломы и вступительные экзамены как институты к 2035 году."},
   tags:{ko:["대학","사교육","고등교육 정책","2035 시나리오"],en:["Universities","Shadow education","Higher-education policy","2035 scenarios"],ja:["大学","私教育","高等教育政策","2035年シナリオ"],ru:["Университеты","Частное репетиторство","Политика высшего образования","Сценарии 2035"]}}
 ];
+/* 데일리: reports/daily/ 에 YYYY-MM-DD.html 을 넣고 아래 DAILY 맨 위에 항목 추가 (최신순). */
+const DAILY=[
+ {file:"daily/2026-12-21.html",date:"2026.12.21",
+  title:{ko:"에이전트를 믿는 법 — 권한은 모델 밖에, 감시는 머릿속까지",en:"Trusting Agents — Authority Outside the Model, Monitoring Inside It",ja:"エージェントを信頼する方法 — 権限はモデルの外に、監視は内部まで",ru:"Как доверять агентам — полномочия вне модели, надзор внутри неё"},
+  summary:{ko:"arXiv 12월 21일 발표분(cs.AI 105편·cs.CL 67편)에서 9편 선정: NVIDIA의 권한 분리형 컴퓨터 사용 에이전트(OSWorld 2.1 83.0%), 에이전트 팀 오정렬 확산 이론(Balcan·Blum), 활성값 기반 추론 감시, 비유적 질문에 더 엄해지는 LLM 판단, 학생 글 워터마크 판정기의 오탐, 기자 업무 기준 모델 평가와 3개국 AI 뉴스 에이전트 실험, 재난 경보 번역, 세포 반응 예측 벤치마크. 주말이라 동료심사 게재는 없음(전부 B급).",en:"Nine picks from arXiv's 21 Dec listings (105 new in cs.AI, 67 in cs.CL): NVIDIA's authority-separated computer-use agent (83.0% on OSWorld 2.1), a learning-theory account of misalignment spreading in agent teams (Balcan & Blum), activation-based reasoning monitors, harsher LLM judgments on figurative questions, false positives of watermark detectors on student writing, newsroom-task model evaluation and a three-country AI news-agent experiment, emergency-warning translation and a cell-perturbation benchmark. No peer-reviewed papers over the weekend (all grade B).",ja:"arXiv 12月21日公開分（cs.AI新規105本・cs.CL67本）から9本を選定：NVIDIAの権限分離型コンピュータ操作エージェント（OSWorld 2.1で83.0%）、エージェントチームの不整合拡散の理論（Balcan・Blum）、活性値による推論監視、比喩的な質問で厳しくなるLLMの判断、学生の文章に対する透かし判定器の誤検出、記者業務基準のモデル評価と3か国のAIニュースエージェント実験、災害警報の翻訳、細胞応答予測ベンチマーク。週末のため査読誌掲載はなし（すべてB級）。",ru:"Девять работ из списка arXiv за 21 декабря (105 новых в cs.AI, 67 в cs.CL): агент NVIDIA для работы с компьютером с разделением полномочий (83,0% в OSWorld 2.1), теория распространения рассогласования в командах агентов (Балкан и Блум), мониторинг рассуждений по активациям, более суровые оценки LLM при образных вопросах, ложные срабатывания детекторов водяных знаков на текстах студентов, оценка моделей на задачах редакции и эксперимент в трёх странах, перевод экстренных предупреждений и бенчмарк реакции клеток. Рецензируемых публикаций за выходные нет (все — класс B)."},
+  tags:{ko:["에이전트 안전","AI 평가·채점","워터마크","뉴스","번역","과학 에이전트"],en:["Agent safety","AI grading","Watermarks","News","Translation","Science agents"],ja:["エージェント安全","AI採点","透かし","ニュース","翻訳","科学エージェント"],ru:["Безопасность агентов","Оценивание ИИ","Водяные знаки","Новости","Перевод","Научные агенты"]}},
+];
 const T={
- ko:{back:"← 메인으로",label:"AI 리서치",title:"AI 리서치 보고서",intro:"생성AI를 활용해 조사·작성한 리서치 보고서를 모아 둡니다. 각 보고서는 문장마다 사람 검증 여부와 메모를 표시하며, 누구나 이름만 입력하면 검증에 참여할 수 있습니다.",count:n=>`보고서 ${n}편 · 최신순`,open:"보고서 열기 →",note:"보고서의 문장마다 근거 등급(A·B·C·D)과 출처가 붙어 있습니다. AI가 작성한 초안이므로, 인용하기 전에 원문 출처와 사람 검증 상태를 확인해 주세요.",footer:"역사학 · 디지털 인문학",doc:"AI 리서치 보고서 | 송영화"},
- en:{back:"← Home",label:"AI Research",title:"AI Research Reports",intro:"A collection of research reports investigated and written with generative AI. Each report shows, sentence by sentence, whether a human has verified it, with reviewer notes; anyone can join the review by entering a name.",count:n=>`${n} reports · newest first`,open:"Open report →",note:"Every sentence carries an evidence grade (A·B·C·D) and its sources. These are AI-drafted reports: check the original sources and the human-review status before citing them.",footer:"Historian · Digital Humanities",doc:"AI Research Reports | Song Younghwa"},
- ja:{back:"← メインへ",label:"AIリサーチ",title:"AIリサーチレポート",intro:"生成AIを活用して調査・作成したリサーチレポートをまとめています。各レポートは文ごとに人による検証の有無とメモを表示し、名前を入力すれば誰でも検証に参加できます。",count:n=>`レポート${n}件 · 新しい順`,open:"レポートを開く →",note:"各文には根拠の等級(A・B・C・D)と出典が付いています。AIが作成した草稿のため、引用前に原典と人による検証状況をご確認ください。",footer:"歴史学 · デジタル・ヒューマニティーズ",doc:"AIリサーチレポート | Song Younghwa"},
- ru:{back:"← На главную",label:"ИИ-исследования",title:"Исследовательские доклады с ИИ",intro:"Подборка исследовательских докладов, подготовленных с помощью генеративного ИИ. В каждом докладе для каждого предложения видно, проверено ли оно человеком, и заметки проверяющих; присоединиться к проверке может любой, указав имя.",count:n=>`Докладов: ${n} · сначала новые`,open:"Открыть доклад →",note:"У каждого предложения указаны уровень доказательности (A·B·C·D) и источники. Это черновики, подготовленные ИИ: перед цитированием проверьте первоисточники и статус проверки человеком.",footer:"История · Цифровые гуманитарные науки",doc:"Доклады с ИИ | Song Younghwa"}
+ ko:{tabReports:"리서치 보고서",tabDaily:"오늘의 AI 연구",dTitle:"AI 연구 데일리",dIntro:"매일 아침 6시, 지난 24시간 동안 나온 AI 연구(arXiv 신규 논문과 학술지 게재 논문)에서 주목할 만한 것을 골라 한 장으로 정리합니다. 각 항목에는 근거 등급(A 출판본 확인·B 프리프린트·D 분석적 판단)을 붙입니다.",dCount:n=>`${n}일분 · 최신순`,dOpen:"한 장 보기 →",dNote:"수치는 논문 초록에서 확인한 것이며, 본문 검증은 하지 않았습니다. 작성 모델은 Claude(Anthropic)입니다.",back:"← 메인으로",label:"AI 리서치",title:"AI 리서치 보고서",intro:"생성AI를 활용해 조사·작성한 리서치 보고서를 모아 둡니다. 각 보고서는 문장마다 사람 검증 여부와 메모를 표시하며, 누구나 이름만 입력하면 검증에 참여할 수 있습니다.",count:n=>`보고서 ${n}편 · 최신순`,open:"보고서 열기 →",note:"보고서의 문장마다 근거 등급(A·B·C·D)과 출처가 붙어 있습니다. AI가 작성한 초안이므로, 인용하기 전에 원문 출처와 사람 검증 상태를 확인해 주세요.",footer:"역사학 · 디지털 인문학",doc:"AI 리서치 보고서 | 송영화"},
+ en:{tabReports:"Research reports",tabDaily:"Today in AI research",dTitle:"AI Research Daily",dIntro:"Every morning at 6:00, notable AI research from the past 24 hours (new arXiv papers and journal publications) summarised on one page. Each item carries an evidence grade (A published version checked, B preprint, D analytical judgment).",dCount:n=>`${n} days · newest first`,dOpen:"Open one-pager →",dNote:"Figures are checked against paper abstracts, not full texts. Written by Claude (Anthropic).",back:"← Home",label:"AI Research",title:"AI Research Reports",intro:"A collection of research reports investigated and written with generative AI. Each report shows, sentence by sentence, whether a human has verified it, with reviewer notes; anyone can join the review by entering a name.",count:n=>`${n} reports · newest first`,open:"Open report →",note:"Every sentence carries an evidence grade (A·B·C·D) and its sources. These are AI-drafted reports: check the original sources and the human-review status before citing them.",footer:"Historian · Digital Humanities",doc:"AI Research Reports | Song Younghwa"},
+ ja:{tabReports:"リサーチレポート",tabDaily:"今日のAI研究",dTitle:"AI研究デイリー",dIntro:"毎朝6時、過去24時間に出たAI研究（arXivの新着論文と学術誌掲載論文）から注目すべきものを選び、一枚にまとめます。各項目には根拠等級（A 出版版を確認・B プレプリント・D 分析的判断）を付けます。",dCount:n=>`${n}日分 · 新しい順`,dOpen:"一枚を見る →",dNote:"数値は論文の抄録で確認したもので、本文の検証はしていません。作成モデルはClaude（Anthropic）です。",back:"← メインへ",label:"AIリサーチ",title:"AIリサーチレポート",intro:"生成AIを活用して調査・作成したリサーチレポートをまとめています。各レポートは文ごとに人による検証の有無とメモを表示し、名前を入力すれば誰でも検証に参加できます。",count:n=>`レポート${n}件 · 新しい順`,open:"レポートを開く →",note:"各文には根拠の等級(A・B・C・D)と出典が付いています。AIが作成した草稿のため、引用前に原典と人による検証状況をご確認ください。",footer:"歴史学 · デジタル・ヒューマニティーズ",doc:"AIリサーチレポート | Song Younghwa"},
+ ru:{tabReports:"Доклады",tabDaily:"ИИ-исследования дня",dTitle:"Дайджест ИИ-исследований",dIntro:"Каждое утро в 6:00 — заметные исследования ИИ за последние 24 часа (новые статьи arXiv и журнальные публикации) на одной странице. У каждого пункта есть класс доказательности (A — проверена опубликованная версия, B — препринт, D — аналитическое суждение).",dCount:n=>`${n} дн. · сначала новые`,dOpen:"Открыть →",dNote:"Цифры сверены по аннотациям статей, а не по полным текстам. Автор — Claude (Anthropic).",back:"← На главную",label:"ИИ-исследования",title:"Исследовательские доклады с ИИ",intro:"Подборка исследовательских докладов, подготовленных с помощью генеративного ИИ. В каждом докладе для каждого предложения видно, проверено ли оно человеком, и заметки проверяющих; присоединиться к проверке может любой, указав имя.",count:n=>`Докладов: ${n} · сначала новые`,open:"Открыть доклад →",note:"У каждого предложения указаны уровень доказательности (A·B·C·D) и источники. Это черновики, подготовленные ИИ: перед цитированием проверьте первоисточники и статус проверки человеком.",footer:"История · Цифровые гуманитарные науки",doc:"Доклады с ИИ | Song Younghwa"}
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let TAB=location.hash==="#daily"?"daily":"reports",LANG="ko";
 function renderList(lang){
- const d=T[lang];
- document.getElementById("count").textContent=d.count(REPORTS.length);
- document.getElementById("list").innerHTML=REPORTS.map(r=>{
+ const d=T[lang],daily=TAB==="daily",list=daily?DAILY:REPORTS,open=daily?d.dOpen:d.open;
+ document.getElementById("h1").textContent=daily?d.dTitle:d.title;
+ document.getElementById("intro").textContent=daily?d.dIntro:d.intro;
+ document.getElementById("note").textContent=daily?d.dNote:d.note;
+ document.querySelectorAll(".tabs button").forEach(b=>{const on=b.dataset.tab===TAB;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);});
+ document.getElementById("count").textContent=(daily?d.dCount:d.count)(list.length);
+ document.getElementById("list").innerHTML=list.map(r=>{
   const title=r.title[lang]||r.title.ko,sum=r.summary&&(r.summary[lang]||r.summary.ko),tags=(r.tags&&(r.tags[lang]||r.tags.ko))||[];
-  return `<article class="report"><div class="date">${esc(r.date)}</div><div><h2><a href="${esc(r.file)}">${esc(title)}</a></h2>${sum?`<p class="summary">${esc(sum)}</p>`:""}<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div><a class="open" href="${esc(r.file)}">${esc(d.open)}</a></article>`;
+  return `<article class="report"><div class="date">${esc(r.date)}</div><div><h2><a href="${esc(r.file)}">${esc(title)}</a></h2>${sum?`<p class="summary">${esc(sum)}</p>`:""}<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div><a class="open" href="${esc(r.file)}">${esc(open)}</a></article>`;
  }).join("");
 }
+function setTab(t){TAB=t;history.replaceState(null,"",t==="daily"?"#daily":location.pathname+location.search);renderList(LANG);}
+window.addEventListener("hashchange",()=>{TAB=location.hash==="#daily"?"daily":"reports";renderList(LANG);});
 function setLanguage(language,save=true){
  if(!T[language])language="ko";
  document.documentElement.lang=language;
@@ -197,7 +216,7 @@ function setLanguage(language,save=true){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.getAttribute("data-i18n")];if(typeof v==="string")el.textContent=v;});
  document.querySelectorAll(".language-switcher button").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
  document.title=d.doc;
- renderList(language);
+ LANG=language;renderList(language);
  if(save){try{localStorage.setItem("preferredLanguage",language);}catch(e){}}
 }
 (function(){
