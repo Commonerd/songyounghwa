@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 연구 데일리 · 2026.12.28 | 송영화</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--text:#1c1c1c;--muted:#6f6f6a;--line:#deded8;--accent:#263238;--soft:#eef0ef;--a:#1b5e20;--b:#0d47a1;--d:#6a1b9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans KR","Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+a{color:inherit}
+.page{max-width:1120px;margin:0 auto;padding:28px 22px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:14px}
+.top a{text-decoration:none;font-weight:600;color:var(--text)}
+header.head{border-bottom:2px solid var(--text);padding-bottom:12px;margin-bottom:14px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.3;margin:4px 0 6px}
+.meta{font-size:12px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.lead{background:var(--accent);color:#fff;padding:12px 16px;border-radius:4px;margin-bottom:16px;font-size:14.5px}
+.lead b{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.theme h2{font-size:15px;font-weight:700;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:6px}
+.theme h2 small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.item{font-size:13px}
+.item .t{font-weight:600;line-height:1.4}
+.item .t a{text-decoration:none}.item .t a:hover{text-decoration:underline}
+.item p{color:#33332f;margin-top:2px}
+.num{font-weight:700;color:var(--accent)}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;color:#fff;vertical-align:1px;margin-right:4px}
+.gB{background:var(--b)}.gD{background:var(--d)}.gA{background:var(--a)}
+.venue{font-size:10.5px;color:var(--muted);margin-left:2px}
+.judg{margin-top:auto;background:#f6f1fa;border-left:3px solid var(--d);padding:7px 9px;font-size:12.5px}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:11px 13px;font-size:12.5px}
+.box h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.box ul{padding-left:16px}.box li{margin:3px 0}
+.foot{margin-top:12px;font-size:11px;color:var(--muted)}
+@media screen and (max-width:900px){.grid,.bottom{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{
+ @page{size:A4;margin:9mm}
+ body{background:#fff;font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .page{padding:0;max-width:none}.top{display:none}
+ h1{font-size:19px}.lead{font-size:11.5px;padding:8px 11px;margin-bottom:9px}
+ .grid{gap:8px}.theme{padding:8px 9px;gap:6px}.theme h2{font-size:12px}
+ .item{font-size:10px}.judg{font-size:9.8px;padding:5px 7px}
+ .bottom{gap:8px;margin-top:8px}.box{font-size:9.8px;padding:7px 9px}.foot{font-size:8.5px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><a href="../index.html#daily">← AI 연구 데일리 목록</a><span>매일 아침 6시 · Claude가 조사·작성</span></div>
+
+<header class="head">
+<div class="kicker">AI Research Daily · 오늘의 AI 연구</div>
+<h1>점수표를 채점하다: 의료 시험, 논문 심사, 글쓰기 도우미</h1>
+<div class="meta"><b>2026년 12월 28일(월)</b> · 주말이라 지난 24시간에 새 arXiv 목록이 없다. 다음 목록은 오늘 오전에 나올 예정이고, 21~25일 목록은 모두 한 번씩 다뤘다. 그래서 <b>가장 최근인 12월 25일(금) 목록</b>(cs.AI 신규 119편, cs.CL 79편, cs.LG 97편, cs.CY 9편, cs.HC 23편)에서 <b>26일자에 싣지 않은 논문</b>과 12월 24일 게재 학술지 논문 1편을 골랐다 · 고른 논문 9편</div>
+</header>
+
+<div class="lead"><b>오늘의 한 줄</b> — AI의 점수는 AI의 실력만 보여 주지 않는다. <b>누가 채점했는지, 채점자가 무엇을 보았는지, 어떤 문제를 냈는지</b>도 함께 담긴다. 오늘의 논문들은 점수를 믿기 전에 채점 과정을 먼저 살피라고 말한다. 학술지 게재 1편은 A급, arXiv 8편은 B급이다.</div>
+
+<div class="grid">
+
+<section class="theme">
+<h2>① 의료 AI의 시험지<small>정신건강 시험·기록 누락·채점자의 차이</small></h2>
+<div class="item"><div class="t"><span class="badge gA">A</span><a href="https://doi.org/10.2196/108791">정신건강 AI 시험 173개를 모아 보니</a><span class="venue">J Med Internet Res · doi 10.2196/108791</span></div>
+<p>공개된 정신건강용 LLM 시험 173개를 조사했다. 자료는 소셜미디어(39%)와 LLM이 지어낸 내용(32%)이 많았고 임상 면담은 12%였다. 사람의 성적을 비교 기준으로 밝힌 시험은 <span class="num">16%</span>, 편견과 낙인을 다룬 시험은 8%뿐이었다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.40628">AI가 진료 기록에서 빠뜨리는 것</a><span class="venue">arXiv 2612.40628</span></div>
+<p>긴 전자 진료 기록에 관한 질문에서 답에 빠진 내용을 세는 시험이다. 가장 잘한 Claude Opus 5.5도 지시 하나당 평균 <span class="num">0.47건</span>을 빠뜨렸다. 누락을 1.40건에서 0.47건으로 줄이는 데는 비용이 40배 가까이 들었다. AI가 만든 시험의 모델 순위는 의사들이 다듬은 시험의 순위와 거의 같았다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.39972">같은 답안 700개, 정답률은 21%에서 74%까지</a><span class="venue">arXiv 2612.39972</span></div>
+<p>의료 질문에서 AI가 사용자의 믿음에 맞장구치는지를 재는 평가를 점검했다. 작은 모델 하나의 같은 답안을 다섯 방식으로 채점하자 정답 비율이 <span class="num">21.0~73.9%</span>로 갈렸다. 채점 기준표보다 채점 모델을 바꿀 때 점수가 더 흔들렸다. 사람의 채점은 아직 없다.</p></div>
+<div class="judg"><span class="badge gD">D</span>의료 AI의 점수를 볼 때는 숫자보다 <b>문제의 출처와 채점자</b>를 먼저 물어야 한다. 틀린 말은 눈에 띄지만 빠진 말은 읽는 사람이 알아채기 어렵다. 그래서 누락은 따로 재서 공개할 가치가 있다.</div>
+</section>
+
+<section class="theme">
+<h2>② 연구를 심사하는 AI<small>논문 심사·원문 의존·순위표</small></h2>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.41229">AI가 고쳐 쓴 논문은 심사에서 조금 유리하다</a><span class="venue">arXiv 2612.41229 · AAAI 2027 채택 표기</span></div>
+<p>ChatGPT 이전에 쓰인 채택 논문 117편을 AI로 고쳐 쓰고 LLM 5종에게 심사시켰다. 대부분 동점이었지만 동점을 반영한 승률은 내용을 지킨 수정본이 <span class="num">53.4%</span>, 채택을 노려 과장이나 지어낸 실험까지 허용한 수정본이 55.9%였다. 후자는 기여도 점수가 올랐고, 타당성 점수는 거의 그대로였다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.41116">원문을 못 보면 정답도 떨어뜨리는 AI 심판</a><span class="venue">arXiv 2612.41116</span></div>
+<p>과학 시험을 채점하는 AI 심판에게 문제의 출처 논문을 보여 주거나 감췄다. LABBench2의 모범 답안이 통과한 비율은 원문이 있을 때 <span class="num">52.5%</span>, 없을 때 4.9%였다. 답은 그대로 두고 원문의 한 단락만 고쳐도 판정이 뒤집힐 수 있었다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.40659">생물학 AI 순위표, 대부분 1등을 가릴 수 없다</a><span class="venue">arXiv 2612.40659</span></div>
+<p>생물학 시험 6종의 순위표 16개를 다시 분석했다. <span class="num">16개 중 12개</span>에서 가장 좋은 모델을 하나로 정할 수 없었다. 실험 구성과 채점 방식을 바꾸면 상위 모델 쌍의 16%(중앙값)에서 순서가 달라졌다. 저자들은 1등 하나가 아니라 후보 묶음을 발표하자고 제안한다.</p></div>
+<div class="judg"><span class="badge gD">D</span>AI 심사는 근거가 되는 문헌이 있을 때 가장 그럴듯하다. 그런데 <b>새로운 발견일수록 대조할 문헌이 없다.</b> 심사에 AI를 쓴다면 문장 점검과 자료 대조에 한정하고, 기여도 판단은 사람이 맡는 편이 안전하다.</div>
+</section>
+
+<section class="theme">
+<h2>③ 생각과 글쓰기를 거드는 AI<small>비판적 질문·영작 첨삭·온라인 토론</small></h2>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.41090">답 대신 질문을 주는 AI</a><span class="venue">arXiv 2612.41090</span></div>
+<p>201명에게 논증의 약점을 짚는 비판적 질문을 활용하게 했다. 스스로 만든 질문이든 시스템이 권한 질문이든 논증의 강도를 더 잘 평가하게 했다. 하지만 처음에 스스로 만든 질문 중 비판적인 것은 <span class="num">38.13%</span>였고, 권한 질문을 써 본 뒤에도 질문을 만드는 힘은 뚜렷이 늘지 않았다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.40355">손글씨 영작문을 당일에 첨삭하다</a><span class="venue">arXiv 2612.40355</span></div>
+<p>대학 영어 수업의 손글씨 작문 808건을 학교 안에서 돌리는 AI로 읽고 채점했다. 첨삭은 당일에 끝났다. 다만 채점 기록의 <span class="num">26.7%</span>에서 학생이 쓰지 않은 문장을 인용한 오류가 나와 검증 단계에서 걸러 냈다. 학생 84명은 유용하다고 평가했지만 사용 편의 점수는 60.4로 높지 않았다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.40174">내 입장을 지켜 주는 글쓰기 도우미</a><span class="venue">arXiv 2612.40174</span></div>
+<p>의견이 갈리는 주제로 <span class="num">694명</span>이 참여한 2단계 연구다. 말투만 건설적으로 고친 제안보다 쓴 사람의 가치관까지 살린 제안이 본래 의견을 더 잘 보존했고, 참가자도 이쪽을 더 좋아했다. 대화가 험악해질 것으로 예측될 가능성도 더 낮았다.</p></div>
+<div class="judg"><span class="badge gD">D</span>도움을 받는 동안 잘하는 것과 <b>혼자서도 잘하게 되는 것</b>은 다르다. 교육용 AI는 도구를 뗀 뒤의 실력으로 평가해야 한다. 학생에게 닿기 전에 오류를 거르는 검증 단계도 부가 기능이 아니라 필수 조건으로 봐야 한다.</div>
+</section>
+
+</div>
+
+<div class="bottom">
+<div class="box"><h3>우리 보고서와의 연결</h3>
+<ul>
+<li><a href="../ai-academic-integrity-2035.html">AI는 학계를 어떻게 바꾸고 있나</a> — 보고서는 AI 도움을 받은 심사가 점수를 높인다는 연구를 다뤘다. ②의 논문 심사 연구는 AI가 고쳐 쓴 원고도 AI 심사에서 조금 유리하다는 결과를 보탠다.</li>
+<li><a href="../ai-health-advice-2035.html">AI 건강 상담</a> — 보고서는 시험 점수가 실제 사용 결과를 예측하지 못한다고 짚었다. ①은 그 점수 자체가 자료의 출처와 채점자에 따라 달라짐을 보여 준다.</li>
+</ul></div>
+<div class="box"><h3>내일 이후 지켜볼 것</h3>
+<ul>
+<li>오늘 오전(한국·일본 시각)에 나올 새 arXiv 목록. 내일 데일리에서 다룬다</li>
+<li>AI 시험 점수를 발표할 때 채점 모델과 채점자가 본 자료를 함께 밝히는지</li>
+<li>AI로 심사를 돕는 학회가 AI로 고쳐 쓴 원고의 유불리를 점검하는지</li>
+</ul></div>
+</div>
+
+<p class="foot">등급: <span class="badge gA">A</span>학술지·주요 학회 출판본 직접 확인(오늘은 PubMed에 실린 게재 초록) · <span class="badge gB">B</span>프리프린트(학회 채택 표기가 있어도 출판본을 확인하지 않았으면 B) · <span class="badge gD">D</span>Claude의 분석적 판단('오늘의 한 줄' 포함). 수치는 모두 게재 초록과 arXiv 초록에서 확인했으며 본문은 검증하지 않았다. 학술지 확인 범위: nature.com은 접속 장애, science.org와 pnas.org는 접속 차단으로 PubMed에서 주요 학술지 18종을 검색해 대신했으므로 빠진 논문이 있을 수 있다. PubMed에서 12월 25일 이후 게재된 해당 논문은 찾지 못했다. 선정 기준: 사회적 파급(의료·연구·교육), 평가의 신뢰성, 수치가 분명한 결과. 이해상충: 작성 모델은 Claude(Anthropic)이며, 2612.40628은 Claude Opus 5.5를 가장 좋은 성적의 모델로 보고했다. 다른 연구의 Anthropic 모델 포함 여부는 초록만으로 모두 확인하지 못했다.</p>
+</div>
+</body>
+</html>
