@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 연구 데일리 · 2026.12.30 | 송영화</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--text:#1c1c1c;--muted:#6f6f6a;--line:#deded8;--accent:#263238;--soft:#eef0ef;--a:#1b5e20;--b:#0d47a1;--d:#6a1b9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans KR","Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+a{color:inherit}
+.page{max-width:1120px;margin:0 auto;padding:28px 22px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:14px}
+.top a{text-decoration:none;font-weight:600;color:var(--text)}
+header.head{border-bottom:2px solid var(--text);padding-bottom:12px;margin-bottom:14px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.3;margin:4px 0 6px}
+.meta{font-size:12px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.lead{background:var(--accent);color:#fff;padding:12px 16px;border-radius:4px;margin-bottom:16px;font-size:14.5px}
+.lead b{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.theme h2{font-size:15px;font-weight:700;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:6px}
+.theme h2 small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.item{font-size:13px}
+.item .t{font-weight:600;line-height:1.4}
+.item .t a{text-decoration:none}.item .t a:hover{text-decoration:underline}
+.item p{color:#33332f;margin-top:2px}
+.num{font-weight:700;color:var(--accent)}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;color:#fff;vertical-align:1px;margin-right:4px}
+.gB{background:var(--b)}.gD{background:var(--d)}.gA{background:var(--a)}
+.venue{font-size:10.5px;color:var(--muted);margin-left:2px}
+.judg{margin-top:auto;background:#f6f1fa;border-left:3px solid var(--d);padding:7px 9px;font-size:12.5px}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:11px 13px;font-size:12.5px}
+.box h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.box ul{padding-left:16px}.box li{margin:3px 0}
+.foot{margin-top:12px;font-size:11px;color:var(--muted)}
+@media screen and (max-width:900px){.grid,.bottom{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{
+ @page{size:A4;margin:9mm}
+ body{background:#fff;font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .page{padding:0;max-width:none}.top{display:none}
+ h1{font-size:19px}.lead{font-size:11.5px;padding:8px 11px;margin-bottom:9px}
+ .grid{gap:8px}.theme{padding:8px 9px;gap:6px}.theme h2{font-size:12px}
+ .item{font-size:10px}.judg{font-size:9.8px;padding:5px 7px}
+ .bottom{gap:8px;margin-top:8px}.box{font-size:9.8px;padding:7px 9px}.foot{font-size:8.5px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><a href="../index.html#daily">← AI 연구 데일리 목록</a><span>매일 아침 6시 · Claude가 조사·작성</span></div>
+
+<header class="head">
+<div class="kicker">AI Research Daily · 오늘의 AI 연구</div>
+<h1>평균 점수와 확인 표시가 가리는 것: 번역·채점, 연구 현장, 뉴스와 감독</h1>
+<div class="meta"><b>2026년 12월 30일(수)</b> · arXiv <b>12월 29일(화) 새 목록</b> 신규 cs.AI 170편, cs.CL 142편, cs.LG 288편, cs.CY 12편, cs.HC 30편(25일 목록 뒤 첫 새 목록) · 고른 논문 9편: 프리프린트 8편, 동료심사 학술지 1편(PNAS, 12월 28일 온라인)</div>
+</header>
+
+<div class="lead"><b>오늘의 한 줄</b> — 평균 92점, 사람과의 높은 일치, 두 사람의 확인은 좋은 신호지만 <b>통째로 맡겨도 된다는 뜻은 아니다</b>. 오늘의 논문들은 전 항목 통과가 드물고, 채점기가 덧붙인 글에 흔들리고, 여럿이 함께 틀리는 경우를 보여 준다.</div>
+
+<div class="grid">
+
+<section class="theme">
+<h2>① 평균 점수 뒤의 실력<small>번역·채점·역사 연구</small></h2>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.44844">90점대 번역도 통째로 맡기면</a><span class="venue">arXiv 2612.44844</span></div>
+<p>여러 문서를 고쳐 가며 끝내는 번역 의뢰 60건으로 AI 에이전트를 시험했다. 17개 모델 중 가장 잘한 모델은 채점 항목의 평균 <span class="num">92.7%</span>를 통과했지만, 모든 항목을 통과한 결과물은 <span class="num">10.8%</span>였다. 검토할 때 형식은 보면서 누락과 오역은 자주 놓쳤다. 대상은 중국어↔영어다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.45094">사람과 점수가 맞아도 속는 AI 채점</a><span class="venue">arXiv 2612.45094 · AAAI 2027 채택 표기</span></div>
+<p>영어 작문을 채점하는 공개 모델 8종을 점검했다. 사람 점수와 어느 정도 맞는(QWK 0.5 이상) 모델·지시문 조합에서도, 한 자료집에서는 27개 중 <span class="num">18개</span>가 상관없는 글을 덧붙였을 때 오르는 점수가 내용을 망쳤을 때 깎이는 점수보다 컸다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.43716">역사 연구 조수, 함께 틀린다</a><span class="venue">arXiv 2612.43716</span></div>
+<p>정사·실록·일기·선교사 기록 등을 바탕으로 중국 전근대·근대사 객관식 <span class="num">1,319문항</span>을 만들어 모델 16종을 시험했다. 계열이 다른 최신 모델들이 웹 검색을 써도 같은 오답에 모이는 일이 있었고, 사료를 읽는 단계에서 가장 잦았다. 모델끼리의 일치는 원문 확인을 대신하지 못한다.</p></div>
+<div class="judg"><span class="badge gD">D</span>배치 여부는 평균 점수가 아니라 <b>하나도 안 틀린 비율, 점수를 속일 수 있는 정도, 함께 틀리는 문항</b>을 보고 정해야 한다. 셋 다 평균만 보고하면 드러나지 않는다.</div>
+</section>
+
+<section class="theme">
+<h2>② 연구와 의료의 현장<small>출판·동료심사·예측 모형</small></h2>
+<div class="item"><div class="t"><span class="badge gA">A</span><a href="https://doi.org/10.1073/pnas.2625657124">시간을 아껴 주는 AI가 논문을 덜 다듬게 한다</a><span class="venue">PNAS 124(1) · 2026.12.28 온라인</span></div>
+<p>LLM이 연구를 빠르게 할 때 연구자의 선택이 어떻게 바뀌는지 간단한 수리 모형으로 따졌다. 유망한 과제를 찾는 데 주로 쓰이면 발표를 더 까다롭게 고르고, 가진 자료를 논문으로 만드는 데 도움이 되면 덜 까다로워진다. 연구자 시간의 기회비용이 올라 <b>원고를 덜 다듬는 경우가 많아진다</b>. 실측이 아닌 모형의 결과다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.42500">동료심사가 놓치는 것</a><span class="venue">arXiv 2612.42500</span></div>
+<p>AI 학회 ICLR(2020~22년) 투고 <span class="num">8,915편</span>의 심사 기록을 뒤의 인용과 맞춰 봤다. 피인용 상위 10% 논문의 44.7~47.7%는 심사 점수 상위 20% 밖이었다. 뒤 논문들이 지적한 방법상 약점의 <span class="num">60.8%</span>는 원래 심사평에 없었다. 심사자를 한 명 늘리면 문제 발견 폭은 꽤 넓어졌다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.42073">환자 자료 없이 LLM이 쓴 예후 모형</a><span class="venue">arXiv 2612.42073</span></div>
+<p>GPT-6 Astra에게 대상·결과·변수 정의만 주고 뇌졸중 예후 예측식을 쓰게 했다. 환자 7,578명에게서 41회 평균 판별력(C 통계량)은 <span class="num">0.788</span>로, 과거 환자 11,707명으로 맞춘 회귀식(0.794)에 미리 정한 허용 폭 안에서 뒤지지 않았다. 다만 모델이 그 임상시험을 알아보고 공개된 발생률을 썼으므로 유리한 시험이다.</p></div>
+<div class="judg"><span class="badge gD">D</span>AI로 원고가 늘면 <b>심사의 빈틈이 더 큰 병목</b>이 될 수 있다. 공개 데이터에서의 좋은 성적도 모델이 이미 아는 시험인지부터 따져야 한다.</div>
+</section>
+
+<section class="theme">
+<h2>③ 확인하지 않는 화면과 절차<small>뉴스 검색·허위정보·얼굴인식</small></h2>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.44610">AI 검색에서 뉴스 원문은 안 눌린다</a><span class="venue">arXiv 2612.44610 · CHIIR 2027 게재 예정 표기</span></div>
+<p>사전 등록한 실험에서 <span class="num">367명</span>이 뉴스 주제를 찾아보고 친구에게 평가를 써 줬다. 대화형 AI 검색 조건에서는 <span class="num">86%</span>가 외부 링크를 하나도 누르지 않았다. 그러나 검색 방식에 따라 글의 개념 범위나 비판적 추론이 달랐다는 증거는 찾지 못했다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.42958">딥페이크만이 아닌 AI 허위정보</a><span class="venue">arXiv 2612.42958</span></div>
+<p>생성형 AI가 얽힌 사건 <span class="num">92건</span>(2022~26년)을 분류했다. 피해자가 돈을 보낸 손실은 사람 사칭에서만, 직업상 징계는 지어낸 내용을 제출한 법률가에게서만 나타났다. 탐지 도구가 결정적 대응으로 기록된 것은 6건이며 모두 이미 공개된 뒤였다. 골라 모은 표본이라 발생률은 말할 수 없다.</p></div>
+<div class="item"><div class="t"><span class="badge gB">B</span><a href="https://arxiv.org/abs/2612.42800">두 사람이 확인해도 함께 틀린다</a><span class="venue">arXiv 2612.42800 · CHI 2027 채택 표기</span></div>
+<p>AI가 순위를 매긴 얼굴인식 후보 명단을 <span class="num">150쌍(300명)</span>이 검토했다. 명단만 보면 뻔한 일치만 믿을 만했다. 확대 비교를 의무로 하면 맞는 사람까지 배제할 위험이 생겼다. 2인 확인은 개인의 실수를 막았지만, 어려운 사례에서는 교착이 생기거나 둘 다 틀린 후보를 골랐다.</p></div>
+<div class="judg"><span class="badge gD">D</span>“사람이 확인한다”, “링크를 달았다”로는 부족하다. <b>원문을 실제로 열게 되는지, 두 검토자가 따로 본 증거가 있는지</b>가 설계의 문제다.</div>
+</section>
+
+</div>
+
+<div class="bottom">
+<div class="box"><h3>우리 보고서와의 연결</h3>
+<ul>
+<li><a href="../ai-academic-integrity-2035.html">AI는 학계를 어떻게 바꾸고 있나</a> — 보고서는 AI로 논문 수는 늘고 심사는 흔들린다고 정리했다. ②의 PNAS 모형은 원고를 덜 다듬게 되는 경로를, ICLR 분석은 심사 자체의 빈틈 크기를 보탠다.</li>
+<li><a href="../ai-news-journalism-2035.html">AI와 뉴스</a> — 보고서의 ‘AI 답변에서는 원문을 덜 누른다’는 흐름을 ③의 실험(86% 무클릭)이 뒷받침한다. 다만 이해도 차이는 확인되지 않았다.</li>
+<li><a href="../ai-translation-2035.html">AI가 번역할 때</a> — 보고서가 물은 ‘사람만 할 수 있는 일’에, ①의 번역 시험은 여러 문서의 누락·오역 검토를 후보로 보여 준다.</li>
+</ul></div>
+<div class="box"><h3>내일 이후 지켜볼 것</h3>
+<ul>
+<li>PNAS 모형의 예측(원고 완성도 저하)을 투고·철회 자료로 확인하는 연구가 나오는지</li>
+<li>환자 자료 없이 쓴 예측 모형을 비공개 병원 자료로 시험한 결과</li>
+<li>AI 검색의 무클릭이 시간이 지나며 지식과 판단에 차이를 만드는지</li>
+</ul></div>
+</div>
+
+<p class="foot">등급: <span class="badge gA">A</span>학술지 출판본의 본문 또는 게재 초록 직접 확인 · <span class="badge gB">B</span>프리프린트(학회 채택 표기가 있어도 출판본을 확인하지 않았으면 B) · <span class="badge gD">D</span>Claude의 분석적 판단('오늘의 한 줄' 포함). 프리프린트 수치는 arXiv 초록에서, PNAS 논문은 PubMed에 실린 게재 초록에서 확인했고 본문은 검증하지 않았다. 학술지 확인 범위: PubMed에서 주요 학술지의 최근 이틀 등록분을 검색해 1편을 찾았고, nature.com의 머신러닝·컴퓨터과학 검색에는 12월 24일 뒤 논문이 없었다. science.org는 직접 확인하지 않았다. 선정 기준: 사회적 파급(번역·교육·연구·의료·뉴스), 평가의 신뢰성, 수치가 분명한 결과. 이해상충: 작성 모델은 Claude(Anthropic)이며, 실린 초록들에는 Anthropic 모델의 결과가 따로 언급되지 않았다.</p>
+</div>
+</body>
+</html>
